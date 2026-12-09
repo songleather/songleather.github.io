@@ -1,8 +1,9 @@
 /* =========================================================
-   Song Leather — Minimalist Storefront
-   - Left floating brand, Right floating nav (Cart hides 0)
-   - High, large real Unison hero with serif overlay
-   - 2 clean borderless sections: Wallets & Belts/Small Goods
+   Song Leather — Refined Minimalist Storefront
+   - Trimmed uniform cutouts across all 4 wallets, belt & keychain
+   - Subtle 3D hover rotation + clean '+' add-to-cart symbol
+   - Interactive drag-to-rotate Quick-View modal with clean Features
+   - Sustainability manifesto, subscribe modal & policy modals
    ========================================================= */
 
 const PRODUCTS = [
@@ -10,115 +11,117 @@ const PRODUCTS = [
     id: "unison",
     name: "The Unison",
     subtitle: "No-stitch origami wallet",
-    material: "Buttero",
+    materials: "Full-grain Italian Buttero veg-tan",
     section: "wallets",
-    categoryLabel: "ORIGAMI FOLD",
-    sku: "SL-FW-UNISON-V1",
     price: 45,
     capacity: "4–6 cards + folded bills",
-    construction: "Zero-thread single-piece fold",
-    leadTime: "Made to order · 1–2 weeks",
+    turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Craft Guarantee",
-    story: "One single, unbroken voice — ultra-minimalist single piece of Italian Buttero folded cleanly with zero thread.",
+    story: "One single, unbroken voice — ultra-minimalist single piece of vegetable-tanned leather folded cleanly with zero thread.",
     front: "assets/photos/unison-cutout.png",
-    back: "assets/renders/unison/back.png",
+    back: "assets/trimmed/unison-back.png",
     stripeUrl: null,
   },
   {
     id: "cadence",
     name: "The Cadence",
     subtitle: "One-stitch origami wallet",
-    material: "Buttero",
+    materials: "Full-grain Italian Buttero, waxed linen thread",
     section: "wallets",
-    categoryLabel: "ORIGAMI FOLD",
-    sku: "SL-FW-CADENCE-V1",
     price: 55,
-    capacity: "4–7 cards + thumb slot",
-    construction: "Origami fold + single bottom stitch",
-    leadTime: "Made to order · 1–2 weeks",
+    capacity: "4–7 cards + quick thumb slot",
+    turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
-    story: "The resolving point that brings a phrase to rest — an origami Buttero fold anchored by one crisp saddle-stitch line.",
+    story: "The resolving point that brings a phrase to rest — an origami fold anchored by one crisp hand-stitched seam.",
     front: "assets/photos/cadence-cutout.png",
-    back: "assets/renders/cadence/back.png",
+    back: "assets/trimmed/cadence-back.png",
     stripeUrl: null,
   },
   {
     id: "duet",
     name: "The Duet",
     subtitle: "Two-piece folding wallet",
-    material: "Two-Tone Buttero",
+    materials: "Two-tone Italian Buttero, waxed linen thread",
     section: "wallets",
-    categoryLabel: "ORIGAMI FOLD",
-    sku: "SL-FW-DUET-V1",
     price: 65,
     capacity: "6–8 cards + folded cash",
-    construction: "Two interlocking Buttero pieces",
-    leadTime: "Made to order · 1–2 weeks",
+    turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
-    story: "Two distinct leather tones woven into one — compact two-piece folding structure crafted in Italian Buttero.",
-    front: "assets/renders/duet/front.png",
-    back: "assets/renders/duet/back.png",
+    story: "Two distinct leather tones woven into one — compact two-piece folding structure crafted in vegetable-tanned leather.",
+    front: "assets/trimmed/duet-front.png",
+    back: "assets/trimmed/duet-back.png",
     isRender: true,
+    isWide: true,
     stripeUrl: null,
   },
   {
     id: "opus",
     name: "The Opus",
-    subtitle: "Vertical Bifold",
-    material: "Buttero",
+    subtitle: "Vertical bifold",
+    materials: "Full-grain Italian Buttero, hand saddle-stitched",
     section: "wallets",
-    categoryLabel: "HAND-STITCHED FLAGSHIP",
-    sku: "SL-BF-OPUS-V1",
     price: 185,
     capacity: "10–12 cards + folded cash",
-    construction: "Full hand saddle-stitched bifold",
-    leadTime: "Made to order · 1–2 weeks",
+    turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
-    story: "A composer's signature work — flagship vertical bifold hand-stitched in Italian Buttero with full everyday capacity.",
+    story: "A composer's signature work — flagship vertical bifold hand-stitched to order with full everyday capacity.",
     front: "assets/photos/opus-cutout.png",
-    back: "assets/renders/opus/back.png",
+    back: "assets/trimmed/opus-back.png",
     stripeUrl: null,
   },
   {
     id: "belt",
     name: "Basic Veg-Tan Belt",
-    subtitle: "Custom Waist Size · MTO",
-    material: "Full-Grain Veg-Tan",
+    subtitle: "Custom waist size · Made to order",
+    materials: "Heavy full-grain veg-tan strap, solid hardware",
     section: "belts-small",
-    categoryLabel: "MADE-TO-ORDER BELT",
-    sku: "SL-BELT-0001",
     price: 75,
     capacity: "Custom fitted waist size (28″–44″)",
-    construction: "Single-piece 1.5″ strap + solid hardware",
-    leadTime: "Made to order · 1–2 weeks",
+    turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Hardware & Craft Warranty",
-    story: "Cut to your exact waist measurement from thick full-grain vegetable-tanned leather with hand-burnished edges and a classic buckle.",
-    front: "assets/renders/belt/front.png",
-    back: "assets/renders/belt/back.png",
+    story: "Cut to your exact waist measurement from thick full-grain vegetable-tanned leather with hand-burnished edges.",
+    front: "assets/trimmed/belt-front.png",
+    back: "assets/trimmed/belt-back.png",
     isRender: true,
     stripeUrl: null,
   },
   {
     id: "keychain",
     name: "Leather Keychain",
-    subtitle: "Everyday Carry Key Loop",
-    material: "Buttero",
+    subtitle: "Everyday carry key loop",
+    materials: "Italian Buttero, solid metal swivel clasp",
     section: "belts-small",
-    categoryLabel: "SMALL GOODS",
-    sku: "SL-SM-KEYCHAIN-V1",
     price: 25,
     capacity: "Solid swivel clasp + key ring",
-    construction: "Italian Buttero + solid metal hardware",
-    leadTime: "Made to order · 1 week",
+    turnaround: "Made to order · 1 week",
     warranty: "5-Year Craft Guarantee",
-    story: "A clean, pocket-friendly Buttero key loop designed to age alongside your wallet and belt.",
-    front: "assets/renders/keychain/front.png",
-    back: "assets/renders/keychain/back.png",
+    story: "A clean, pocket-friendly leather key loop designed to age alongside your wallet and belt.",
+    front: "assets/trimmed/keychain-front.png",
+    back: "assets/trimmed/keychain-back.png",
     isRender: true,
     isSlanted: true,
     stripeUrl: null,
   },
 ];
+
+const POLICIES = {
+  privacy: {
+    title: "Privacy",
+    body: "We only collect the shipping and contact information required to fulfill your order or send occasional studio updates if you subscribe. Payments are processed directly by Stripe — Song Leather never sees or stores your card details.",
+  },
+  terms: {
+    title: "Terms",
+    body: "Every Song Leather piece is handcrafted to order in Houston, Texas from natural full-grain vegetable-tanned leather. Subtle variations in grain and tone are natural marks of authentic hide and will deepen into a unique patina over time.",
+  },
+  returns: {
+    title: "Returns",
+    body: "Because every piece is made to order (including custom-sized belts), unused standard pieces may be returned within 14 days of delivery. Reach out to songleatherworks@gmail.com and we will take care of you.",
+  },
+  warranty: {
+    title: "5-Year Stitch Warranty",
+    body: "Every stitched piece is backed by a 5-year stitch warranty. If a saddle stitch ever comes loose under normal everyday carry, email songleatherworks@gmail.com and we will restitch it free of charge.",
+  },
+};
 
 const formatUSD = (n) => `$${n.toFixed(2)} USD`;
 
@@ -132,9 +135,11 @@ const cartDrawer = document.getElementById("cartDrawer");
 const searchOverlay = document.getElementById("searchOverlay");
 const detailModal = document.getElementById("detailModal");
 const accountModal = document.getElementById("accountModal");
+const subscribeModal = document.getElementById("subscribeModal");
+const policyModal = document.getElementById("policyModal");
 
 function closeAllOverlays() {
-  [menuDrawer, cartDrawer, searchOverlay, detailModal, accountModal].forEach((el) => {
+  [menuDrawer, cartDrawer, searchOverlay, detailModal, accountModal, subscribeModal, policyModal].forEach((el) => {
     el.hidden = true;
   });
   backdrop.hidden = true;
@@ -162,6 +167,10 @@ document.getElementById("cartOpenBtn").addEventListener("click", () => {
   openOverlay(cartDrawer);
 });
 document.getElementById("accountOpenBtn").addEventListener("click", () => openOverlay(accountModal));
+document.getElementById("subscribeOpenBtn").addEventListener("click", () => {
+  document.getElementById("subscribeStatus").hidden = true;
+  openOverlay(subscribeModal);
+});
 document.getElementById("searchOpenBtn").addEventListener("click", () => {
   openOverlay(searchOverlay);
   const input = document.getElementById("searchInput");
@@ -170,6 +179,27 @@ document.getElementById("searchOpenBtn").addEventListener("click", () => {
   setTimeout(() => input.focus(), 40);
 });
 
+document.querySelectorAll("[data-policy]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const info = POLICIES[btn.dataset.policy];
+    if (!info) return;
+    document.getElementById("policyTitle").textContent = info.title;
+    document.getElementById("policyBody").textContent = info.body;
+    openOverlay(policyModal);
+  });
+});
+
+document.getElementById("subscribeForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const status = document.getElementById("subscribeStatus");
+  status.hidden = false;
+  status.textContent = "Thank you — you're on the list for small-batch Song Leather drops.";
+  document.getElementById("subscribeEmail").value = "";
+});
+
+/* =========================================================
+   CART LOGIC
+   ========================================================= */
 function updateCartBadge() {
   const total = cart.reduce((sum, i) => sum + i.qty, 0);
   const badge = document.getElementById("cartCount");
@@ -224,7 +254,7 @@ function renderCart() {
           <img class="cart-thumb" src="${p.front}" alt="${p.name}" />
           <div>
             <p class="cart-row-title">${p.name}</p>
-            <p class="cart-row-meta">${p.material} · ${formatUSD(p.price)}</p>
+            <p class="cart-row-meta">${formatUSD(p.price)}</p>
           </div>
           <div class="cart-qty">
             <button class="qty-btn" data-qty="${p.id}" data-delta="-1" type="button">−</button>
@@ -266,7 +296,7 @@ function renderSearchResults(query) {
       !q ||
       p.name.toLowerCase().includes(q) ||
       p.subtitle.toLowerCase().includes(q) ||
-      p.material.toLowerCase().includes(q)
+      p.materials.toLowerCase().includes(q)
   );
 
   const wrap = document.getElementById("searchResults");
@@ -281,9 +311,9 @@ function renderSearchResults(query) {
       <div class="search-result-row" data-open-detail="${p.id}">
         <div>
           <strong style="font-family:var(--font-serif);font-size:1.15rem;font-weight:500;">${p.name}</strong>
-          <div class="muted-small" style="margin-top:2px;">${p.subtitle} · ${p.material}</div>
+          <div class="muted-small" style="margin-top:2px;">${p.subtitle}</div>
         </div>
-        <span style="font-family:var(--font-serif);font-style:italic;">${formatUSD(p.price)}</span>
+        <span style="font-family:var(--font-serif);">${formatUSD(p.price)}</span>
       </div>
     `
     )
@@ -299,52 +329,98 @@ document.getElementById("searchInput").addEventListener("input", (e) => {
 });
 
 /* =========================================================
-   PRODUCT QUICK-VIEW / FLIP MODAL
+   PRODUCT QUICK-VIEW MODAL + INTERACTIVE 3D DRAG-TO-ROTATE
    ========================================================= */
-let detailFlipped = false;
 let currentDetailId = null;
+let rotY = 0;
+let rotX = 0;
+
+const detailRotator = document.getElementById("detailRotator");
+const detailFlipWrap = document.getElementById("detailFlipWrap");
+
+function applyDetailTransform() {
+  detailFlipWrap.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+}
+
+let isDraggingDetail = false;
+let dragStartX = 0;
+let dragStartY = 0;
+let startRotY = 0;
+let startRotX = 0;
+
+detailRotator.addEventListener("pointerdown", (e) => {
+  isDraggingDetail = true;
+  dragStartX = e.clientX;
+  dragStartY = e.clientY;
+  startRotY = rotY;
+  startRotX = rotX;
+  detailRotator.classList.add("dragging");
+  detailFlipWrap.style.transition = "none";
+  detailRotator.setPointerCapture(e.pointerId);
+});
+
+detailRotator.addEventListener("pointermove", (e) => {
+  if (!isDraggingDetail) return;
+  const dx = e.clientX - dragStartX;
+  const dy = e.clientY - dragStartY;
+  rotY = startRotY + dx * 0.65;
+  rotX = Math.max(-28, Math.min(28, startRotX - dy * 0.35));
+  applyDetailTransform();
+});
+
+function stopDetailDrag() {
+  if (!isDraggingDetail) return;
+  isDraggingDetail = false;
+  detailRotator.classList.remove("dragging");
+  detailFlipWrap.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+  rotX = 0;
+  applyDetailTransform();
+}
+
+detailRotator.addEventListener("pointerup", stopDetailDrag);
+detailRotator.addEventListener("pointercancel", stopDetailDrag);
 
 function openProductDetail(productId) {
   const p = PRODUCTS.find((x) => x.id === productId);
   if (!p) return;
   currentDetailId = productId;
-  detailFlipped = false;
-
-  const flipWrap = document.getElementById("detailFlipWrap");
-  flipWrap.classList.remove("is-flipped");
+  rotY = 0;
+  rotX = 0;
+  detailFlipWrap.style.transition = "transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)";
+  applyDetailTransform();
 
   document.getElementById("detailFrontMedia").innerHTML = `<img src="${p.front}" alt="${p.name} front" />`;
   document.getElementById("detailBackMedia").innerHTML = `<img src="${p.back || p.front}" alt="${p.name} reverse" />`;
   document.getElementById("detailFlipBtn").hidden = p.front === p.back;
 
-  document.getElementById("detailCategory").textContent = `${p.categoryLabel} · ${p.sku}`;
-  document.getElementById("detailTitle").textContent = `${p.name} . ${p.material}`;
+  document.getElementById("detailTitle").textContent = p.name;
   document.getElementById("detailPrice").textContent = formatUSD(p.price);
   document.getElementById("detailStory").textContent = p.story;
 
   document.getElementById("detailSpecs").innerHTML = `
-    <li><span>Leather</span><span>${p.material}</span></li>
+    <li><span>Materials</span><span>${p.materials}</span></li>
     <li><span>Capacity</span><span>${p.capacity}</span></li>
-    <li><span>Construction</span><span>${p.construction}</span></li>
-    <li><span>Turnaround</span><span>${p.leadTime}</span></li>
+    <li><span>Turnaround</span><span>${p.turnaround}</span></li>
     <li><span>Warranty</span><span>${p.warranty}</span></li>
   `;
 
   const stripeBtn = document.getElementById("detailStripeBtn");
   if (p.stripeUrl) {
     stripeBtn.href = p.stripeUrl;
-    stripeBtn.textContent = `Buy Now with Stripe — ${formatUSD(p.price)}`;
+    stripeBtn.textContent = `Buy Now — ${formatUSD(p.price)}`;
   } else {
     stripeBtn.href = "#craft";
-    stripeBtn.textContent = "Stripe Payment Link (Phase 4)";
+    stripeBtn.textContent = "Stripe Checkout (Phase 4)";
   }
 
   openOverlay(detailModal);
 }
 
 document.getElementById("detailFlipBtn").addEventListener("click", () => {
-  detailFlipped = !detailFlipped;
-  document.getElementById("detailFlipWrap").classList.toggle("is-flipped", detailFlipped);
+  detailFlipWrap.style.transition = "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)";
+  rotY = Math.round(rotY / 180) * 180 + 180;
+  rotX = 0;
+  applyDetailTransform();
 });
 
 document.getElementById("detailAddCartBtn").addEventListener("click", () => {
@@ -352,7 +428,7 @@ document.getElementById("detailAddCartBtn").addEventListener("click", () => {
 });
 
 /* =========================================================
-   HERO INTERACTIONS (Subtle scroll turn + Take a look)
+   HERO INTERACTIONS
    ========================================================= */
 (function initHero() {
   const objectWrap = document.getElementById("heroObjectWrap");
@@ -365,16 +441,16 @@ document.getElementById("detailAddCartBtn").addEventListener("click", () => {
     "scroll",
     () => {
       const progress = Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * 0.75)));
-      const rotY = progress * 28;
-      const translateY = progress * -18;
-      objectWrap.style.transform = `translateY(${translateY}px) rotateY(${rotY}deg)`;
+      const ry = progress * 28;
+      const ty = progress * -18;
+      objectWrap.style.transform = `translateY(${ty}px) rotateY(${ry}deg)`;
     },
     { passive: true }
   );
 })();
 
 /* =========================================================
-   RENDER 2 CLEAN SECTIONS: WALLETS + BELTS & SMALL GOODS
+   RENDER 2 CLEAN SECTIONS: 4 WALLETS + BELTS & SMALL GOODS
    ========================================================= */
 function renderSectionGrid(containerId, sectionName) {
   const grid = document.getElementById(containerId);
@@ -383,22 +459,17 @@ function renderSectionGrid(containerId, sectionName) {
   grid.innerHTML = items
     .map(
       (p) => `
-      <article class="hg-item ${p.isSlanted ? "is-slanted" : ""}">
+      <article class="hg-item ${p.isSlanted ? "is-slanted" : ""} ${p.isWide ? "is-wide" : ""}">
         <div class="hg-media-wrap" data-detail="${p.id}">
-          <img class="hg-img hg-img-front ${p.isRender ? "is-render" : ""}" src="${p.front}" alt="${p.name}" loading="lazy" />
-          <img class="hg-img hg-img-back ${p.isRender ? "is-render" : ""}" src="${p.back}" alt="${p.name} reverse view" loading="lazy" />
+          <div class="hg-media-inner">
+            <img class="hg-img hg-img-front ${p.isRender ? "is-render" : ""}" src="${p.front}" alt="${p.name}" loading="lazy" />
+            <img class="hg-img hg-img-back ${p.isRender ? "is-render" : ""}" src="${p.back}" alt="${p.name} reverse view" loading="lazy" />
+          </div>
         </div>
         <div class="hg-caption" data-detail="${p.id}">
-          <h3 class="hg-title">${p.name} . ${p.material}</h3>
+          <h3 class="hg-title">${p.name}</h3>
           <p class="hg-price">${formatUSD(p.price)}</p>
-          <button class="hg-cart-icon-btn" data-add="${p.id}" type="button" aria-label="Add ${p.name} to cart" title="Add to cart">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 7h12l-1 13H7L6 7z" />
-              <path d="M9 7V5a3 3 0 0 1 6 0v2" />
-              <line x1="12" y1="11" x2="12" y2="16" />
-              <line x1="9.5" y1="13.5" x2="14.5" y2="13.5" />
-            </svg>
-          </button>
+          <button class="hg-plus-btn" data-add="${p.id}" type="button" aria-label="Add ${p.name} to cart" title="Add to cart">+</button>
         </div>
       </article>
     `
