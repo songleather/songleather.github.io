@@ -1,48 +1,83 @@
-# Song Leather Website — Progress Tracker
+# Song Leather Website & Launch Plan — Progress Tracker
 
-**Target URL:** `https://songleather.github.io`  
+**Target URL:** `https://songleather.github.io` *(testbed; custom domain later)*  
 **Repository:** `https://github.com/songleather/songleather.github.io.git`  
 **Local Path:** `website/`
 
 ---
 
-## Current Phase
+## Locked Business & Catalog Spec (Phase 1 Complete)
+
+- **Business Model:** Lean, high-margin side craft business (~1 piece/week capacity).
+- **Fulfillment:** 100% Made-to-Order (MTO), 1–2 week turnaround while gauging demand.
+- **Primary Leather:** **Conceria Walpier Buttero** (Italian full-grain vegetable-tanned leather).
+- **Pricing Strategy:** Accessible pricing on fast origami/folding pieces + high premium pricing on hand-stitched pieces so every stitched order pays generously for time.
+- **Shipping:** US-only.
+- **Warranty:** **5-Year Stitch Warranty**.
+- **Excluded from v1:** The Chord, Solo V2, Artemis Carving Knife, V1/V2 Slip Sheaths.
+
+### Final v1 Product Lineup & Pricing
+
+| Product | Category | Construction | SKU | Price |
+|---|---|---|---|---:|
+| **The Unison** | Origami / Folding *(Focus)* | No-stitch single-piece fold (Buttero) | `SL-FW-UNISON-V1` | **$45** |
+| **The Cadence** | Origami / Folding *(Focus)* | One-stitch fold (Buttero) | `SL-FW-CADENCE-V1` | **$55** |
+| **The Duet** | Origami / Folding *(Focus)* | Two-piece interlocking fold (Buttero) | `SL-FW-DUET-V1` | **$65** |
+| **The Solo** | Cardholder *(High-Margin Stitched)* | V1 three-pocket hand saddle-stitched (Buttero) | `SL-CH-SOLO-V1` | **$95** |
+| **The Opus** | Bifold *(High-Margin Stitched)* | Flagship vertical bifold, hand-stitched (Buttero) | `SL-BF-OPUS-V1` | **$185** |
+| **Shell Cordovan Edition** | MTO Upgrade | Premium Shell Cordovan | `SL-MTO-CORDOVAN` | **$225** |
+| **Basic Veg-Tan Belt** | Belt (MTO) | Custom waist size, basic buckle | `SL-BELT-0001` | **$75** |
+| **Leather Keychain** | Small Item | Handcrafted Buttero keychain | `SL-SM-KEYCHAIN-V1` | **$25** |
+
+---
+
+## Phased Build & Launch Roadmap
+
+### Phase 0 — Foundation & Mockup
 - [x] Clone `songleather.github.io` repo into `website/`
 - [x] Ignore nested `website/` repo in parent `Song Leather/.gitignore`
-- [x] Audit existing wallet photos & Fusion 360 `.f3d` CAD assets
-- [x] Create progress tracker (`PROGRESS.md`)
-- [x] Build interactive animation mockup (`index.html`, `styles.css`, `app.js`)
-- [ ] Review mockup & decide visual direction (layout, typography, colors, sections)
-- [ ] Generate isolated Blender renders + pixel-aligned line-art outlines (via Blender agent)
-- [ ] Swap placeholder/unisolated photos with Blender studio renders + real leather detail shots
-- [ ] Finalize full site content (About / Origin Story, Etsy/checkout links, mobile polish)
-- [ ] Push to `main` and verify live deployment at `https://songleather.github.io`
+- [x] Build interactive animation mockup v0.1 (`index.html`, `styles.css`, `app.js`)
+- [ ] Grant `max-song-04` collaborator access on `songleather/songleather.github.io` and push `main`
+
+### Phase 1 — Business & Catalog Lock *(Complete)*
+- [x] Lock product lineup (5 wallets: Unison, Cadence, Duet, Solo V1, Opus; remove Chord & Solo V2; keep Basic Belt & Keychain; ignore Knife & Sheaths)
+- [x] Lock primary leather (**Buttero**), MTO fulfillment (~1/week), US-only shipping, **5-Year Stitch Warranty**
+- [x] Lock high-margin pricing ladder (accessible origami folds, premium hand-stitched tiers, $75 belt, $25 keychain, $225 Shell Cordovan)
+- [x] Curate award-winning product website inspiration links
+
+### Phase 2 — Visual Assets *(In Progress — Parallel Blender Session)*
+- [ ] Isolated Blender studio renders (`front.png`, `back.png`) + pixel-aligned hero pairs (`hero_color.png`, `hero_outline.png`) for the 5 wallets
+- [ ] Clean product visuals for Basic Veg-Tan Belt and Leather Keychain
+- [ ] Pair renders with 1–2 real Buttero macro/patina photos
+
+### Phase 3 — Production Site Build (`website/`)
+- [ ] Review Phase 2 Blender outputs & integrate into Hero (Liquid Cursor Reveal)
+- [ ] Refine 5-Wallet 3D Cylindrical Carousel + 3D Product Flip + Label Swap
+- [ ] Add Basic MTO Belt section (wide layout + waist-size guide) + Keychain card
+- [ ] Add Origin Story, Buttero Craft, 5-Year Stitch Warranty & Shell Cordovan ($225) MTO inquiry
+- [ ] Mobile/touch polish & image optimization (WebP)
+
+### Phase 4 — Stripe Checkout & Security
+- [ ] Set up Stripe account & create **Stripe Payment Links** for each item (with Waist Size & Leather Color custom fields)
+- [ ] Wire "Buy Now" buttons (zero secret keys in repo; 100% Stripe-hosted PCI-compliant checkout)
+- [ ] Add Shipping (US-only), 5-Year Stitch Warranty, Returns & Privacy footer
+- [ ] End-to-end test purchase in Stripe Test Mode
+
+### Phase 5 — Launch & Custom Domain
+- [ ] Push live to `https://songleather.github.io` to verify everything in production
+- [ ] Buy custom domain (`songleather.com` or preferred) and connect HTTPS hosting
+- [ ] Link from Instagram, TikTok, and Etsy
 
 ---
 
-## Animation & Interaction Experiments (Mockup v0.1)
+## Asset Status by Product
 
-| Effect | Inspiration | Status | Notes |
-|---|---|---|---|
-| **Liquid Cursor Reveal** | Lando Norris (`landonorris.com`) | Prototype built | Hero canvas with organic metaball/fluid cursor trail revealing real leather photo beneath minimalist technical outline |
-| **3D Cylindrical Carousel** | AniUI `Carousel3D` | Prototype built | 6-wallet 3D ring (`The Opus`, `The Solo`, `The Chord`, `The Unison`, `The Cadence`, `The Duet`) with drag, wheel, keyboard, and click-to-center |
-| **3D Product Flip + Label Swap** | 3D product flip reel | Prototype built | Click active wallet (or Flip button) to rotate 180° in 3D and swap between front model name and back specs/pricing/material editions |
-
----
-
-## Asset Status by Wallet Model
-
-| Model | SKU | Real Photo (Unisolated) | Fusion `.f3d` CAD | Blender Studio Render (Front/Back) | Hero Outline + Reveal Pair |
+| Product | SKU | Photo | CAD (`.f3d`) | Blender Renders | Stripe Link |
 |---|---|---|---|---|---|
-| **The Opus** (Vertical Bifold) | `SL-BF-OPUS-V1` | `assets/photos/opus.jpg` | `Designs/leather-goods/bifolds/opus/cad/SL-OPUS-0001-P00-R01.f3d` | Pending | Pending |
-| **The Solo** (3-Pocket Cardholder) | `SL-CH-SOLO-V2` | `assets/photos/solo.jpg` | — | Pending | Pending |
-| **The Chord** (5-Pocket Cardholder) | `SL-CH-CHORD-V1` | `assets/photos/chord.jpg` | `Designs/leather-goods/cardholders/chord/cad/SL-CHORD-0001-P00-R01.f3d` | Pending | Pending |
-| **The Unison** (No-Stitch Folding) | `SL-FW-UNISON-V1` | `assets/photos/unison.jpg` | `Designs/leather-goods/folding/unison/cad/SL-UNISON-0001-P00-R01.f3d` | Pending | Pending |
-| **The Cadence** (One-Stitch Folding) | `SL-FW-CADENCE-V1` | `assets/photos/cadence.jpg` | `Designs/leather-goods/folding/cadence/cad/SL-CADENCE-0001-P00-R01.f3d` | Pending | Pending |
-| **The Duet** (Double-Piece Folding) | `SL-FW-DUET-V1` | Blueprint placeholder | `Designs/leather-goods/folding/duet/cad/SL-DUET-0001-P00-R01.f3d` | Pending | Pending |
-
----
-
-## Decision Log
-
-- **2026-12-08:** Set up `website/` as a standalone GitHub Pages repo targeting `songleather.github.io`. Built static HTML/CSS/JS mockup first (zero build step) so all three signature animations can be felt directly in the browser before committing to full architecture and Blender asset production.
+| **The Unison** | `SL-FW-UNISON-V1` | `assets/photos/unison.jpg` | Yes | In progress | Pending |
+| **The Cadence** | `SL-FW-CADENCE-V1` | `assets/photos/cadence.jpg` | Yes | In progress | Pending |
+| **The Duet** | `SL-FW-DUET-V1` | Pending | Yes | In progress | Pending |
+| **The Solo (V1)** | `SL-CH-SOLO-V1` | `assets/photos/solo.jpg` | — | In progress | Pending |
+| **The Opus** | `SL-BF-OPUS-V1` | `assets/photos/opus.jpg` | Yes | In progress | Pending |
+| **Basic Veg-Tan Belt** | `SL-BELT-0001` | Pending | Yes | Pending | Pending |
+| **Leather Keychain** | `SL-SM-KEYCHAIN-V1` | `photos/small-item_keychain_02.jpg` | Yes | Pending | Pending |
