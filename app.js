@@ -1,20 +1,17 @@
 /* =========================================================
-   Song Leather — Production Interactive Site
-   Brand Identity Locked:
-   - Washed-out cream ground (#F4F1EA), floating borderless header
-   - Cormorant Garamond Title Case wordmark (tight tracking) + bold 2.6 mark
-   - 4-Wallet Lineup (Unison, Cadence, Duet, Opus) + Shell Cordovan + Belt + Keychain
-   - Pure craft scroll-turning hero (no liquid reveal)
-   - 3D Cylindrical Carousel + Front/Back Flip + Hardgraft Borderless Grid
+   Song Leather — Minimalist Storefront
+   - Left floating brand, Right floating nav (Cart hides 0)
+   - High, large real Unison hero with serif overlay
+   - 2 clean borderless sections: Wallets & Belts/Small Goods
    ========================================================= */
 
 const PRODUCTS = [
   {
     id: "unison",
     name: "The Unison",
-    subtitle: "No-Stitch Folding Wallet",
+    subtitle: "No-stitch origami wallet",
     material: "Buttero",
-    category: "origami",
+    section: "wallets",
     categoryLabel: "ORIGAMI FOLD",
     sku: "SL-FW-UNISON-V1",
     price: 45,
@@ -25,16 +22,14 @@ const PRODUCTS = [
     story: "One single, unbroken voice — ultra-minimalist single piece of Italian Buttero folded cleanly with zero thread.",
     front: "assets/renders/unison/front.png",
     back: "assets/renders/unison/back.png",
-    inCarousel: true,
-    featuredKicker: "BEST SELLER · NO-STITCH FOLD",
     stripeUrl: null,
   },
   {
     id: "cadence",
     name: "The Cadence",
-    subtitle: "One-Stitch Folding Wallet",
+    subtitle: "One-stitch origami wallet",
     material: "Buttero",
-    category: "origami",
+    section: "wallets",
     categoryLabel: "ORIGAMI FOLD",
     sku: "SL-FW-CADENCE-V1",
     price: 55,
@@ -45,16 +40,14 @@ const PRODUCTS = [
     story: "The resolving point that brings a phrase to rest — an origami Buttero fold anchored by one crisp saddle-stitch line.",
     front: "assets/renders/cadence/front.png",
     back: "assets/renders/cadence/back.png",
-    inCarousel: true,
-    featuredKicker: "BEST SELLER · ONE-STITCH FOLD",
     stripeUrl: null,
   },
   {
     id: "duet",
     name: "The Duet",
-    subtitle: "Two-Piece Folding Wallet",
+    subtitle: "Two-piece folding wallet",
     material: "Two-Tone Buttero",
-    category: "origami",
+    section: "wallets",
     categoryLabel: "ORIGAMI FOLD",
     sku: "SL-FW-DUET-V1",
     price: 65,
@@ -65,7 +58,6 @@ const PRODUCTS = [
     story: "Two distinct leather tones woven into one — compact two-piece folding structure crafted in Italian Buttero.",
     front: "assets/renders/duet/front.png",
     back: "assets/renders/duet/back.png",
-    inCarousel: true,
     stripeUrl: null,
   },
   {
@@ -73,7 +65,7 @@ const PRODUCTS = [
     name: "The Opus",
     subtitle: "Vertical Bifold",
     material: "Buttero",
-    category: "stitched",
+    section: "wallets",
     categoryLabel: "HAND-STITCHED FLAGSHIP",
     sku: "SL-BF-OPUS-V1",
     price: 185,
@@ -84,16 +76,14 @@ const PRODUCTS = [
     story: "A composer's signature work — flagship vertical bifold hand-stitched in Italian Buttero with full everyday capacity.",
     front: "assets/renders/opus/front.png",
     back: "assets/renders/opus/back.png",
-    inCarousel: true,
-    featuredKicker: "FLAGSHIP · HAND-STITCHED BIFOLD",
     stripeUrl: null,
   },
   {
     id: "cordovan",
     name: "Shell Cordovan Edition",
-    subtitle: "Made-to-Order Material Upgrade",
+    subtitle: "Made-to-Order Upgrade",
     material: "Shell Cordovan",
-    category: "stitched",
+    section: "wallets",
     categoryLabel: "MTO LUXURY EDITION",
     sku: "SL-MTO-CORDOVAN",
     price: 225,
@@ -104,15 +94,14 @@ const PRODUCTS = [
     story: "Crafted to order in heirloom Shell Cordovan — prized for its dense, poreless grain and deep glassy patina.",
     front: "assets/renders/opus/front.png",
     back: "assets/renders/opus/back.png",
-    inCarousel: false,
     stripeUrl: null,
   },
   {
     id: "belt",
     name: "Basic Veg-Tan Belt",
-    subtitle: "Custom Waist Size · Made to Order",
+    subtitle: "Custom Waist Size · MTO",
     material: "Full-Grain Veg-Tan",
-    category: "belts-small",
+    section: "belts-small",
     categoryLabel: "MADE-TO-ORDER BELT",
     sku: "SL-BELT-0001",
     price: 75,
@@ -120,10 +109,9 @@ const PRODUCTS = [
     construction: "Single-piece 1.5″ strap + solid hardware",
     leadTime: "Made to order · 1–2 weeks",
     warranty: "5-Year Hardware & Craft Warranty",
-    story: "Cut to your exact waist measurement from thick full-grain vegetable-tanned leather with hand-burnished edges and a clean classic buckle.",
+    story: "Cut to your exact waist measurement from thick full-grain vegetable-tanned leather with hand-burnished edges and a classic buckle.",
     front: "assets/renders/belt/front.png",
     back: "assets/renders/belt/back.png",
-    inCarousel: false,
     stripeUrl: null,
   },
   {
@@ -131,7 +119,7 @@ const PRODUCTS = [
     name: "Leather Keychain",
     subtitle: "Everyday Carry Key Loop",
     material: "Buttero",
-    category: "belts-small",
+    section: "belts-small",
     categoryLabel: "SMALL GOODS",
     sku: "SL-SM-KEYCHAIN-V1",
     price: 25,
@@ -142,16 +130,14 @@ const PRODUCTS = [
     story: "A clean, pocket-friendly Buttero key loop designed to age alongside your wallet and belt.",
     front: "assets/renders/keychain/front.png",
     back: "assets/renders/keychain/back.png",
-    inCarousel: false,
     stripeUrl: null,
   },
 ];
 
-const CAROUSEL_WALLETS = PRODUCTS.filter((p) => p.inCarousel);
 const formatUSD = (n) => `$${n.toFixed(2)} USD`;
 
 /* =========================================================
-   STATE: CART & OVERLAYS
+   OVERLAYS & CART (Cart hides 0; displays count only when >= 1)
    ========================================================= */
 let cart = [];
 const backdrop = document.getElementById("backdrop");
@@ -198,9 +184,18 @@ document.getElementById("searchOpenBtn").addEventListener("click", () => {
   setTimeout(() => input.focus(), 40);
 });
 
-/* =========================================================
-   CART LOGIC
-   ========================================================= */
+function updateCartBadge() {
+  const total = cart.reduce((sum, i) => sum + i.qty, 0);
+  const badge = document.getElementById("cartCount");
+  if (total > 0) {
+    badge.textContent = String(total);
+    badge.hidden = false;
+  } else {
+    badge.textContent = "";
+    badge.hidden = true;
+  }
+}
+
 function addToCart(productId, openDrawer = true) {
   const prod = PRODUCTS.find((p) => p.id === productId);
   if (!prod) return;
@@ -221,11 +216,6 @@ function updateQty(productId, delta) {
   renderCart();
 }
 
-function updateCartBadge() {
-  const total = cart.reduce((sum, i) => sum + i.qty, 0);
-  document.getElementById("cartCount").textContent = `(${total})`;
-}
-
 function renderCart() {
   const container = document.getElementById("cartItems");
   const subtotalEl = document.getElementById("cartSubtotal");
@@ -233,7 +223,7 @@ function renderCart() {
   statusEl.hidden = true;
 
   if (cart.length === 0) {
-    container.innerHTML = `<p class="cart-empty">Your cart is empty. Select a wallet, belt, or keychain to begin an order.</p>`;
+    container.innerHTML = `<p class="cart-empty">Your cart is empty.</p>`;
     subtotalEl.textContent = "$0.00 USD";
     return;
   }
@@ -277,7 +267,7 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
   }
   statusEl.hidden = false;
   statusEl.textContent =
-    "Stripe Payment Links will be connected here in Phase 4. Ready to take secure US orders with Apple Pay, Google Pay, and cards.";
+    "Stripe Payment Links will be connected here in Phase 4 for secure US checkout.";
 });
 
 /* =========================================================
@@ -290,8 +280,7 @@ function renderSearchResults(query) {
       !q ||
       p.name.toLowerCase().includes(q) ||
       p.subtitle.toLowerCase().includes(q) ||
-      p.material.toLowerCase().includes(q) ||
-      p.categoryLabel.toLowerCase().includes(q)
+      p.material.toLowerCase().includes(q)
   );
 
   const wrap = document.getElementById("searchResults");
@@ -361,7 +350,7 @@ function openProductDetail(productId) {
     stripeBtn.textContent = `Buy Now with Stripe — ${formatUSD(p.price)}`;
   } else {
     stripeBtn.href = "#craft";
-    stripeBtn.textContent = "Stripe Payment Link (Wiring in Phase 4)";
+    stripeBtn.textContent = "Stripe Payment Link (Phase 4)";
   }
 
   openOverlay(detailModal);
@@ -377,293 +366,63 @@ document.getElementById("detailAddCartBtn").addEventListener("click", () => {
 });
 
 /* =========================================================
-   PART 1: HERO CENTERPIECE (Scroll-turning floating cutout,
-   tucked serif title, best-seller cycling — NO liquid reveal)
+   HERO INTERACTIONS (Subtle scroll turn + Take a look)
    ========================================================= */
-(function initHeroCenterpiece() {
+(function initHero() {
   const objectWrap = document.getElementById("heroObjectWrap");
-  const heroImg = document.getElementById("heroProductImg");
-  const tuckedTitle = document.getElementById("heroTuckedTitle");
-  const heroKicker = document.getElementById("heroKicker");
-  const heroQuickOrderBtn = document.getElementById("heroQuickOrderBtn");
-  const tabs = document.querySelectorAll("#heroSwitcher .hero-tab");
+  const takeALookBtn = document.getElementById("heroTakeALookBtn");
 
-  let activeHeroId = "unison";
-
-  heroQuickOrderBtn.addEventListener("click", () => addToCart(activeHeroId, true));
-  objectWrap.addEventListener("click", () => openProductDetail(activeHeroId));
-  objectWrap.style.cursor = "pointer";
+  objectWrap.addEventListener("click", () => openProductDetail("unison"));
+  takeALookBtn.addEventListener("click", () => openProductDetail("unison"));
 
   window.addEventListener(
     "scroll",
     () => {
-      const y = window.scrollY;
-      const progress = Math.max(0, Math.min(1, y / (window.innerHeight * 0.85)));
-      const rotY = progress * 40;
-      const rotX = progress * -8;
-      const translateY = progress * -24;
-      const scale = 1 - progress * 0.08;
-      objectWrap.style.transform = `translateY(${translateY}px) rotateY(${rotY}deg) rotateX(${rotX}deg) scale(${scale})`;
+      const progress = Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * 0.75)));
+      const rotY = progress * 28;
+      const translateY = progress * -18;
+      objectWrap.style.transform = `translateY(${translateY}px) rotateY(${rotY}deg)`;
     },
     { passive: true }
   );
-
-  function selectHeroWallet(id) {
-    const p = PRODUCTS.find((x) => x.id === id);
-    if (!p) return;
-    activeHeroId = id;
-    heroImg.style.opacity = "0";
-    setTimeout(() => {
-      heroImg.src = p.front;
-      heroImg.alt = `${p.name} — Song Leather`;
-      heroImg.style.opacity = "1";
-    }, 140);
-
-    tuckedTitle.textContent = p.name;
-    heroKicker.textContent = p.featuredKicker || p.categoryLabel;
-    heroQuickOrderBtn.textContent = `Order ${p.name} — $${p.price} USD →`;
-
-    tabs.forEach((b) => {
-      const match = b.dataset.id === id;
-      b.classList.toggle("active", match);
-      b.setAttribute("aria-selected", String(match));
-    });
-  }
-
-  tabs.forEach((btn) => {
-    btn.addEventListener("click", () => selectHeroWallet(btn.dataset.id));
-  });
 })();
 
 /* =========================================================
-   PART 2: 4-WALLET 3D CAROUSEL + FRONT/BACK 3D FLIP
+   RENDER 2 CLEAN SECTIONS: WALLETS + BELTS & SMALL GOODS
    ========================================================= */
-(function initCarousel3D() {
-  const viewport = document.getElementById("carouselViewport");
-  const ring = document.getElementById("carouselRing");
-  const dotsWrap = document.getElementById("carouselDots");
-  const prevBtn = document.getElementById("prevBtn");
-  const nextBtn = document.getElementById("nextBtn");
-  const flipBtn = document.getElementById("flipBtn");
-  const flipBtnText = document.getElementById("flipBtnText");
-  const carouselAddBtn = document.getElementById("carouselAddBtn");
+function renderSectionGrid(containerId, sectionName) {
+  const grid = document.getElementById(containerId);
+  const items = PRODUCTS.filter((p) => p.section === sectionName);
 
-  const labelSwapInner = document.getElementById("labelSwapInner");
-  const frontCategory = document.getElementById("frontCategory");
-  const frontTitle = document.getElementById("frontTitle");
-  const frontSubtitle = document.getElementById("frontSubtitle");
-  const backSku = document.getElementById("backSku");
-  const backTitle = document.getElementById("backTitle");
-  const backSubtitle = document.getElementById("backSubtitle");
-
-  const count = CAROUSEL_WALLETS.length;
-  const stepDeg = 360 / count;
-
-  let currentAngle = 0;
-  let targetAngle = 0;
-  let activeIndex = 0;
-  let isFlipped = false;
-
-  const slots = [];
-  const flipObjects = [];
-  const jumpBtns = [];
-
-  CAROUSEL_WALLETS.forEach((w, idx) => {
-    const slot = document.createElement("div");
-    slot.className = "carousel-slot";
-    slot.innerHTML = `
-      <div class="flip-object">
-        <div class="flip-face flip-front">
-          <img src="${w.front}" alt="${w.name} front" draggable="false" />
+  grid.innerHTML = items
+    .map(
+      (p) => `
+      <article class="hg-item">
+        <div class="hg-media-wrap" data-detail="${p.id}">
+          <img class="hg-img hg-img-front" src="${p.front}" alt="${p.name}" loading="lazy" />
+          <img class="hg-img hg-img-back" src="${p.back}" alt="${p.name} reverse view" loading="lazy" />
+          <button class="hg-add-btn" data-add="${p.id}" type="button">ADD TO CART</button>
         </div>
-        <div class="flip-face flip-back">
-          <img src="${w.back}" alt="${w.name} reverse" draggable="false" />
+        <div class="hg-caption" data-detail="${p.id}">
+          <h3 class="hg-title">${p.name} . ${p.material}</h3>
+          <p class="hg-price">${formatUSD(p.price)}</p>
         </div>
-      </div>
-    `;
+      </article>
+    `
+    )
+    .join("");
 
-    const flipObj = slot.querySelector(".flip-object");
-    slot.addEventListener("click", () => {
-      if (didDrag) return;
-      if (idx === activeIndex) setFlipped(!isFlipped);
-      else goToIndex(idx);
-    });
-
-    ring.appendChild(slot);
-    slots.push(slot);
-    flipObjects.push(flipObj);
-
-    const jump = document.createElement("button");
-    jump.type = "button";
-    jump.className = "jump-btn";
-    jump.textContent = w.name;
-    jump.addEventListener("click", () => goToIndex(idx));
-    dotsWrap.appendChild(jump);
-    jumpBtns.push(jump);
-  });
-
-  function updateLabel(idx) {
-    const w = CAROUSEL_WALLETS[idx];
-    frontCategory.textContent = `${w.categoryLabel} · 0${idx + 1} / 0${count}`;
-    frontTitle.textContent = `${w.name} . ${w.material}`;
-    frontSubtitle.textContent = formatUSD(w.price);
-
-    backSku.textContent = `${w.sku} · REVERSE / INTERIOR VIEW`;
-    backTitle.textContent = w.capacity;
-    backSubtitle.textContent = `${w.construction} · ${w.warranty}`;
-
-    jumpBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
-  }
-
-  function setFlipped(state) {
-    isFlipped = state;
-    flipObjects.forEach((obj, i) => obj.classList.toggle("is-flipped", isFlipped && i === activeIndex));
-    labelSwapInner.classList.toggle("is-flipped", isFlipped);
-    flipBtnText.textContent = isFlipped ? "Show Front" : "Flip Wallet";
-  }
-
-  function normalize(i) {
-    return ((i % count) + count) % count;
-  }
-
-  function goToIndex(idx) {
-    const target = normalize(idx);
-    let diff = target - activeIndex;
-    if (diff > count / 2) diff -= count;
-    if (diff < -count / 2) diff += count;
-
-    if (isFlipped) setFlipped(false);
-    activeIndex = target;
-    targetAngle -= diff * stepDeg;
-    updateLabel(activeIndex);
-  }
-
-  prevBtn.addEventListener("click", () => goToIndex(activeIndex - 1));
-  nextBtn.addEventListener("click", () => goToIndex(activeIndex + 1));
-  flipBtn.addEventListener("click", () => setFlipped(!isFlipped));
-  carouselAddBtn.addEventListener("click", () => addToCart(CAROUSEL_WALLETS[activeIndex].id, true));
-
-  let dragging = false;
-  let didDrag = false;
-  let startX = 0;
-  let dragStartAngle = 0;
-
-  viewport.addEventListener("pointerdown", (e) => {
-    dragging = true;
-    didDrag = false;
-    startX = e.clientX;
-    dragStartAngle = targetAngle;
-    viewport.classList.add("dragging");
-    viewport.setPointerCapture(e.pointerId);
-  });
-
-  viewport.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
-    const dx = e.clientX - startX;
-    if (Math.abs(dx) > 6) didDrag = true;
-    targetAngle = dragStartAngle + dx * 0.34;
-  });
-
-  function endDrag() {
-    if (!dragging) return;
-    dragging = false;
-    viewport.classList.remove("dragging");
-    const snapped = Math.round(-targetAngle / stepDeg);
-    targetAngle = -snapped * stepDeg;
-    const nextIdx = normalize(snapped);
-    if (nextIdx !== activeIndex) {
-      if (isFlipped) setFlipped(false);
-      activeIndex = nextIdx;
-      updateLabel(activeIndex);
-    }
-    setTimeout(() => {
-      didDrag = false;
-    }, 30);
-  }
-
-  viewport.addEventListener("pointerup", endDrag);
-  viewport.addEventListener("pointercancel", endDrag);
-
-  function renderLoop() {
-    currentAngle += (targetAngle - currentAngle) * 0.12;
-    const radius = window.innerWidth < 640 ? 215 : 310;
-
-    slots.forEach((slot, idx) => {
-      const angle = idx * stepDeg + currentAngle;
-      const cosFront = Math.cos((angle * Math.PI) / 180);
-      const depth = (cosFront + 1) * 0.5;
-      slot.style.transform = `rotateY(${angle}deg) translateZ(${radius}px) scale(${0.82 + depth * 0.18})`;
-      slot.style.opacity = (0.28 + depth * 0.72).toFixed(3);
-      slot.style.zIndex = String(Math.round(depth * 100));
-      slot.classList.toggle("is-active", idx === activeIndex);
-    });
-
-    requestAnimationFrame(renderLoop);
-  }
-
-  updateLabel(0);
-  renderLoop();
-})();
-
-/* =========================================================
-   PART 3: HARDGRAFT-STYLE BORDERLESS PRODUCT GRID
-   ========================================================= */
-(function initHardgraftGrid() {
-  const grid = document.getElementById("productGrid");
-  const filterBtns = document.querySelectorAll("#filterTabs .filter-tab");
-
-  function renderGrid(filter) {
-    const items = filter === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.category === filter);
-
-    grid.innerHTML = items
-      .map((p) => {
-        const note =
-          p.id === "cordovan"
-            ? "Made to order · Any model"
-            : p.id === "belt"
-            ? "Custom waist size · MTO"
-            : p.subtitle;
-
-        return `
-          <article class="hg-item">
-            <div class="hg-media-wrap" data-detail="${p.id}">
-              <img class="hg-img hg-img-front" src="${p.front}" alt="${p.name}" loading="lazy" />
-              <img class="hg-img hg-img-back" src="${p.back}" alt="${p.name} reverse view" loading="lazy" />
-              <button class="hg-add-btn" data-add="${p.id}" type="button">ADD TO CART</button>
-            </div>
-            <div class="hg-caption" data-detail="${p.id}">
-              <h3 class="hg-title">${p.name} . ${p.material}</h3>
-              <p class="hg-price">${formatUSD(p.price)}</p>
-              <p class="hg-note">${note}</p>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
-
-    grid.querySelectorAll("[data-add]").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        addToCart(btn.dataset.add, true);
-      });
-    });
-
-    grid.querySelectorAll("[data-detail]").forEach((el) => {
-      el.addEventListener("click", () => openProductDetail(el.dataset.detail));
-    });
-  }
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-      renderGrid(btn.dataset.filter);
+  grid.querySelectorAll("[data-add]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      addToCart(btn.dataset.add, true);
     });
   });
 
-  renderGrid("all");
-})();
+  grid.querySelectorAll("[data-detail]").forEach((el) => {
+    el.addEventListener("click", () => openProductDetail(el.dataset.detail));
+  });
+}
+
+renderSectionGrid("walletsGrid", "wallets");
+renderSectionGrid("beltsSmallGrid", "belts-small");
