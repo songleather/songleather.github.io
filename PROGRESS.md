@@ -15,6 +15,13 @@
 - **Shipping:** US-only.
 - **Warranty:** **5-Year Stitch Warranty**.
 - **Excluded from v1:** The Chord, Solo V2, Artemis Carving Knife, V1/V2 Slip Sheaths.
+- **Future Product Expansion (Post-v1):** Simple Notebook Covers, Valet Trays, Keychain Add-Ons & Small Carry Accessories.
+
+### Locked Visual Direction (Hardgraft-Inspired Minimalism)
+- **Canvas & Layout:** Warm stone/oatmeal background (`#E7E4DD`–`#EFECE6`), **no bordered product boxes** — isolated transparent Blender renders float directly on the canvas with soft grounded shadows, refined serif title + price centered beneath, and a crisp minimal `ORDER` / `ADD TO CART` tag at the bottom-right corner.
+- **Top Navigation Bar:** Ultra-minimal, English/USD only — Left: `MENU` · `SEARCH`, Center: `SONG LEATHER`, Right: `ORDERS / ACCOUNT` · `CART` *(no language/currency clutter)*.
+- **Hero Centerpiece:** Featured/best-seller wallet floating dead-center (able to cycle between best-sellers), **rotating smoothly as you scroll down**, with the model name **tucked subtly behind/under** the wallet edge + liquid cursor reveal interaction.
+- **Editorial Interludes:** Quiet, high-craft typographic statements between sections (*Wallets* → editorial words → *Belts & Small Goods* → editorial words → *Origin & Craft*).
 
 ### Final v1 Product Lineup & Pricing
 
@@ -46,7 +53,7 @@
 - [x] Curate award-winning product website inspiration links
 
 ### Phase 2 — Visual Assets *(In Progress — Parallel Blender Session)*
-- [ ] Isolated Blender studio renders (`front.png`, `back.png`) + pixel-aligned hero pairs (`hero_color.png`, `hero_outline.png`) for the 5 wallets
+- [x] Isolated Blender studio renders (`front.png`, `back.png`) + pixel-aligned hero pairs (`hero_color.png`, `hero_outline.png`) for the 5 wallets
 - [ ] Clean product visuals for Basic Veg-Tan Belt and Leather Keychain
 - [ ] Pair renders with 1–2 real Buttero macro/patina photos
 
@@ -74,10 +81,23 @@
 
 | Product | SKU | Photo | CAD (`.f3d`) | Blender Renders | Stripe Link |
 |---|---|---|---|---|---|
-| **The Unison** | `SL-FW-UNISON-V1` | `assets/photos/unison.jpg` | Yes | In progress | Pending |
-| **The Cadence** | `SL-FW-CADENCE-V1` | `assets/photos/cadence.jpg` | Yes | In progress | Pending |
-| **The Duet** | `SL-FW-DUET-V1` | Pending | Yes | In progress | Pending |
-| **The Solo (V1)** | `SL-CH-SOLO-V1` | `assets/photos/solo.jpg` | — | In progress | Pending |
-| **The Opus** | `SL-BF-OPUS-V1` | `assets/photos/opus.jpg` | Yes | In progress | Pending |
+| **The Unison** | `SL-FW-UNISON-V1` | `assets/photos/unison.jpg` | Yes | Verified · [Front](assets/renders/unison/front.png) / [interior](assets/renders/unison/back.png) · [Hero color](assets/renders/unison/hero_color.png) / [outline](assets/renders/unison/hero_outline.png) | Pending |
+| **The Cadence** | `SL-FW-CADENCE-V1` | `assets/photos/cadence.jpg` | Yes | Verified · [Front](assets/renders/cadence/front.png) / [reverse](assets/renders/cadence/back.png) · [Hero color](assets/renders/cadence/hero_color.png) / [outline](assets/renders/cadence/hero_outline.png) | Pending |
+| **The Duet** | `SL-FW-DUET-V1` | Pending | Yes | Verified · [Front](assets/renders/duet/front.png) / [reverse](assets/renders/duet/back.png) · [Hero color](assets/renders/duet/hero_color.png) / [outline](assets/renders/duet/hero_outline.png) | Pending |
+| **The Solo (V1)** | `SL-CH-SOLO-V1` | `assets/photos/solo.jpg` | — | Render verified (V1 reconstruction) · [Front](assets/renders/solo/front.png) / [reverse](assets/renders/solo/back.png) · [Hero color](assets/renders/solo/hero_color.png) / [outline](assets/renders/solo/hero_outline.png) | Pending |
+| **The Opus** | `SL-BF-OPUS-V1` | `assets/photos/opus.jpg` | Yes | Verified · [Front](assets/renders/opus/front.png) / [interior](assets/renders/opus/back.png) · [Hero color](assets/renders/opus/hero_color.png) / [outline](assets/renders/opus/hero_outline.png) | Pending |
 | **Basic Veg-Tan Belt** | `SL-BELT-0001` | Pending | Yes | Pending | Pending |
 | **Leather Keychain** | `SL-SM-KEYCHAIN-V1` | `photos/small-item_keychain_02.jpg` | Yes | Pending | Pending |
+
+### Supplemental render set
+
+The Chord (SL-CH-CHORD-V1) · Verified · [Front](assets/renders/chord/front.png) / [reverse](assets/renders/chord/back.png) · [Hero color](assets/renders/chord/hero_color.png) / [outline](assets/renders/chord/hero_outline.png)
+
+### Render and source notes
+
+All six render sets passed the 1200 × 1500 RGBA transparency and 1600 × 1000 hero background checks. Each hero pair shared the same camera and pose. Native-resolution silhouette comparisons found a 0 px horizontal and vertical offset in every pair. Background borders matched `#F6F3EE`, and the line art contained full-coverage `#2B241E` strokes.
+
+- Opus now uses a single shared stitch hole at each sewn corner, with approximately 2.7 mm spacing along both legs of the seam.
+- Solo V1 is a photo-based reconstruction. The front reference's revision, physical dimensions, and reverse pocket shape are unconfirmed.
+- Chord and Cadence use the studio's natural veg-tan material. Cadence depicts one stitch line along the bottom.
+- Unison and Duet use the extracted Fusion profiles and folded CAD previews. The posed folds and layer clearances were set in Blender. Duet uses a two-tone finish.
