@@ -20,7 +20,7 @@ const PRODUCTS = [
     leadTime: "Made to order · 1–2 weeks",
     warranty: "5-Year Craft Guarantee",
     story: "One single, unbroken voice — ultra-minimalist single piece of Italian Buttero folded cleanly with zero thread.",
-    front: "assets/renders/unison/front.png",
+    front: "assets/photos/unison-cutout.png",
     back: "assets/renders/unison/back.png",
     stripeUrl: null,
   },
@@ -38,7 +38,7 @@ const PRODUCTS = [
     leadTime: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "The resolving point that brings a phrase to rest — an origami Buttero fold anchored by one crisp saddle-stitch line.",
-    front: "assets/renders/cadence/front.png",
+    front: "assets/photos/cadence-cutout.png",
     back: "assets/renders/cadence/back.png",
     stripeUrl: null,
   },
@@ -58,6 +58,7 @@ const PRODUCTS = [
     story: "Two distinct leather tones woven into one — compact two-piece folding structure crafted in Italian Buttero.",
     front: "assets/renders/duet/front.png",
     back: "assets/renders/duet/back.png",
+    isRender: true,
     stripeUrl: null,
   },
   {
@@ -74,25 +75,7 @@ const PRODUCTS = [
     leadTime: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "A composer's signature work — flagship vertical bifold hand-stitched in Italian Buttero with full everyday capacity.",
-    front: "assets/renders/opus/front.png",
-    back: "assets/renders/opus/back.png",
-    stripeUrl: null,
-  },
-  {
-    id: "cordovan",
-    name: "Shell Cordovan Edition",
-    subtitle: "Made-to-Order Upgrade",
-    material: "Shell Cordovan",
-    section: "wallets",
-    categoryLabel: "MTO LUXURY EDITION",
-    sku: "SL-MTO-CORDOVAN",
-    price: 225,
-    capacity: "Available on any wallet model",
-    construction: "Premium horsehide shell · Hand-finished",
-    leadTime: "Made to order · 2 weeks",
-    warranty: "5-Year Stitch Warranty",
-    story: "Crafted to order in heirloom Shell Cordovan — prized for its dense, poreless grain and deep glassy patina.",
-    front: "assets/renders/opus/front.png",
+    front: "assets/photos/opus-cutout.png",
     back: "assets/renders/opus/back.png",
     stripeUrl: null,
   },
@@ -112,6 +95,7 @@ const PRODUCTS = [
     story: "Cut to your exact waist measurement from thick full-grain vegetable-tanned leather with hand-burnished edges and a classic buckle.",
     front: "assets/renders/belt/front.png",
     back: "assets/renders/belt/back.png",
+    isRender: true,
     stripeUrl: null,
   },
   {
@@ -130,6 +114,8 @@ const PRODUCTS = [
     story: "A clean, pocket-friendly Buttero key loop designed to age alongside your wallet and belt.",
     front: "assets/renders/keychain/front.png",
     back: "assets/renders/keychain/back.png",
+    isRender: true,
+    isSlanted: true,
     stripeUrl: null,
   },
 ];
@@ -397,15 +383,22 @@ function renderSectionGrid(containerId, sectionName) {
   grid.innerHTML = items
     .map(
       (p) => `
-      <article class="hg-item">
+      <article class="hg-item ${p.isSlanted ? "is-slanted" : ""}">
         <div class="hg-media-wrap" data-detail="${p.id}">
-          <img class="hg-img hg-img-front" src="${p.front}" alt="${p.name}" loading="lazy" />
-          <img class="hg-img hg-img-back" src="${p.back}" alt="${p.name} reverse view" loading="lazy" />
-          <button class="hg-add-btn" data-add="${p.id}" type="button">ADD TO CART</button>
+          <img class="hg-img hg-img-front ${p.isRender ? "is-render" : ""}" src="${p.front}" alt="${p.name}" loading="lazy" />
+          <img class="hg-img hg-img-back ${p.isRender ? "is-render" : ""}" src="${p.back}" alt="${p.name} reverse view" loading="lazy" />
         </div>
         <div class="hg-caption" data-detail="${p.id}">
           <h3 class="hg-title">${p.name} . ${p.material}</h3>
           <p class="hg-price">${formatUSD(p.price)}</p>
+          <button class="hg-cart-icon-btn" data-add="${p.id}" type="button" aria-label="Add ${p.name} to cart" title="Add to cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 7h12l-1 13H7L6 7z" />
+              <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+              <line x1="12" y1="11" x2="12" y2="16" />
+              <line x1="9.5" y1="13.5" x2="14.5" y2="13.5" />
+            </svg>
+          </button>
         </div>
       </article>
     `
