@@ -1,97 +1,481 @@
 /* =========================================================
-   Song Leather — Interactive Website Mockup v0.1
-   1. WebGL Liquid Cursor Reveal (Lando Norris style)
-   2. 3D Cylindrical Carousel (AniUI Carousel3D style)
-   3. 3D Product Flip + Kinetic Label Swap
+   Song Leather — Production Interactive Site (Phase 3 Build)
+   1. Hero Centerpiece: Scroll-rotation + Tucked Title
+      + Pixel-Aligned WebGL Liquid Cursor Reveal (Blender PNGs)
+   2. 5-Wallet 3D Cylindrical Carousel + Real Front/Back 3D Flip
+   3. Hardgraft-Style Borderless Product Grid + Quick-View
+   4. Client-Side Search, Menu & Stripe-Ready Cart Drawer
    ========================================================= */
 
-const WALLETS = [
+const PRODUCTS = [
   {
     id: "unison",
     name: "The Unison",
-    type: "No-Stitch Folding Wallet",
-    category: "ORIGAMI FOLD",
+    subtitle: "No-Stitch Folding Wallet",
+    material: "Buttero",
+    category: "origami",
+    categoryLabel: "ORIGAMI FOLD",
     sku: "SL-FW-UNISON-V1",
-    price: "$45",
-    capacity: "4–6 cards + bills",
-    construction: "Zero-thread single-piece Buttero fold",
-    editions: "Buttero Veg-Tan · Shell Cordovan ($225)",
-    story: "One single, unbroken voice — ultra-minimalist single piece of Italian Buttero folded without thread.",
-    image: "assets/photos/unison.jpg",
+    price: 45,
+    capacity: "4–6 cards + folded bills",
+    construction: "Zero-thread single-piece fold",
+    leadTime: "Made to order · 1–2 weeks",
+    warranty: "5-Year Craft Guarantee",
+    story: "One single, unbroken voice — ultra-minimalist single piece of Italian Buttero folded cleanly with zero thread.",
+    front: "assets/renders/unison/front.png",
+    back: "assets/renders/unison/back.png",
+    heroColor: "assets/renders/unison/hero_color.png",
+    heroOutline: "assets/renders/unison/hero_outline.png",
+    inCarousel: true,
+    featuredKicker: "BEST SELLER · NO-STITCH FOLD",
+    stripeUrl: null,
   },
   {
     id: "cadence",
     name: "The Cadence",
-    type: "One-Stitch Folding Wallet",
-    category: "ORIGAMI FOLD",
+    subtitle: "One-Stitch Folding Wallet",
+    material: "Buttero",
+    category: "origami",
+    categoryLabel: "ORIGAMI FOLD",
     sku: "SL-FW-CADENCE-V1",
-    price: "$55",
-    capacity: "4–7 cards + quick-thumb slot",
-    construction: "Buttero fold + single stitch · 5-Yr Warranty",
-    editions: "Buttero Veg-Tan · Shell Cordovan ($225)",
-    story: "The resolving point that brings a phrase to rest — origami fold anchored by one securing stitch line.",
-    image: "assets/photos/cadence.jpg",
-  },
-  {
-    id: "solo",
-    name: "The Solo",
-    type: "V1 Three-Pocket Cardholder",
-    category: "HAND-STITCHED",
-    sku: "SL-CH-SOLO-V1",
-    price: "$95",
-    capacity: "3–6 cards + folded bills",
-    construction: "Hand saddle-stitched Buttero · 5-Yr Warranty",
-    editions: "Buttero Veg-Tan · Shell Cordovan ($225)",
-    story: "Stripped down to one clean, focused voice — slim V1 three-pocket cardholder made to order.",
-    image: "assets/photos/solo.jpg",
-  },
-  {
-    id: "opus",
-    name: "The Opus",
-    type: "Vertical Bifold",
-    category: "HAND-STITCHED",
-    sku: "SL-BF-OPUS-V1",
-    price: "$185",
-    capacity: "10–12 cards + folded cash",
-    construction: "Hand saddle-stitched Buttero · 5-Yr Warranty",
-    editions: "Buttero Veg-Tan · Shell Cordovan ($225)",
-    story: "A composer's signature work — flagship vertical bifold crafted to order in Italian Buttero leather.",
-    image: "assets/photos/opus.jpg",
+    price: 55,
+    capacity: "4–7 cards + thumb slot",
+    construction: "Origami fold + single bottom stitch",
+    leadTime: "Made to order · 1–2 weeks",
+    warranty: "5-Year Stitch Warranty",
+    story: "The resolving point that brings a phrase to rest — an origami Buttero fold anchored by one crisp saddle-stitch line.",
+    front: "assets/renders/cadence/front.png",
+    back: "assets/renders/cadence/back.png",
+    heroColor: "assets/renders/cadence/hero_color.png",
+    heroOutline: "assets/renders/cadence/hero_outline.png",
+    inCarousel: true,
+    featuredKicker: "BEST SELLER · ONE-STITCH FOLD",
+    stripeUrl: null,
   },
   {
     id: "duet",
     name: "The Duet",
-    type: "Double-Piece Folding Wallet",
-    category: "ORIGAMI FOLD",
+    subtitle: "Two-Piece Folding Wallet",
+    material: "Two-Tone Buttero",
+    category: "origami",
+    categoryLabel: "ORIGAMI FOLD",
     sku: "SL-FW-DUET-V1",
-    price: "$65",
+    price: 65,
     capacity: "6–8 cards + folded cash",
     construction: "Two interlocking Buttero pieces",
-    editions: "Two-Tone Buttero · Shell Cordovan ($225)",
-    story: "Two distinct parts woven into one — interlocking leather shell & wrap (Blender render pending).",
-    image: null,
+    leadTime: "Made to order · 1–2 weeks",
+    warranty: "5-Year Stitch Warranty",
+    story: "Two distinct leather tones woven into one — compact two-piece folding structure crafted in Italian Buttero.",
+    front: "assets/renders/duet/front.png",
+    back: "assets/renders/duet/back.png",
+    heroColor: "assets/renders/duet/hero_color.png",
+    heroOutline: "assets/renders/duet/hero_outline.png",
+    inCarousel: true,
+    stripeUrl: null,
+  },
+  {
+    id: "solo",
+    name: "The Solo",
+    subtitle: "V1 Three-Pocket Cardholder",
+    material: "Buttero",
+    category: "stitched",
+    categoryLabel: "HAND-STITCHED",
+    sku: "SL-CH-SOLO-V1",
+    price: 95,
+    capacity: "3–6 cards + folded bills",
+    construction: "Hand saddle-stitched Buttero",
+    leadTime: "Made to order · 1–2 weeks",
+    warranty: "5-Year Stitch Warranty",
+    story: "Stripped down to one clean, focused voice — our V1 three-pocket cardholder hand-stitched to order in Buttero.",
+    front: "assets/renders/solo/front.png",
+    back: "assets/renders/solo/back.png",
+    heroColor: "assets/renders/solo/hero_color.png",
+    heroOutline: "assets/renders/solo/hero_outline.png",
+    inCarousel: true,
+    stripeUrl: null,
+  },
+  {
+    id: "opus",
+    name: "The Opus",
+    subtitle: "Vertical Bifold",
+    material: "Buttero",
+    category: "stitched",
+    categoryLabel: "HAND-STITCHED FLAGSHIP",
+    sku: "SL-BF-OPUS-V1",
+    price: 185,
+    capacity: "10–12 cards + folded cash",
+    construction: "Full hand saddle-stitched bifold",
+    leadTime: "Made to order · 1–2 weeks",
+    warranty: "5-Year Stitch Warranty",
+    story: "A composer's signature work — flagship vertical bifold hand-stitched in Italian Buttero with full everyday capacity.",
+    front: "assets/renders/opus/front.png",
+    back: "assets/renders/opus/back.png",
+    heroColor: "assets/renders/opus/hero_color.png",
+    heroOutline: "assets/renders/opus/hero_outline.png",
+    inCarousel: true,
+    featuredKicker: "FLAGSHIP · HAND-STITCHED BIFOLD",
+    stripeUrl: null,
+  },
+  {
+    id: "cordovan",
+    name: "Shell Cordovan Edition",
+    subtitle: "Made-to-Order Material Upgrade",
+    material: "Shell Cordovan",
+    category: "stitched",
+    categoryLabel: "MTO LUXURY EDITION",
+    sku: "SL-MTO-CORDOVAN",
+    price: 225,
+    capacity: "Available on any wallet model",
+    construction: "Premium horsehide shell · Hand-finished",
+    leadTime: "Made to order · 2 weeks",
+    warranty: "5-Year Stitch Warranty",
+    story: "Crafted to order in heirloom Shell Cordovan — prized for its dense, poreless grain and deep glassy patina.",
+    front: "assets/renders/opus/front.png",
+    back: "assets/renders/opus/back.png",
+    inCarousel: false,
+    stripeUrl: null,
+  },
+  {
+    id: "belt",
+    name: "Basic Veg-Tan Belt",
+    subtitle: "Custom Waist Size · Made to Order",
+    material: "Full-Grain Veg-Tan",
+    category: "belts-small",
+    categoryLabel: "MADE-TO-ORDER BELT",
+    sku: "SL-BELT-0001",
+    price: 75,
+    capacity: "Custom fitted waist size (28″–44″)",
+    construction: "Single-piece 1.5″ strap + solid hardware",
+    leadTime: "Made to order · 1–2 weeks",
+    warranty: "5-Year Hardware & Craft Warranty",
+    story: "Cut to your exact waist measurement from thick full-grain vegetable-tanned leather with hand-burnished edges and a clean classic buckle.",
+    front: null,
+    back: null,
+    isBelt: true,
+    inCarousel: false,
+    stripeUrl: null,
+  },
+  {
+    id: "keychain",
+    name: "Leather Keychain",
+    subtitle: "Everyday Carry Key Loop",
+    material: "Buttero",
+    category: "belts-small",
+    categoryLabel: "SMALL GOODS",
+    sku: "SL-SM-KEYCHAIN-V1",
+    price: 25,
+    capacity: "Solid key ring + stitched loop",
+    construction: "Italian Buttero + solid metal hardware",
+    leadTime: "Made to order · 1 week",
+    warranty: "5-Year Stitch Warranty",
+    story: "A clean, pocket-friendly Buttero key loop designed to age alongside your wallet and belt.",
+    front: "assets/photos/keychain.jpg",
+    back: "assets/photos/keychain.jpg",
+    isPhoto: true,
+    inCarousel: false,
+    stripeUrl: null,
   },
 ];
 
-/* =========================================================
-   PART 1: WEBGL LIQUID CURSOR REVEAL (Lando Norris style)
-   ========================================================= */
-(function initLiquidReveal() {
-  const stage = document.getElementById("revealStage");
-  const canvas = document.getElementById("liquidCanvas");
-  const heroModelTag = document.getElementById("heroModelTag");
-  const pills = document.querySelectorAll("#heroModelPills .model-pill");
-  const autoDriftBtn = document.getElementById("autoDriftBtn");
-  const autoDriftLabel = document.getElementById("autoDriftLabel");
+const CAROUSEL_WALLETS = PRODUCTS.filter((p) => p.inCarousel);
+const formatUSD = (n) => `$${n.toFixed(2)} USD`;
 
-  const gl = canvas.getContext("webgl", { antialias: true, premultipliedAlpha: false });
-  if (!gl) {
-    // Graceful message if WebGL unavailable
-    stage.style.backgroundImage = `url(${WALLETS[0].image})`;
-    stage.style.backgroundSize = "cover";
-    stage.style.backgroundPosition = "center";
+/* =========================================================
+   STATE: CART & OVERLAYS
+   ========================================================= */
+let cart = [];
+const backdrop = document.getElementById("backdrop");
+const menuDrawer = document.getElementById("menuDrawer");
+const cartDrawer = document.getElementById("cartDrawer");
+const searchOverlay = document.getElementById("searchOverlay");
+const detailModal = document.getElementById("detailModal");
+const accountModal = document.getElementById("accountModal");
+
+function closeAllOverlays() {
+  [menuDrawer, cartDrawer, searchOverlay, detailModal, accountModal].forEach((el) => {
+    el.hidden = true;
+  });
+  backdrop.hidden = true;
+  document.body.style.overflow = "";
+}
+
+function openOverlay(el) {
+  closeAllOverlays();
+  backdrop.hidden = false;
+  el.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+backdrop.addEventListener("click", closeAllOverlays);
+document.querySelectorAll("[data-close]").forEach((btn) => {
+  btn.addEventListener("click", closeAllOverlays);
+});
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeAllOverlays();
+});
+
+document.getElementById("menuOpenBtn").addEventListener("click", () => openOverlay(menuDrawer));
+document.getElementById("cartOpenBtn").addEventListener("click", () => {
+  renderCart();
+  openOverlay(cartDrawer);
+});
+document.getElementById("accountOpenBtn").addEventListener("click", () => openOverlay(accountModal));
+document.getElementById("searchOpenBtn").addEventListener("click", () => {
+  openOverlay(searchOverlay);
+  const input = document.getElementById("searchInput");
+  input.value = "";
+  renderSearchResults("");
+  setTimeout(() => input.focus(), 40);
+});
+
+/* =========================================================
+   CART LOGIC
+   ========================================================= */
+function addToCart(productId, openDrawer = true) {
+  const prod = PRODUCTS.find((p) => p.id === productId);
+  if (!prod) return;
+  const existing = cart.find((item) => item.id === productId);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ id: productId, qty: 1 });
+  }
+  updateCartBadge();
+  renderCart();
+  if (openDrawer) openOverlay(cartDrawer);
+}
+
+function updateQty(productId, delta) {
+  const idx = cart.findIndex((i) => i.id === productId);
+  if (idx === -1) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  updateCartBadge();
+  renderCart();
+}
+
+function updateCartBadge() {
+  const total = cart.reduce((sum, i) => sum + i.qty, 0);
+  document.getElementById("cartCount").textContent = `(${total})`;
+}
+
+function renderCart() {
+  const container = document.getElementById("cartItems");
+  const subtotalEl = document.getElementById("cartSubtotal");
+  const statusEl = document.getElementById("checkoutStatus");
+  statusEl.hidden = true;
+
+  if (cart.length === 0) {
+    container.innerHTML = `<p class="cart-empty">Your cart is empty. Select a wallet, belt, or keychain to begin an order.</p>`;
+    subtotalEl.textContent = "$0.00 USD";
     return;
   }
+
+  let subtotal = 0;
+  container.innerHTML = cart
+    .map((item) => {
+      const p = PRODUCTS.find((x) => x.id === item.id);
+      subtotal += p.price * item.qty;
+      const thumb = p.front
+        ? `<img class="cart-thumb" src="${p.front}" alt="${p.name}" />`
+        : `<div class="cart-thumb" style="display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:0.6rem;">BELT</div>`;
+      return `
+        <div class="cart-row">
+          ${thumb}
+          <div>
+            <p class="cart-row-title">${p.name}</p>
+            <p class="cart-row-meta">${p.material} · ${formatUSD(p.price)}</p>
+          </div>
+          <div class="cart-qty">
+            <button class="qty-btn" data-qty="${p.id}" data-delta="-1" type="button">−</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" data-qty="${p.id}" data-delta="1" type="button">+</button>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  subtotalEl.textContent = formatUSD(subtotal);
+
+  container.querySelectorAll(".qty-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      updateQty(btn.dataset.qty, Number(btn.dataset.delta));
+    });
+  });
+}
+
+document.getElementById("checkoutBtn").addEventListener("click", () => {
+  const statusEl = document.getElementById("checkoutStatus");
+  if (cart.length === 0) return;
+  const firstProd = PRODUCTS.find((p) => p.id === cart[0].id);
+  if (cart.length === 1 && firstProd.stripeUrl) {
+    window.open(firstProd.stripeUrl, "_blank", "noopener");
+    return;
+  }
+  statusEl.hidden = false;
+  statusEl.textContent =
+    "Stripe Payment Links will be connected here in Phase 4. Ready to take secure US orders with Apple Pay, Google Pay, and cards.";
+});
+
+/* =========================================================
+   SEARCH OVERLAY
+   ========================================================= */
+function renderSearchResults(query) {
+  const q = query.trim().toLowerCase();
+  const matches = PRODUCTS.filter(
+    (p) =>
+      !q ||
+      p.name.toLowerCase().includes(q) ||
+      p.subtitle.toLowerCase().includes(q) ||
+      p.material.toLowerCase().includes(q) ||
+      p.categoryLabel.toLowerCase().includes(q)
+  );
+
+  const wrap = document.getElementById("searchResults");
+  if (matches.length === 0) {
+    wrap.innerHTML = `<p class="muted-small">No matching pieces found.</p>`;
+    return;
+  }
+
+  wrap.innerHTML = matches
+    .map(
+      (p) => `
+      <div class="search-result-row" data-open-detail="${p.id}">
+        <div>
+          <strong style="font-family:var(--font-serif);font-size:1.15rem;font-weight:500;">${p.name}</strong>
+          <div class="muted-small" style="margin-top:2px;">${p.subtitle} · ${p.material}</div>
+        </div>
+        <span style="font-family:var(--font-serif);font-style:italic;">${formatUSD(p.price)}</span>
+      </div>
+    `
+    )
+    .join("");
+
+  wrap.querySelectorAll("[data-open-detail]").forEach((row) => {
+    row.addEventListener("click", () => openProductDetail(row.dataset.openDetail));
+  });
+}
+
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  renderSearchResults(e.target.value);
+});
+
+/* =========================================================
+   PRODUCT QUICK-VIEW / FLIP MODAL
+   ========================================================= */
+let detailFlipped = false;
+let currentDetailId = null;
+
+function buildBeltSvg() {
+  return `
+    <svg class="hg-belt-svg" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Basic Veg-Tan Belt">
+      <rect x="74" y="54" width="248" height="42" rx="4" fill="#8C4F28" />
+      <path d="M322 54 L344 54 L354 75 L344 96 L322 96 Z" fill="#8C4F28" />
+      <rect x="74" y="58" width="268" height="34" fill="none" stroke="#6E3B1B" stroke-width="1.2" opacity="0.55" />
+      <rect x="108" y="51" width="16" height="48" rx="2" fill="#78411E" />
+      <rect x="24" y="48" width="54" height="54" rx="8" stroke="#A6A39D" stroke-width="7" fill="none" />
+      <line x1="24" y1="75" x2="72" y2="75" stroke="#A6A39D" stroke-width="5" stroke-linecap="round" />
+      <circle cx="92" cy="75" r="3.5" fill="#B6B3AC" />
+      <circle cx="242" cy="75" r="3" fill="#2A1A10" />
+      <circle cx="262" cy="75" r="3" fill="#2A1A10" />
+      <circle cx="282" cy="75" r="3" fill="#2A1A10" />
+      <circle cx="302" cy="75" r="3" fill="#2A1A10" />
+      <circle cx="322" cy="75" r="3" fill="#2A1A10" />
+    </svg>
+  `;
+}
+
+function openProductDetail(productId) {
+  const p = PRODUCTS.find((x) => x.id === productId);
+  if (!p) return;
+  currentDetailId = productId;
+  detailFlipped = false;
+
+  const flipWrap = document.getElementById("detailFlipWrap");
+  flipWrap.classList.remove("is-flipped");
+
+  const frontBox = document.getElementById("detailFrontMedia");
+  const backBox = document.getElementById("detailBackMedia");
+  const flipBtn = document.getElementById("detailFlipBtn");
+
+  if (p.isBelt) {
+    frontBox.innerHTML = buildBeltSvg();
+    backBox.innerHTML = buildBeltSvg();
+    flipBtn.hidden = true;
+  } else {
+    frontBox.innerHTML = `<img src="${p.front}" alt="${p.name} front" />`;
+    backBox.innerHTML = `<img src="${p.back || p.front}" alt="${p.name} reverse" />`;
+    flipBtn.hidden = p.front === p.back;
+  }
+
+  document.getElementById("detailCategory").textContent = `${p.categoryLabel} · ${p.sku}`;
+  document.getElementById("detailTitle").textContent = `${p.name} . ${p.material}`;
+  document.getElementById("detailPrice").textContent = formatUSD(p.price);
+  document.getElementById("detailStory").textContent = p.story;
+
+  document.getElementById("detailSpecs").innerHTML = `
+    <li><span>Leather</span><span>${p.material}</span></li>
+    <li><span>Capacity</span><span>${p.capacity}</span></li>
+    <li><span>Construction</span><span>${p.construction}</span></li>
+    <li><span>Turnaround</span><span>${p.leadTime}</span></li>
+    <li><span>Warranty</span><span>${p.warranty}</span></li>
+  `;
+
+  const stripeBtn = document.getElementById("detailStripeBtn");
+  if (p.stripeUrl) {
+    stripeBtn.href = p.stripeUrl;
+    stripeBtn.textContent = `Buy Now with Stripe — ${formatUSD(p.price)}`;
+  } else {
+    stripeBtn.href = "#craft";
+    stripeBtn.textContent = "Stripe Payment Link (Wiring in Phase 4)";
+  }
+
+  openOverlay(detailModal);
+}
+
+document.getElementById("detailFlipBtn").addEventListener("click", () => {
+  detailFlipped = !detailFlipped;
+  document.getElementById("detailFlipWrap").classList.toggle("is-flipped", detailFlipped);
+});
+
+document.getElementById("detailAddCartBtn").addEventListener("click", () => {
+  if (currentDetailId) addToCart(currentDetailId, true);
+});
+
+/* =========================================================
+   PART 1: HERO CENTERPIECE (Scroll-rotate + Tucked Name
+   + Pixel-Aligned WebGL Liquid Cursor Reveal using Blender PNGs)
+   ========================================================= */
+(function initHeroCenterpiece() {
+  const stage = document.getElementById("revealStage");
+  const canvas = document.getElementById("liquidCanvas");
+  const tuckedTitle = document.getElementById("heroTuckedTitle");
+  const heroKicker = document.getElementById("heroKicker");
+  const heroQuickOrderBtn = document.getElementById("heroQuickOrderBtn");
+  const tabs = document.querySelectorAll("#heroSwitcher .hero-tab");
+
+  let activeHeroId = "unison";
+
+  heroQuickOrderBtn.addEventListener("click", () => addToCart(activeHeroId, true));
+
+  // Scroll-driven 3D turn as user scrolls down through the hero
+  window.addEventListener(
+    "scroll",
+    () => {
+      const y = window.scrollY;
+      const progress = Math.max(0, Math.min(1, y / (window.innerHeight * 0.85)));
+      const rotY = progress * 34; // smooth 3D turn
+      const rotX = progress * -8;
+      const translateY = progress * -24;
+      const scale = 1 - progress * 0.08;
+      stage.style.transform = `translateY(${translateY}px) rotateY(${rotY}deg) rotateX(${rotX}deg) scale(${scale})`;
+    },
+    { passive: true }
+  );
+
+  const gl = canvas.getContext("webgl", { antialias: true, premultipliedAlpha: false });
+  if (!gl) return;
 
   const TRAIL_COUNT = 18;
 
@@ -104,19 +488,16 @@ const WALLETS = [
     }
   `;
 
-  // Fragment shader:
-  // - Computes a clean Sobel architectural outline directly from the photo on warm linen paper
-  // - Computes an organic liquid metaball field from trailing cursor points + noise distortion
-  // - Reveals the full-color leather product inside the liquid blob with a crisp contour rim
+  // True two-texture WebGL liquid reveal using pixel-aligned Blender hero_outline.png & hero_color.png
   const fragmentSrc = `
     precision highp float;
     varying vec2 v_uv;
 
-    uniform sampler2D u_tex;
+    uniform sampler2D u_outlineTex;
+    uniform sampler2D u_colorTex;
     uniform vec2 u_res;
-    uniform vec2 u_imgRes;
     uniform float u_time;
-    uniform vec3 u_trail[${TRAIL_COUNT}]; // xy = uv, z = radius/energy
+    uniform vec3 u_trail[${TRAIL_COUNT}];
 
     float hash(vec2 p) {
       return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -144,56 +525,14 @@ const WALLETS = [
       return v;
     }
 
-    // Cover-fit UV mapping so image never stretches
-    vec2 coverUV(vec2 uv) {
-      float canvasAspect = u_res.x / max(u_res.y, 1.0);
-      float imgAspect = u_imgRes.x / max(u_imgRes.y, 1.0);
-      vec2 scale = vec2(1.0);
-      if (canvasAspect > imgAspect) {
-        scale.y = imgAspect / canvasAspect;
-      } else {
-        scale.x = canvasAspect / imgAspect;
-      }
-      vec2 fitted = (uv - 0.5) * scale + 0.5;
-      return vec2(fitted.x, 1.0 - fitted.y);
-    }
-
-    float luma(vec3 c) {
-      return dot(c, vec3(0.299, 0.587, 0.114));
-    }
-
     void main() {
       vec2 uv = v_uv;
+      vec2 imgUV = vec2(uv.x, 1.0 - uv.y);
       float aspect = u_res.x / max(u_res.y, 1.0);
-      vec2 imgUV = coverUV(uv);
 
-      // Sample full-color leather photo
-      vec3 photo = texture2D(u_tex, imgUV).rgb;
+      vec3 outlineCol = texture2D(u_outlineTex, imgUV).rgb;
+      vec3 fullCol = texture2D(u_colorTex, imgUV).rgb;
 
-      // Sobel edge detection for minimalist technical line-art base layer
-      vec2 texel = 1.35 / u_res;
-      float tl = luma(texture2D(u_tex, imgUV + vec2(-texel.x,  texel.y)).rgb);
-      float tc = luma(texture2D(u_tex, imgUV + vec2( 0.0,      texel.y)).rgb);
-      float tr = luma(texture2D(u_tex, imgUV + vec2( texel.x,  texel.y)).rgb);
-      float ml = luma(texture2D(u_tex, imgUV + vec2(-texel.x,  0.0    )).rgb);
-      float mr = luma(texture2D(u_tex, imgUV + vec2( texel.x,  0.0    )).rgb);
-      float bl = luma(texture2D(u_tex, imgUV + vec2(-texel.x, -texel.y)).rgb);
-      float bc = luma(texture2D(u_tex, imgUV + vec2( 0.0,     -texel.y)).rgb);
-      float br = luma(texture2D(u_tex, imgUV + vec2( texel.x, -texel.y)).rgb);
-
-      float gx = -tl - 2.0 * ml - bl + tr + 2.0 * mr + br;
-      float gy = -tl - 2.0 * tc - tr + bl + 2.0 * bc + br;
-      float edge = clamp(length(vec2(gx, gy)) * 1.9, 0.0, 1.0);
-      edge = smoothstep(0.12, 0.52, edge);
-
-      // Warm alabaster architectural paper + fine graphite/saddle outline
-      vec3 paper = vec3(0.965, 0.953, 0.933);
-      vec3 ink = vec3(0.20, 0.16, 0.13);
-      // Subtle paper grain + faint tonal ghost so silhouette reads cleanly
-      float ghost = (1.0 - luma(photo)) * 0.06;
-      vec3 outlineLayer = mix(paper - ghost, ink, edge * 0.72);
-
-      // Compute organic metaball liquid field from cursor trail
       vec2 pAspect = vec2(uv.x * aspect, uv.y);
       float field = 0.0;
       for (int i = 0; i < ${TRAIL_COUNT}; i++) {
@@ -201,29 +540,24 @@ const WALLETS = [
         if (pt.z > 0.001) {
           vec2 cAspect = vec2(pt.x * aspect, pt.y);
           float d = length(pAspect - cAspect);
-          float r = pt.z;
-          field += (r * r) / (d * d + 0.0028);
+          field += (pt.z * pt.z) / (d * d + 0.0028);
         }
       }
 
-      // Organic fluid distortion along the liquid perimeter
-      float wobble = fbm(pAspect * 5.2 + vec2(u_time * 0.45, -u_time * 0.35));
-      float warpedField = field + (wobble - 0.48) * 0.42;
+      float wobble = fbm(pAspect * 5.0 + vec2(u_time * 0.42, -u_time * 0.32));
+      float warpedField = field + (wobble - 0.48) * 0.44;
 
-      // Crisp liquid threshold mask + subtle refractive warp inside the edge
-      float mask = smoothstep(0.92, 1.06, warpedField);
-      float rim = smoothstep(0.84, 0.96, warpedField) - smoothstep(0.98, 1.12, warpedField);
+      float mask = smoothstep(0.90, 1.05, warpedField);
+      float rim = smoothstep(0.84, 0.95, warpedField) - smoothstep(0.98, 1.12, warpedField);
 
-      // Slight liquid refraction right at the reveal boundary
-      vec2 refractOffset = vec2(wobble - 0.5) * 0.014 * rim;
-      vec3 revealedPhoto = texture2D(u_tex, imgUV + refractOffset).rgb;
+      vec2 refractOffset = vec2(wobble - 0.5) * 0.012 * rim;
+      vec3 revealed = texture2D(u_colorTex, imgUV + refractOffset).rgb;
 
-      vec3 finalColor = mix(outlineLayer, revealedPhoto, mask);
-      // Subtle warm saddle-copper contour rim like Lando Norris's liquid edge
-      vec3 rimColor = vec3(0.61, 0.36, 0.18);
-      finalColor = mix(finalColor, rimColor, clamp(rim * 0.55, 0.0, 0.55));
+      vec3 finalCol = mix(outlineCol, revealed, mask);
+      vec3 rimAccent = vec3(0.56, 0.31, 0.14);
+      finalCol = mix(finalCol, rimAccent, clamp(rim * 0.38, 0.0, 0.38));
 
-      gl_FragColor = vec4(finalColor, 1.0);
+      gl_FragColor = vec4(finalCol, 1.0);
     }
   `;
 
@@ -231,9 +565,6 @@ const WALLETS = [
     const sh = gl.createShader(type);
     gl.shaderSource(sh, src);
     gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      console.error(gl.getShaderInfoLog(sh));
-    }
     return sh;
   }
 
@@ -251,48 +582,57 @@ const WALLETS = [
   gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
 
   const uRes = gl.getUniformLocation(program, "u_res");
-  const uImgRes = gl.getUniformLocation(program, "u_imgRes");
   const uTime = gl.getUniformLocation(program, "u_time");
   const uTrail = gl.getUniformLocation(program, "u_trail");
+  gl.uniform1i(gl.getUniformLocation(program, "u_outlineTex"), 0);
+  gl.uniform1i(gl.getUniformLocation(program, "u_colorTex"), 1);
 
-  const texture = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, texture);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-
-  let imgWidth = 1000;
-  let imgHeight = 1000;
-
-  function loadHeroImage(walletIndex) {
-    const wallet = WALLETS[walletIndex];
-    if (!wallet || !wallet.image) return;
-    heroModelTag.textContent = `${wallet.name.toUpperCase()} — ${wallet.type.toUpperCase()}`;
-
-    const img = new Image();
-    img.onload = () => {
-      imgWidth = img.naturalWidth || 1000;
-      imgHeight = img.naturalHeight || 1000;
-      gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    };
-    img.src = wallet.image;
+  function createTex(unit) {
+    const tex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    return tex;
   }
 
-  pills.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      pills.forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-      loadHeroImage(Number(btn.dataset.index));
+  const outlineTex = createTex(0);
+  const colorTex = createTex(1);
+
+  function loadTex(tex, unit, src) {
+    const img = new Image();
+    img.onload = () => {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    };
+    img.src = src;
+  }
+
+  function selectHeroWallet(id) {
+    const p = PRODUCTS.find((x) => x.id === id);
+    if (!p || !p.heroColor) return;
+    activeHeroId = id;
+    tuckedTitle.textContent = p.name;
+    heroKicker.textContent = p.featuredKicker || p.categoryLabel;
+    heroQuickOrderBtn.textContent = `Order ${p.name} — $${p.price} USD →`;
+
+    tabs.forEach((b) => {
+      const match = b.dataset.id === id;
+      b.classList.toggle("active", match);
+      b.setAttribute("aria-selected", String(match));
     });
+
+    loadTex(outlineTex, 0, p.heroOutline);
+    loadTex(colorTex, 1, p.heroColor);
+  }
+
+  tabs.forEach((btn) => {
+    btn.addEventListener("click", () => selectHeroWallet(btn.dataset.id));
   });
 
-  // Resize observer
   function resize() {
     const rect = stage.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -303,20 +643,11 @@ const WALLETS = [
   resize();
   window.addEventListener("resize", resize);
 
-  // Trail state
   const trail = Array.from({ length: TRAIL_COUNT }, () => ({ x: 0.5, y: 0.5, r: 0 }));
   const trailFlat = new Float32Array(TRAIL_COUNT * 3);
-
   let pointerActive = false;
   let pointerX = 0.5;
   let pointerY = 0.5;
-  let autoDrift = true;
-
-  autoDriftBtn.addEventListener("click", () => {
-    autoDrift = !autoDrift;
-    autoDriftLabel.textContent = autoDrift ? "On" : "Off";
-    autoDriftBtn.setAttribute("aria-pressed", String(autoDrift));
-  });
 
   function updatePointer(clientX, clientY) {
     const rect = stage.getBoundingClientRect();
@@ -336,26 +667,22 @@ const WALLETS = [
     pointerActive = false;
   });
 
-  loadHeroImage(0);
+  selectHeroWallet("unison");
 
-  let startTime = performance.now();
+  const start = performance.now();
   function animate(now) {
-    const t = (now - startTime) * 0.001;
-
-    // Target head position: user cursor, or gentle figure-eight auto-drift when idle
+    const t = (now - start) * 0.001;
     let headX = pointerX;
     let headY = pointerY;
-    let targetR = 0.0;
+    let targetR = 0.165;
 
-    if (pointerActive) {
+    if (!pointerActive) {
+      // Gentle living drift so the liquid reveal breathes even before hovering
+      headX = 0.5 + Math.sin(t * 0.72) * 0.20;
+      headY = 0.5 + Math.cos(t * 1.15) * 0.14;
       targetR = 0.145;
-    } else if (autoDrift) {
-      headX = 0.5 + Math.sin(t * 0.85) * 0.24;
-      headY = 0.5 + Math.sin(t * 1.7) * 0.16;
-      targetR = 0.135;
     }
 
-    // Smooth head + cascading liquid tail
     trail[0].x += (headX - trail[0].x) * 0.24;
     trail[0].y += (headY - trail[0].y) * 0.24;
     trail[0].r += (targetR - trail[0].r) * 0.14;
@@ -365,9 +692,8 @@ const WALLETS = [
       const cur = trail[i];
       cur.x += (prev.x - cur.x) * 0.34;
       cur.y += (prev.y - cur.y) * 0.34;
-      const decay = 1.0 - i / TRAIL_COUNT;
-      const desiredR = prev.r * (0.93 * Math.pow(decay, 0.25));
-      cur.r += (desiredR - cur.r) * 0.22;
+      const decay = 1 - i / TRAIL_COUNT;
+      cur.r += (prev.r * 0.93 * Math.pow(decay, 0.25) - cur.r) * 0.22;
     }
 
     for (let i = 0; i < TRAIL_COUNT; i++) {
@@ -377,7 +703,6 @@ const WALLETS = [
     }
 
     gl.uniform2f(uRes, canvas.width, canvas.height);
-    gl.uniform2f(uImgRes, imgWidth, imgHeight);
     gl.uniform1f(uTime, t);
     gl.uniform3fv(uTrail, trailFlat);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -388,7 +713,7 @@ const WALLETS = [
 })();
 
 /* =========================================================
-   PART 2 & 3: 3D CYLINDRICAL CAROUSEL + 3D PRODUCT FLIP
+   PART 2: 5-WALLET 3D CAROUSEL + REAL FRONT/BACK 3D FLIP
    ========================================================= */
 (function initCarousel3D() {
   const viewport = document.getElementById("carouselViewport");
@@ -398,92 +723,43 @@ const WALLETS = [
   const nextBtn = document.getElementById("nextBtn");
   const flipBtn = document.getElementById("flipBtn");
   const flipBtnText = document.getElementById("flipBtnText");
+  const carouselAddBtn = document.getElementById("carouselAddBtn");
 
   const labelSwapInner = document.getElementById("labelSwapInner");
   const frontCategory = document.getElementById("frontCategory");
-  const frontIndex = document.getElementById("frontIndex");
   const frontTitle = document.getElementById("frontTitle");
   const frontSubtitle = document.getElementById("frontSubtitle");
   const backSku = document.getElementById("backSku");
   const backTitle = document.getElementById("backTitle");
   const backSubtitle = document.getElementById("backSubtitle");
 
-  const count = WALLETS.length;
+  const count = CAROUSEL_WALLETS.length;
   const stepDeg = 360 / count;
 
-  let currentAngle = 0; // degrees
+  let currentAngle = 0;
   let targetAngle = 0;
   let activeIndex = 0;
   let isFlipped = false;
 
-  function getRadius() {
-    return window.innerWidth < 700 ? 270 : 370;
-  }
-
-  // Build cards & dots
   const slots = [];
-  const flipCards = [];
-  const dotBtns = [];
+  const flipObjects = [];
+  const jumpBtns = [];
 
-  WALLETS.forEach((w, idx) => {
+  CAROUSEL_WALLETS.forEach((w, idx) => {
     const slot = document.createElement("div");
     slot.className = "carousel-slot";
-    slot.dataset.index = idx;
-
-    const mediaMarkup = w.image
-      ? `<img src="${w.image}" alt="${w.name} — ${w.type}" draggable="false" />`
-      : `
-        <div class="blueprint-placeholder">
-          <svg viewBox="0 0 120 140" fill="none">
-            <rect x="16" y="16" width="88" height="108" rx="10" stroke="currentColor" stroke-width="1.6" />
-            <path d="M16 56H104" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" />
-            <path d="M36 56L60 76L84 56" stroke="currentColor" stroke-width="1.4" />
-            <circle cx="60" cy="96" r="10" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3" />
-          </svg>
-          <span class="mono-tag muted">BLENDER RENDER PENDING</span>
-        </div>
-      `;
-
     slot.innerHTML = `
-      <div class="flip-card">
+      <div class="flip-object">
         <div class="flip-face flip-front">
-          <div class="card-image-wrap">
-            ${mediaMarkup}
-            <span class="card-badge">${w.category}</span>
-            <span class="card-flip-cue">CLICK TO FLIP ↻</span>
-          </div>
-          <div class="card-front-footer">
-            <h4 class="card-front-name">${w.name}</h4>
-            <span class="card-front-price">${w.price}</span>
-          </div>
+          <img src="${w.front}" alt="${w.name} front render" draggable="false" />
         </div>
-
         <div class="flip-face flip-back">
-          <div>
-            <div class="back-top">
-              <span class="back-tag">${w.sku}</span>
-              <span class="back-tag">0${idx + 1} / 0${count}</span>
-            </div>
-            <h4 class="back-name">${w.name}</h4>
-            <p class="back-type">${w.type}</p>
-            <ul class="back-specs">
-              <li><span>Price</span><span>${w.price}</span></li>
-              <li><span>Capacity</span><span>${w.capacity}</span></li>
-              <li><span>Build</span><span>${w.construction}</span></li>
-            </ul>
-            <p class="back-story">${w.story}</p>
-          </div>
-          <div class="back-footer">
-            <span>BACK RENDER SLOT</span>
-            <span>FLIP BACK ↺</span>
-          </div>
+          <img src="${w.back}" alt="${w.name} reverse render" draggable="false" />
         </div>
       </div>
     `;
 
-    const card = slot.querySelector(".flip-card");
-
-    // Click handler: if active -> flip; if side card -> rotate to front
+    const flipObj = slot.querySelector(".flip-object");
     slot.addEventListener("click", () => {
       if (didDrag) return;
       if (idx === activeIndex) {
@@ -495,73 +771,58 @@ const WALLETS = [
 
     ring.appendChild(slot);
     slots.push(slot);
-    flipCards.push(card);
+    flipObjects.push(flipObj);
 
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "dot-btn";
-    dot.textContent = w.name;
-    dot.addEventListener("click", () => goToIndex(idx));
-    dotsWrap.appendChild(dot);
-    dotBtns.push(dot);
+    const jump = document.createElement("button");
+    jump.type = "button";
+    jump.className = "jump-btn";
+    jump.textContent = w.name;
+    jump.addEventListener("click", () => goToIndex(idx));
+    dotsWrap.appendChild(jump);
+    jumpBtns.push(jump);
   });
 
-  function updateLabelContent(idx) {
-    const w = WALLETS[idx];
-    frontCategory.textContent = w.category;
-    frontIndex.textContent = `0${idx + 1} / 0${count}`;
-    frontTitle.textContent = w.name;
-    frontSubtitle.textContent = `${w.type} · ${w.price}`;
+  function updateLabel(idx) {
+    const w = CAROUSEL_WALLETS[idx];
+    frontCategory.textContent = `${w.categoryLabel} · 0${idx + 1} / 0${count}`;
+    frontTitle.textContent = `${w.name} . ${w.material}`;
+    frontSubtitle.textContent = formatUSD(w.price);
 
-    backSku.textContent = w.sku;
+    backSku.textContent = `${w.sku} · REVERSE / INTERIOR VIEW`;
     backTitle.textContent = w.capacity;
-    backSubtitle.textContent = w.editions;
+    backSubtitle.textContent = `${w.construction} · ${w.warranty}`;
 
-    dotBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
+    jumpBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
   }
 
-  function setFlipped(nextState) {
-    isFlipped = nextState;
-    flipCards.forEach((card, i) => {
-      card.classList.toggle("is-flipped", isFlipped && i === activeIndex);
-    });
+  function setFlipped(state) {
+    isFlipped = state;
+    flipObjects.forEach((obj, i) => obj.classList.toggle("is-flipped", isFlipped && i === activeIndex));
     labelSwapInner.classList.toggle("is-flipped", isFlipped);
-    flipBtn.classList.toggle("is-flipped", isFlipped);
-    flipBtnText.textContent = isFlipped ? "Show Front View" : "Flip Active Wallet";
+    flipBtnText.textContent = isFlipped ? "Show Front" : "Flip Wallet";
   }
 
-  function normalizeIndex(i) {
+  function normalize(i) {
     return ((i % count) + count) % count;
   }
 
   function goToIndex(idx) {
-    const desired = normalizeIndex(idx);
-    // Shortest angular path around cylinder
-    let diff = desired - activeIndex;
+    const target = normalize(idx);
+    let diff = target - activeIndex;
     if (diff > count / 2) diff -= count;
     if (diff < -count / 2) diff += count;
 
     if (isFlipped) setFlipped(false);
-    activeIndex = desired;
+    activeIndex = target;
     targetAngle -= diff * stepDeg;
-    updateLabelContent(activeIndex);
+    updateLabel(activeIndex);
   }
 
   prevBtn.addEventListener("click", () => goToIndex(activeIndex - 1));
   nextBtn.addEventListener("click", () => goToIndex(activeIndex + 1));
   flipBtn.addEventListener("click", () => setFlipped(!isFlipped));
+  carouselAddBtn.addEventListener("click", () => addToCart(CAROUSEL_WALLETS[activeIndex].id, true));
 
-  // Keyboard navigation when collection is in view
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") goToIndex(activeIndex - 1);
-    if (e.key === "ArrowRight") goToIndex(activeIndex + 1);
-    if (e.key === " " && document.activeElement === document.body) {
-      e.preventDefault();
-      setFlipped(!isFlipped);
-    }
-  });
-
-  // Pointer drag interaction (like AniUI pan gesture + snap physics)
   let dragging = false;
   let didDrag = false;
   let startX = 0;
@@ -587,15 +848,13 @@ const WALLETS = [
     if (!dragging) return;
     dragging = false;
     viewport.classList.remove("dragging");
-
-    // Snap to nearest wallet slot
-    const snappedStep = Math.round(-targetAngle / stepDeg);
-    targetAngle = -snappedStep * stepDeg;
-    const newIndex = normalizeIndex(snappedStep);
-    if (newIndex !== activeIndex) {
+    const snapped = Math.round(-targetAngle / stepDeg);
+    targetAngle = -snapped * stepDeg;
+    const nextIdx = normalize(snapped);
+    if (nextIdx !== activeIndex) {
       if (isFlipped) setFlipped(false);
-      activeIndex = newIndex;
-      updateLabelContent(activeIndex);
+      activeIndex = nextIdx;
+      updateLabel(activeIndex);
     }
     setTimeout(() => {
       didDrag = false;
@@ -605,27 +864,97 @@ const WALLETS = [
   viewport.addEventListener("pointerup", endDrag);
   viewport.addEventListener("pointercancel", endDrag);
 
-  // Render loop for smooth springy 3D cylinder
   function renderLoop() {
     currentAngle += (targetAngle - currentAngle) * 0.12;
-    const radius = getRadius();
+    const radius = window.innerWidth < 640 ? 235 : 340;
 
     slots.forEach((slot, idx) => {
-      const slotAngle = idx * stepDeg + currentAngle;
-      // Compute angular proximity to front (0 deg) for AniUI-style backOpacity & depth
-      const rad = (slotAngle * Math.PI) / 180;
-      const cosFront = Math.cos(rad); // 1 at front, -1 at back
-      const depthNorm = (cosFront + 1) * 0.5; // 0..1
-
-      slot.style.transform = `rotateY(${slotAngle}deg) translateZ(${radius}px) scale(${0.84 + depthNorm * 0.16})`;
-      slot.style.opacity = (0.28 + depthNorm * 0.72).toFixed(3);
-      slot.style.zIndex = String(Math.round(depthNorm * 100));
+      const angle = idx * stepDeg + currentAngle;
+      const cosFront = Math.cos((angle * Math.PI) / 180);
+      const depth = (cosFront + 1) * 0.5;
+      slot.style.transform = `rotateY(${angle}deg) translateZ(${radius}px) scale(${0.82 + depth * 0.18})`;
+      slot.style.opacity = (0.26 + depth * 0.74).toFixed(3);
+      slot.style.zIndex = String(Math.round(depth * 100));
       slot.classList.toggle("is-active", idx === activeIndex);
     });
 
     requestAnimationFrame(renderLoop);
   }
 
-  updateLabelContent(0);
+  updateLabel(0);
   renderLoop();
+})();
+
+/* =========================================================
+   PART 3: HARDGRAFT-STYLE BORDERLESS PRODUCT GRID
+   ========================================================= */
+(function initHardgraftGrid() {
+  const grid = document.getElementById("productGrid");
+  const filterBtns = document.querySelectorAll("#filterTabs .filter-tab");
+
+  function renderGrid(filter) {
+    const items = filter === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.category === filter);
+
+    grid.innerHTML = items
+      .map((p) => {
+        let media = "";
+        if (p.isBelt) {
+          media = buildBeltSvg();
+        } else if (p.isPhoto) {
+          media = `<img class="hg-photo-cut" src="${p.front}" alt="${p.name}" loading="lazy" />`;
+        } else {
+          media = `
+            <img class="hg-img hg-img-front" src="${p.front}" alt="${p.name}" loading="lazy" />
+            <img class="hg-img hg-img-back" src="${p.back}" alt="${p.name} reverse view" loading="lazy" />
+          `;
+        }
+
+        const note =
+          p.id === "cordovan"
+            ? "Made to order · Any model"
+            : p.id === "belt"
+            ? "Custom waist size · MTO"
+            : p.subtitle;
+
+        return `
+          <article class="hg-item">
+            <div class="hg-media-wrap" data-detail="${p.id}">
+              ${media}
+              <button class="hg-add-btn" data-add="${p.id}" type="button">ADD TO CART</button>
+            </div>
+            <div class="hg-caption" data-detail="${p.id}">
+              <h3 class="hg-title">${p.name} . ${p.material}</h3>
+              <p class="hg-price">${formatUSD(p.price)}</p>
+              <p class="hg-note">${note}</p>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    grid.querySelectorAll("[data-add]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        addToCart(btn.dataset.add, true);
+      });
+    });
+
+    grid.querySelectorAll("[data-detail]").forEach((el) => {
+      el.addEventListener("click", () => openProductDetail(el.dataset.detail));
+    });
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderGrid(btn.dataset.filter);
+    });
+  });
+
+  renderGrid("all");
 })();

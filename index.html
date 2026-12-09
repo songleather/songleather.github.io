@@ -3,144 +3,325 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Song Leather — Interactive Website Mockup</title>
+  <title>Song Leather — Handcrafted Italian Buttero Leather Goods</title>
+  <meta name="description" content="Minimalist origami wallets, hand-stitched Buttero leather goods, and made-to-order belts handcrafted in Houston, Texas. Backed by a 5-year stitch warranty." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Minimal Fixed Header -->
-  <header class="site-header">
-    <a href="#hero" class="brand">
+  <!-- =========================================================
+       ULTRA-MINIMAL TOP BAR (Hardgraft style, English / USD)
+       ========================================================= -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="nav-link-btn" id="menuOpenBtn" type="button" aria-expanded="false" aria-controls="menuDrawer">MENU</button>
+      <button class="nav-link-btn" id="searchOpenBtn" type="button" aria-expanded="false" aria-controls="searchOverlay">SEARCH</button>
+    </div>
+
+    <a href="#hero" class="brand" aria-label="Song Leather home">
       <svg class="brand-mark" viewBox="0 0 36 22" fill="none" aria-hidden="true">
-        <path d="M2 3L18 11L34 3V19L18 11L2 19V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M2 3L18 11L34 3V19L18 11L2 19V3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
       </svg>
-      <span class="brand-name">SONG LEATHER</span>
+      <span class="brand-wordmark">SONG LEATHER</span>
     </a>
 
-    <nav class="site-nav" aria-label="Mockup sections">
-      <a href="#hero">Liquid Reveal</a>
-      <a href="#collection">3D Carousel &amp; Flip</a>
-      <span class="pill">Mockup v0.1</span>
-    </nav>
+    <div class="topbar-right">
+      <button class="nav-link-btn" id="accountOpenBtn" type="button">ACCOUNT</button>
+      <button class="nav-link-btn cart-trigger" id="cartOpenBtn" type="button">
+        CART <span class="cart-count" id="cartCount">(0)</span>
+      </button>
+    </div>
   </header>
 
   <main>
     <!-- =========================================================
-         SECTION 1: HERO — LIQUID CURSOR REVEAL (Lando Norris style)
+         SECTION 1: HERO CENTERPIECE
+         Scroll-turning featured wallet + tucked editorial title
+         + WebGL Liquid Cursor Reveal (Blender outline -> color)
          ========================================================= -->
     <section id="hero" class="hero-section">
-      <div class="hero-copy">
-        <p class="eyebrow">Handcrafted Vegetable-Tanned Leather · Houston, TX</p>
-        <h1 class="hero-title">Five Wallets.<br /><em>Every Fold Intentional.</em></h1>
-        <p class="hero-sub">
-          Move your cursor across the frame below to test the <strong>liquid cursor reveal</strong> —
-          transitioning from a minimalist technical outline to the finished leather piece.
-        </p>
-      </div>
-
-      <div class="reveal-stage-wrap">
-        <div class="reveal-stage" id="revealStage">
-          <canvas id="liquidCanvas" aria-label="Interactive liquid cursor reveal of Song Leather wallet"></canvas>
-
-          <div class="reveal-hud-top">
-            <span class="mono-tag" id="heroModelTag">THE OPUS — VERTICAL BIFOLD</span>
-            <span class="mono-tag muted">HOVER / DRAG TO REVEAL</span>
+      <div class="hero-stage-shell" id="heroScrollShell">
+        <div class="hero-centerpiece" id="heroCenterpiece">
+          <!-- Tucked behind/under the floating wallet -->
+          <div class="tucked-title-wrap" aria-hidden="true">
+            <span class="tucked-kicker" id="heroKicker">BEST SELLER · NO-STITCH FOLD</span>
+            <h1 class="tucked-title" id="heroTuckedTitle">The Unison</h1>
           </div>
 
-          <div class="reveal-hud-bottom">
-            <span class="hint-dot"></span>
-            <span class="mono-tag muted">Real-time WebGL fluid threshold mask · Pixel-aligned outline</span>
+          <!-- Pixel-aligned WebGL Liquid Cursor Reveal Canvas -->
+          <div class="hero-canvas-frame" id="revealStage">
+            <canvas id="liquidCanvas" aria-label="Interactive liquid cursor reveal of featured Song Leather wallet"></canvas>
           </div>
         </div>
 
-        <!-- Switch wallet & demo controls -->
-        <div class="reveal-controls">
-          <div class="model-pills" id="heroModelPills" role="tablist" aria-label="Choose wallet for liquid reveal">
-            <button class="model-pill active" data-index="0" role="tab" aria-selected="true">The Unison</button>
-            <button class="model-pill" data-index="1" role="tab" aria-selected="false">The Cadence</button>
-            <button class="model-pill" data-index="2" role="tab" aria-selected="false">The Solo</button>
-            <button class="model-pill" data-index="3" role="tab" aria-selected="false">The Opus</button>
+        <div class="hero-bottom-bar">
+          <div class="hero-switcher" id="heroSwitcher" role="tablist" aria-label="Featured best-seller wallets">
+            <button class="hero-tab active" data-id="unison" role="tab" aria-selected="true">01 · The Unison</button>
+            <button class="hero-tab" data-id="cadence" role="tab" aria-selected="false">02 · The Cadence</button>
+            <button class="hero-tab" data-id="opus" role="tab" aria-selected="false">03 · The Opus</button>
           </div>
-          <button class="ghost-btn" id="autoDriftBtn" type="button" aria-pressed="true">
-            Auto-drift: <span id="autoDriftLabel">On</span>
-          </button>
+
+          <div class="hero-meta-actions">
+            <span class="micro-caption">Hover to reveal Buttero · Scroll to rotate</span>
+            <button class="text-action" id="heroQuickOrderBtn" type="button">Order Featured — $45 USD →</button>
+          </div>
         </div>
       </div>
-
-      <a href="#collection" class="scroll-cue" aria-label="Scroll to 3D wallet carousel">
-        <span class="mono-tag muted">Explore the 5-Wallet Ring</span>
-        <span class="scroll-arrow">↓</span>
-      </a>
     </section>
 
     <!-- =========================================================
-         SECTION 2: 3D CYLINDRICAL CAROUSEL + 3D PRODUCT FLIP
+         EDITORIAL INTERLUDE 1 (Words Between Sections)
          ========================================================= -->
-    <section id="collection" class="collection-section">
-      <div class="section-header">
-        <p class="eyebrow">The Complete Lineup</p>
-        <h2 class="section-title">Rotate &amp; Flip Every Piece</h2>
-        <p class="section-sub">
-          Drag horizontally, click any side wallet, or use arrow keys to rotate the 3D ring.
-          Click the front wallet (or press <strong>Flip</strong>) for the <strong>3D product flip + label swap</strong>.
+    <section class="editorial-interlude">
+      <p class="interlude-eyebrow">ITALIAN BUTTERO · HOUSTON, TEXAS</p>
+      <h2 class="interlude-quote">
+        Cut from full-grain vegetable-tanned leather.<br />
+        <em>Folded without shortcuts. Made to order, one piece at a time.</em>
+      </h2>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: 5-WALLET 3D CYLINDRICAL CAROUSEL + 3D FLIP
+         Floating borderless Blender front.png / back.png renders
+         ========================================================= -->
+    <section id="carousel" class="carousel-section">
+      <div class="section-intro">
+        <p class="eyebrow">THE 5-WALLET RING</p>
+        <h2 class="section-heading">Rotate &amp; Flip Every Wallet</h2>
+        <p class="section-copy">
+          Drag or click any side wallet to rotate the lineup. Click the front wallet to flip between its exterior and reverse/interior view.
         </p>
       </div>
 
-      <!-- 3D Cylindrical Carousel Viewport -->
       <div class="carousel-viewport" id="carouselViewport">
-        <div class="carousel-ring" id="carouselRing">
-          <!-- Cards populated by app.js -->
-        </div>
+        <div class="carousel-ring" id="carouselRing"></div>
       </div>
 
-      <!-- Kinetic Label Swap Bar (syncs with active wallet & flip state) -->
-      <div class="label-swap-panel" id="labelSwapPanel">
+      <!-- Kinetic 3D Label Swap synced to active wallet & flip state -->
+      <div class="label-swap-panel">
         <div class="label-swap-inner" id="labelSwapInner">
           <div class="label-face label-front">
-            <div class="label-meta-row">
-              <span class="mono-tag accent" id="frontCategory">BIFOLD</span>
-              <span class="mono-tag muted" id="frontIndex">01 / 06</span>
-            </div>
-            <h3 class="label-title" id="frontTitle">The Opus</h3>
-            <p class="label-subtitle" id="frontSubtitle">Vertical Bifold · $150</p>
+            <span class="label-kicker" id="frontCategory">ORIGAMI FOLD · 01 / 05</span>
+            <h3 class="label-name" id="frontTitle">The Unison . Buttero</h3>
+            <p class="label-price" id="frontSubtitle">$45.00 USD</p>
           </div>
 
           <div class="label-face label-back">
-            <div class="label-meta-row">
-              <span class="mono-tag accent" id="backSku">SL-BF-OPUS-V1</span>
-              <span class="mono-tag muted">FLIPPED VIEW</span>
-            </div>
-            <h3 class="label-title" id="backTitle">10–12 Cards + Folded Cash</h3>
-            <p class="label-subtitle" id="backSubtitle">Veg-Tan · Shell Cordovan (MTO) · Exotic Leather (MTO)</p>
+            <span class="label-kicker" id="backSku">SL-FW-UNISON-V1 · REVERSE VIEW</span>
+            <h3 class="label-name" id="backTitle">4–6 cards + folded bills</h3>
+            <p class="label-price" id="backSubtitle">Zero-thread single-piece Buttero fold · 5-Year Stitch Warranty</p>
           </div>
         </div>
       </div>
 
-      <!-- Carousel & Flip Controls -->
       <div class="carousel-controls">
-        <button class="circle-btn" id="prevBtn" type="button" aria-label="Previous wallet">←</button>
-        <button class="primary-btn" id="flipBtn" type="button">
-          <span class="flip-icon">↻</span>
-          <span id="flipBtnText">Flip Active Wallet</span>
+        <button class="minimal-circle-btn" id="prevBtn" type="button" aria-label="Previous wallet">←</button>
+        <button class="minimal-pill-btn" id="flipBtn" type="button">
+          <span class="flip-glyph">↻</span>
+          <span id="flipBtnText">Flip Wallet</span>
         </button>
-        <button class="circle-btn" id="nextBtn" type="button" aria-label="Next wallet">→</button>
+        <button class="minimal-pill-btn dark" id="carouselAddBtn" type="button">Add to Cart</button>
+        <button class="minimal-circle-btn" id="nextBtn" type="button" aria-label="Next wallet">→</button>
       </div>
 
-      <!-- Dot / Model Quick Jump -->
-      <div class="carousel-dots" id="carouselDots" aria-label="Select wallet"></div>
+      <div class="carousel-jump-row" id="carouselDots" aria-label="Jump to wallet"></div>
+    </section>
+
+    <!-- =========================================================
+         EDITORIAL INTERLUDE 2
+         ========================================================= -->
+    <section class="editorial-interlude compact">
+      <p class="interlude-eyebrow">SMALL-BATCH WORKSHOP · 1 PIECE PER WEEK</p>
+      <h2 class="interlude-quote">
+        Five wallets, one basic belt, one keychain.<br />
+        <em>Nothing extra. Everything built to patina for years.</em>
+      </h2>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: HARDGRAFT-STYLE BORDERLESS COLLECTION GRID
+         No boxes — floating cutouts, soft shadows, crisp CTA tags
+         ========================================================= -->
+    <section id="shop" class="grid-section">
+      <div class="grid-header">
+        <div>
+          <p class="eyebrow">COMPLETE COLLECTION</p>
+          <h2 class="section-heading">Wallets, Belts &amp; Small Goods</h2>
+        </div>
+        <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter products">
+          <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-tab" data-filter="origami" role="tab" aria-selected="false">Origami Wallets</button>
+          <button class="filter-tab" data-filter="stitched" role="tab" aria-selected="false">Hand-Stitched &amp; MTO</button>
+          <button class="filter-tab" data-filter="belts-small" role="tab" aria-selected="false">Belts &amp; Small Goods</button>
+        </div>
+      </div>
+
+      <div class="hardgraft-grid" id="productGrid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: ORIGIN STORY, CRAFT & POLICIES
+         ========================================================= -->
+    <section id="craft" class="craft-section">
+      <div class="craft-inner">
+        <div class="craft-col">
+          <p class="eyebrow">ORIGIN STORY</p>
+          <h2 class="craft-title">Born from a Houston storm.</h2>
+          <p class="craft-body">
+            Song Leather began after a storm knocked down pecan branches in Max's yard. Carving a wooden spoon from fallen timber sparked a love for making tools, sheaths, and eventually full-grain leather goods.
+          </p>
+          <p class="craft-body">
+            Today every wallet and belt is cut and finished to order in small batches using <strong>Italian Buttero vegetable-tanned leather</strong> — tanned with natural bark extracts so every piece deepens in character with daily carry.
+          </p>
+        </div>
+
+        <div class="craft-specs-grid">
+          <div class="craft-spec">
+            <span class="spec-label">FULFILLMENT</span>
+            <p class="spec-value">Made to Order (1–2 weeks)</p>
+            <p class="spec-note">Crafted solo in Houston (~1 piece/week) so every edge and fold gets full attention.</p>
+          </div>
+          <div class="craft-spec">
+            <span class="spec-label">WARRANTY</span>
+            <p class="spec-value">5-Year Stitch Warranty</p>
+            <p class="spec-note">If a saddle stitch ever comes loose under normal carry, send it back and we'll restitch it free.</p>
+          </div>
+          <div class="craft-spec">
+            <span class="spec-label">SHIPPING &amp; CHECKOUT</span>
+            <p class="spec-value">US Shipping · Stripe Secure</p>
+            <p class="spec-note">Encrypted checkout hosted by Stripe (Apple Pay, Google Pay, cards). US-only to start.</p>
+          </div>
+          <div class="craft-spec">
+            <span class="spec-label">COMING SOON</span>
+            <p class="spec-value">Notebook Covers &amp; Valet Trays</p>
+            <p class="spec-note">Simple Buttero desk &amp; pocket companions joining the lineup after launch.</p>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <p class="mono-tag muted">SONG LEATHER · INTERACTIVE MOCKUP v0.1 (STATIC GITHUB PAGES READY)</p>
-      <p class="footer-note">
-        Using unisolated workshop photos as placeholders. Ready to drop in isolated Blender studio renders &amp; technical outlines.
-      </p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-wordmark">SONG LEATHER</span>
+        <p class="footer-sub">Houston, Texas · Italian Buttero Leather Goods</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:songleatherworks@gmail.com">songleatherworks@gmail.com</a>
+        <a href="https://www.instagram.com/songleather" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@songleather" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.etsy.com/shop/songleather" target="_blank" rel="noopener">Etsy</a>
+      </div>
     </div>
   </footer>
+
+  <!-- =========================================================
+       SLIDE-OVER MENU DRAWER
+       ========================================================= -->
+  <div class="overlay-backdrop" id="backdrop" hidden></div>
+
+  <aside class="drawer drawer-left" id="menuDrawer" aria-label="Site menu" hidden>
+    <div class="drawer-header">
+      <span class="eyebrow" style="margin:0;">MENU</span>
+      <button class="close-btn" data-close type="button" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#hero" data-close>Featured Centerpiece</a>
+      <a href="#carousel" data-close>5-Wallet 3D Ring</a>
+      <a href="#shop" data-close>All Leather Goods</a>
+      <a href="#craft" data-close>Origin &amp; 5-Year Warranty</a>
+    </nav>
+    <div class="drawer-footer-note">
+      <p>Made to order in Houston, TX · US Shipping · USD</p>
+      <p class="muted-small">Future drops: Notebook Covers, Valet Trays &amp; Keychain Add-Ons.</p>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       INSTANT SEARCH OVERLAY
+       ========================================================= -->
+  <div class="search-modal" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search products" hidden>
+    <div class="search-box">
+      <div class="search-input-row">
+        <input type="search" id="searchInput" placeholder="Search wallets, belts, Buttero, Shell Cordovan..." autocomplete="off" />
+        <button class="close-btn" data-close type="button" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PRODUCT QUICK-VIEW / FLIP MODAL
+       ========================================================= -->
+  <div class="detail-modal" id="detailModal" role="dialog" aria-modal="true" aria-label="Product details" hidden>
+    <div class="detail-sheet">
+      <button class="close-btn detail-close" data-close type="button" aria-label="Close product details">✕</button>
+      <div class="detail-media">
+        <div class="detail-flip-wrap" id="detailFlipWrap">
+          <div class="detail-flip-face detail-front" id="detailFrontMedia"></div>
+          <div class="detail-flip-face detail-back" id="detailBackMedia"></div>
+        </div>
+        <button class="minimal-pill-btn" id="detailFlipBtn" type="button">↻ Flip Front / Back</button>
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow" id="detailCategory">ORIGAMI FOLD</p>
+        <h3 class="detail-title" id="detailTitle">The Unison</h3>
+        <p class="detail-price" id="detailPrice">$45.00 USD</p>
+        <p class="detail-story" id="detailStory"></p>
+
+        <ul class="detail-specs" id="detailSpecs"></ul>
+
+        <div class="detail-actions">
+          <button class="minimal-pill-btn dark full-width" id="detailAddCartBtn" type="button">Add to Cart</button>
+          <a class="minimal-pill-btn full-width" id="detailStripeBtn" href="#shop" target="_blank" rel="noopener">Direct Stripe Checkout (Setup in Phase 4)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CART DRAWER (Client-side bag + Stripe handoff)
+       ========================================================= -->
+  <aside class="drawer drawer-right" id="cartDrawer" aria-label="Shopping cart" hidden>
+    <div class="drawer-header">
+      <span class="eyebrow" style="margin:0;">YOUR CART</span>
+      <button class="close-btn" data-close type="button" aria-label="Close cart">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Subtotal (USD)</span>
+        <strong id="cartSubtotal">$0.00 USD</strong>
+      </div>
+      <p class="muted-small">Made to order · US shipping &amp; tax calculated at Stripe Checkout.</p>
+      <button class="minimal-pill-btn dark full-width" id="checkoutBtn" type="button">Proceed to Stripe Checkout</button>
+      <p class="checkout-status" id="checkoutStatus" hidden></p>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       ACCOUNT / ORDERS MODAL (Stripe Customer Portal ready)
+       ========================================================= -->
+  <div class="search-modal" id="accountModal" role="dialog" aria-modal="true" aria-label="Orders and account" hidden>
+    <div class="search-box account-box">
+      <div class="drawer-header" style="padding:0 0 14px; border-bottom:1px solid var(--border);">
+        <span class="eyebrow" style="margin:0;">ORDERS &amp; ACCOUNT</span>
+        <button class="close-btn" data-close type="button" aria-label="Close account">✕</button>
+      </div>
+      <h3 class="account-title">Track Orders &amp; Receipts</h3>
+      <p class="craft-body" style="margin:8px 0 18px;">
+        In Phase 4, this button connects directly to your <strong>Stripe Customer Portal</strong> so buyers can view receipts, order status, and warranty info securely with zero passwords or backend servers.
+      </p>
+      <a class="minimal-pill-btn dark" href="mailto:songleatherworks@gmail.com?subject=Song%20Leather%20Order%20Inquiry">Contact Workshop →</a>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
