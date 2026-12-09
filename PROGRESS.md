@@ -40,11 +40,11 @@
 
 ## Phased Build & Launch Roadmap
 
-### Phase 0 — Foundation & Mockup
+### Phase 0 — Foundation & Mockup *(Complete)*
 - [x] Clone `songleather.github.io` repo into `website/`
 - [x] Ignore nested `website/` repo in parent `Song Leather/.gitignore`
 - [x] Build interactive animation mockup v0.1 (`index.html`, `styles.css`, `app.js`)
-- [ ] Grant `max-song-04` collaborator access on `songleather/songleather.github.io` and push `main`
+- [x] Grant `max-song-04` collaborator access on `songleather/songleather.github.io` and push `main`
 
 ### Phase 1 — Business & Catalog Lock *(Complete)*
 - [x] Lock product lineup (5 wallets: Unison, Cadence, Duet, Solo V1, Opus; remove Chord & Solo V2; keep Basic Belt & Keychain; ignore Knife & Sheaths)
@@ -57,12 +57,12 @@
 - [ ] Clean product visuals for Basic Veg-Tan Belt and Leather Keychain
 - [ ] Pair renders with 1–2 real Buttero macro/patina photos
 
-### Phase 3 — Production Site Build (`website/`)
-- [ ] Review Phase 2 Blender outputs & integrate into Hero (Liquid Cursor Reveal)
-- [ ] Refine 5-Wallet 3D Cylindrical Carousel + 3D Product Flip + Label Swap
-- [ ] Add Basic MTO Belt section (wide layout + waist-size guide) + Keychain card
-- [ ] Add Origin Story, Buttero Craft, 5-Year Stitch Warranty & Shell Cordovan ($225) MTO inquiry
-- [ ] Mobile/touch polish & image optimization (WebP)
+### Phase 3 — Production Site Build (`website/`) *(Complete)*
+- [x] Review Phase 2 Blender outputs & integrate into Hero (Scroll-rotate + Tucked Name + 2-texture WebGL Liquid Cursor Reveal)
+- [x] Refine 5-Wallet 3D Cylindrical Carousel + Real Blender Front/Back 3D Product Flip + Label Swap
+- [x] Add Hardgraft-style borderless product grid (All 5 Wallets + Shell Cordovan + Basic MTO Belt + Keychain) + Search & Cart drawer
+- [x] Add Editorial Interludes, Origin Story, Buttero Craft, 5-Year Stitch Warranty & US MTO policies
+- [ ] Optional: Blender renders for Belt & Keychain + WebP optimization
 
 ### Phase 4 — Stripe Checkout & Security
 - [ ] Set up Stripe account & create **Stripe Payment Links** for each item (with Waist Size & Leather Color custom fields)
