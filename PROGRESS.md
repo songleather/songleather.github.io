@@ -2,7 +2,8 @@
 
 **Live Testbed:** https://songleather.github.io  
 **Repository:** https://github.com/songleather/songleather.github.io.git  
-**Brand Guide:** [BRAND_IDENTITY.md](BRAND_IDENTITY.md)
+**Brand Guide:** [BRAND_IDENTITY.md](BRAND_IDENTITY.md)  
+**Primary Design Inspiration:** [Hardgraft](https://www.hardgraft.com)
 
 ---
 

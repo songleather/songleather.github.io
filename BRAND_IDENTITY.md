@@ -1,6 +1,7 @@
 # Song Leather — Brand Identity Guide
 
 > **Core Positioning:** Quiet, minimalist luxury leather craft from Houston, Texas. Handcrafted to order in small batches using Italian Buttero vegetable-tanned leather.
+> **Primary Visual & Layout Inspiration:** [Hardgraft](https://www.hardgraft.com) *(floating borderless product photography on warm neutral ground, restrained editorial serif typography, quiet interludes, and monumental footer statement)*.
 
 ---
 
