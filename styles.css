@@ -5,16 +5,16 @@
    ========================================================= */
 
 :root {
-  --stone: #ece9e2;
-  --stone-hero: #f6f3ee; /* Matches Blender hero_color/hero_outline background seamlessly */
-  --stone-deep: #e2dfd7;
-  --paper: #f7f5f0;
+  --stone: #f4f1ea;       /* Washed-out soft warm cream */
+  --stone-hero: #f4f1ea;
+  --stone-deep: #ede9e0;  /* Gentle barely-tinted craft footer */
+  --paper: #faf8f4;       /* Less-tinted crisp floating surface */
   --ink: #191715;
-  --ink-soft: #59544e;
-  --ink-muted: #847e76;
+  --ink-soft: #5b5650;
+  --ink-muted: #8a847c;
   --accent: #8f4f24;
-  --border: rgba(25, 23, 21, 0.12);
-  --border-strong: rgba(25, 23, 21, 0.24);
+  --border: rgba(25, 23, 21, 0.11);
+  --border-strong: rgba(25, 23, 21, 0.22);
 
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -47,7 +47,7 @@ a {
 }
 
 /* =========================================================
-   TOP NAVIGATION BAR (Hardgraft ultra-minimal, English only)
+   FLOATING BORDERLESS HEADER (No top bar background/border)
    ========================================================= */
 .topbar {
   position: fixed;
@@ -55,14 +55,18 @@ a {
   left: 0;
   right: 0;
   z-index: 120;
-  height: 62px;
-  padding: 0 32px;
+  height: 74px;
+  padding: 0 36px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  background: rgba(246, 243, 238, 0.84);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(25, 23, 21, 0.08);
+  background: transparent;
+  border-bottom: none;
+  pointer-events: none;
+}
+
+.topbar > * {
+  pointer-events: auto;
 }
 
 .topbar-left {
@@ -111,17 +115,17 @@ a {
 }
 
 .brand-mark {
-  width: 24px;
-  height: 15px;
-  color: var(--accent);
+  width: 28px;
+  height: 18px;
+  color: var(--ink);
 }
 
 .brand-wordmark {
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
 }
 
 /* Shared Typography */
@@ -219,23 +223,29 @@ a {
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
-/* Seamless floating liquid canvas layered over the tucked title */
-.hero-canvas-frame {
+/* Clean floating hero cutout object (replaces WebGL liquid canvas) */
+.hero-object-wrap {
   position: relative;
   z-index: 2;
-  width: min(100%, 760px);
-  aspect-ratio: 16 / 10;
-  cursor: crosshair;
-  touch-action: pan-y;
+  width: min(76vw, 420px);
+  height: min(56vh, 460px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   will-change: transform;
-  /* Multiply blends the #F6F3EE render ground seamlessly over the tucked title */
-  mix-blend-mode: multiply;
+  transition: transform 0.12s linear;
 }
 
-#liquidCanvas {
-  display: block;
+.hero-object-wrap img {
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(12px 24px 28px rgba(25, 23, 21, 0.22));
+  transition: opacity 0.28s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-object-wrap:hover img {
+  transform: translateY(-6px) scale(1.02);
 }
 
 .hero-bottom-bar {
@@ -687,32 +697,6 @@ a {
 
 .hg-media-wrap:hover .hg-img-back {
   opacity: 1;
-  transform: translateY(-4px) scale(1.02);
-}
-
-/* Photo-based item (Keychain) styled cleanly with soft floating shadow */
-.hg-photo-cut {
-  width: 68%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 6px;
-  box-shadow: 12px 22px 32px -12px rgba(25, 23, 21, 0.28);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hg-media-wrap:hover .hg-photo-cut {
-  transform: translateY(-4px) scale(1.02);
-}
-
-/* Architectural SVG render for Basic Belt until Blender belt render lands */
-.hg-belt-svg {
-  width: 86%;
-  height: auto;
-  filter: drop-shadow(8px 16px 18px rgba(25, 23, 21, 0.2));
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hg-media-wrap:hover .hg-belt-svg {
   transform: translateY(-4px) scale(1.02);
 }
 
