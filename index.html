@@ -7,24 +7,24 @@
   <meta name="description" content="Minimalist origami wallets, hand-stitched Italian Buttero leather goods, and made-to-order belts handcrafted in Houston, Texas. Backed by a 5-year stitch warranty." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Fraunces:ital,opsz,SOFT,wght@0,9..144,60,400..600;1,9..144,60,400..500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <!-- =========================================================
        FLOATING BORDERLESS HEADER
        Left: Sharp Logo + Smaller Song Leather | Right: Nav
        ========================================================= -->
-  <header class="topbar">
-    <a href="#hero" class="brand" aria-label="Song Leather home">
+  <header class="topbar" id="topbar">
+    <a href="#top" class="brand" aria-label="Song Leather home">
       <svg class="brand-mark" viewBox="0 0 36 22" fill="none" aria-hidden="true">
-        <path d="M2 3L18 11L34 3V19L18 11L2 19V3Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter" stroke-miterlimit="10" />
+        <path d="M2 3L18 11L34 3V19L18 11L2 19V3Z" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" stroke-miterlimit="10" />
       </svg>
       <span class="brand-wordmark">Song Leather</span>
     </a>
 
     <nav class="topbar-right" aria-label="Primary navigation">
-      <button class="nav-link-btn" id="menuOpenBtn" type="button" aria-expanded="false" aria-controls="menuDrawer">MENU</button>
+      <a href="#wallets" class="nav-link-btn shop-link" id="shopLink">SHOP</a>
       <button class="nav-link-btn" id="searchOpenBtn" type="button" aria-expanded="false" aria-controls="searchOverlay">SEARCH</button>
       <button class="nav-link-btn" id="accountOpenBtn" type="button">ACCOUNT</button>
       <button class="nav-link-btn cart-trigger" id="cartOpenBtn" type="button">
@@ -33,50 +33,95 @@
     </nav>
   </header>
 
-  <main>
+  <main id="top">
     <!-- =========================================================
-         HERO: Larger, higher real Unison wallet + bottom-middle text
+         SCROLL-CRAFT HERO: The Opus — Full-Width Centered Assembly
          ========================================================= -->
-    <section id="hero" class="hero-section">
-      <div class="hero-stage">
-        <div class="hero-object-wrap" id="heroObjectWrap">
-          <img id="heroProductImg" src="assets/photos/unison-cutout.png" alt="The Unison — No-stitch origami wallet" />
+    <section id="craftHero" class="craft-hero" aria-label="How The Opus is handcrafted">
+      <h1 class="sr-only">Song Leather — The Opus handcrafted Italian Buttero vertical bifold</h1>
+      <div class="craft-hero-sticky">
+        <div class="craft-stage" id="craftStage">
+          <button
+            class="craft-canvas-btn"
+            id="craftVisual"
+            type="button"
+            aria-label="The Opus vertical bifold being handcrafted"
+          >
+            <canvas
+              class="craft-canvas"
+              id="craftCanvas"
+              width="1920"
+              height="1000"
+            ></canvas>
+          </button>
+
         </div>
 
-        <div class="hero-overlay-copy">
-          <h1 class="hero-name">The Unison</h1>
-          <p class="hero-subtitle">No-stitch origami wallet</p>
-          <button class="hero-cta" id="heroTakeALookBtn" type="button">Take a look</button>
+
+
+        <div class="craft-thread-rail" id="craftThreadRail" aria-hidden="true">
+          <span class="craft-thread-fill" id="craftProgressFill"></span>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         SECTION 1: 4 WALLETS SIDE BY SIDE
+         BRAND INTRO
          ========================================================= -->
-    <section id="wallets" class="grid-section wallets-section">
-      <div class="hardgraft-grid four-col" id="walletsGrid"></div>
-    </section>
-
-    <!-- =========================================================
-         EDITORIAL LEATHER STATEMENT BETWEEN SECTIONS
-         ========================================================= -->
-    <section class="editorial-interlude">
-      <p class="interlude-two-lines">
-        Handcrafted wallets, belts, and small leather goods made in Houston from full-grain Italian Buttero vegetable-tanned leather.<br />
-        <em>Honest folds, hand-finished edges, and everyday pieces built to age with you — backed by a five-year stitch warranty.</em>
+    <section class="brand-intro" aria-label="About Song Leather">
+      <svg class="brand-intro-mark" viewBox="0 0 36 22" fill="none" aria-hidden="true">
+        <path d="M2 3L18 11L34 3V19L18 11L2 19V3Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter" stroke-miterlimit="10" />
+      </svg>
+      <h2 class="brand-intro-title">Song Leather</h2>
+      <p class="brand-intro-body">
+        Each piece is like a piece of music, composed from folds and stitches, all by hand.
       </p>
     </section>
 
     <!-- =========================================================
-         SECTION 2: BELTS & SMALL GOODS
+         SECTION 1: WALLETS
+         Row 1: Unison · Cadence · Duet
+         Row 2: Opus (+ Verse when it joins), centred under row 1
+         ========================================================= -->
+    <section id="wallets" class="grid-section wallets-section">
+      <div class="hardgraft-grid three-col" id="walletsGrid"></div>
+      <div class="hardgraft-grid wallet-row-centered" id="walletsGrid2"></div>
+    </section>
+
+    <!-- =========================================================
+         INTERLUDE 1: MADE IN AMERICA
+         ========================================================= -->
+    <section class="editorial-interlude">
+      <p class="interlude-two-lines">
+        Handcrafted wallets, belts, and small leather goods, made in America from the finest full-grain leather.
+      </p>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: BELTS & KEYCHAIN
          ========================================================= -->
     <section id="belts-small" class="grid-section belts-section">
       <div class="hardgraft-grid two-col" id="beltsSmallGrid"></div>
     </section>
 
     <!-- =========================================================
-         SUSTAINABILITY MANIFESTO + GIANT CLOSING LINE + SUBSCRIBE
+         INTERLUDE 2: 5-YEAR STITCH WARRANTY
+         ========================================================= -->
+    <section class="editorial-interlude">
+      <p class="interlude-two-lines">
+        Made to order, and backed by a five-year stitch warranty.
+      </p>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: NOTEBOOK COVER (one card, one wallet-column wide, centred)
+         ========================================================= -->
+    <section id="notebooks" class="grid-section notebooks-section">
+      <div class="hardgraft-grid wallet-row-centered notebook-row" id="notebooksGrid"></div>
+    </section>
+
+    <!-- =========================================================
+         SUSTAINABILITY MANIFESTO + SUBSCRIBE
          ========================================================= -->
     <section id="sustainability" class="manifesto-section">
       <div class="manifesto-copy">
@@ -90,19 +135,17 @@
         <p class="manifesto-closing">If you can't support me, support the movement.</p>
       </div>
 
-      <h2 class="giant-statement">SHIFT TO SUSTAINABILITY</h2>
-
       <button class="subscribe-trigger" id="subscribeOpenBtn" type="button">Subscribe to Song Leather</button>
     </section>
   </main>
 
   <!-- =========================================================
-       ULTRA-SIMPLE FOOTER (Exact Hardgraft bottom row)
+       ULTRA-SIMPLE FOOTER
        ========================================================= -->
   <footer class="site-footer" id="craft">
     <nav class="footer-row" aria-label="Footer links">
       <span class="footer-copy">© Song Leather 2026</span>
-      <a href="mailto:songleatherworks@gmail.com">Contact</a>
+      <button class="footer-link-btn" id="contactOpenBtn" type="button">Contact</button>
       <button class="footer-link-btn" data-policy="privacy" type="button">Privacy</button>
       <button class="footer-link-btn" data-policy="terms" type="button">Terms</button>
       <button class="footer-link-btn" data-policy="returns" type="button">Returns</button>
@@ -122,22 +165,29 @@
     </div>
     <nav class="drawer-nav">
       <a href="#wallets" data-close>Wallets</a>
-      <a href="#belts-small" data-close>Belts &amp; Small Goods</a>
+      <a href="#belts-small" data-close>Belts &amp; Keychain</a>
+      <a href="#notebooks" data-close>Notebook Cover, Coasters &amp; Key Fob</a>
       <a href="#sustainability" data-close>Shift to Sustainability</a>
     </nav>
     <div class="drawer-footer-note">
       <p>Made to order in Houston, TX · US Shipping · USD</p>
-      <p class="muted-small">Coming soon: Shell Cordovan Editions, Notebook Covers &amp; Valet Trays.</p>
+      <p class="muted-small">Coming soon: Shell Cordovan Editions &amp; Valet Trays.</p>
     </div>
   </aside>
 
   <div class="search-modal" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search products" hidden>
-    <div class="search-box">
+    <div class="search-box search-box-wide">
       <div class="search-input-row">
-        <input type="search" id="searchInput" placeholder="Search wallets, belt, keychain..." autocomplete="off" />
-        <button class="close-btn" data-close type="button" aria-label="Close search">✕</button>
+        <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="6" stroke="currentColor" stroke-width="1.4" />
+          <path d="M13 13l5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+        <input type="search" id="searchInput" placeholder="Search wallets, belts, keychain…" autocomplete="off" aria-describedby="searchHint" />
+        <button class="search-esc" data-close type="button" aria-label="Close search">esc</button>
       </div>
-      <div class="search-results" id="searchResults"></div>
+      <div class="search-suggest" id="searchSuggest" aria-label="Try searching"></div>
+      <p class="search-hint" id="searchHint" aria-live="polite"></p>
+      <div class="search-results" id="searchResults" role="listbox" aria-label="Search results"></div>
     </div>
   </div>
 
@@ -147,15 +197,9 @@
       <button class="close-btn detail-close" data-close type="button" aria-label="Close product details">✕</button>
 
       <div class="detail-media">
-        <div class="detail-rotator" id="detailRotator" aria-label="Drag horizontally or vertically to rotate item">
-          <div class="detail-flip-wrap" id="detailFlipWrap">
-            <div class="detail-flip-face detail-front" id="detailFrontMedia"></div>
-            <div class="detail-flip-face detail-back" id="detailBackMedia"></div>
-          </div>
-        </div>
-        <div class="detail-rotate-controls">
-          <span class="rotate-hint">Drag to rotate</span>
-          <button class="outline-btn small" id="detailFlipBtn" type="button">↻ Flip</button>
+        <div class="detail-viewer" id="detailViewer" aria-label="3D view of the product: drag to turn it, scroll or pinch to zoom">
+          <img class="detail-fallback" id="detailFallback" alt="" />
+          <button class="outline-btn small detail-fold-btn" id="detailFoldBtn" type="button" hidden>Unfold</button>
         </div>
       </div>
 
@@ -171,7 +215,7 @@
 
         <div class="detail-actions">
           <button class="outline-btn full-width" id="detailAddCartBtn" type="button">Add to Cart</button>
-          <a class="outline-btn full-width" id="detailStripeBtn" href="#craft" target="_blank" rel="noopener">Stripe Checkout (Phase 4)</a>
+          <a class="outline-btn full-width" id="detailStripeBtn" href="#craft" target="_blank" rel="noopener">Checkout</a>
         </div>
       </div>
     </div>
@@ -190,8 +234,8 @@
         <span>Subtotal (USD)</span>
         <strong id="cartSubtotal">$0.00 USD</strong>
       </div>
-      <p class="muted-small">Made to order · US shipping &amp; tax calculated at Stripe Checkout.</p>
-      <button class="outline-btn full-width" id="checkoutBtn" type="button">Proceed to Stripe Checkout</button>
+      <p class="muted-small">Made to order · US shipping &amp; tax calculated at checkout.</p>
+      <button class="outline-btn full-width" id="checkoutBtn" type="button">Proceed to Checkout</button>
       <p class="checkout-status" id="checkoutStatus" hidden></p>
     </div>
   </aside>
@@ -218,12 +262,49 @@
         <button class="close-btn" data-close type="button" aria-label="Close subscribe">✕</button>
       </div>
       <h3 class="modal-serif-title">Small-Batch Drops &amp; Studio Notes</h3>
-      <p class="modal-serif-body">Occasional notes when new pieces (like Shell Cordovan runs, notebook covers, or valet trays) open for order.</p>
+      <p class="modal-serif-body">Occasional notes when new pieces (like Shell Cordovan runs or valet trays) open for order.</p>
       <form id="subscribeForm" class="subscribe-form">
         <input type="email" id="subscribeEmail" placeholder="your@email.com" required />
         <button class="outline-btn" type="submit">Join</button>
       </form>
       <p class="checkout-status" id="subscribeStatus" hidden></p>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="search-modal" id="contactModal" role="dialog" aria-modal="true" aria-label="Contact Song Leather" hidden>
+    <div class="search-box">
+      <div class="drawer-header" style="padding:0 0 14px; border-bottom:1px solid var(--border);">
+        <span class="drawer-label">Contact</span>
+        <button class="close-btn" data-close type="button" aria-label="Close contact">✕</button>
+      </div>
+      <div class="contact-body">
+        <p class="modal-serif-body" style="margin-top:16px;">
+          Questions about a wallet, custom belt sizing, leather colors, or a repair under our 5-year stitch warranty? Reach out anytime — every message goes straight to Max in the Houston workshop.
+        </p>
+        <ul class="contact-info-list">
+          <li>
+            <span>Email</span>
+            <a href="mailto:songleatherworks@gmail.com">songleatherworks@gmail.com</a>
+          </li>
+          <li>
+            <span>Workshop</span>
+            <span>Houston, Texas · US Shipping</span>
+          </li>
+          <li>
+            <span>Turnaround</span>
+            <span>Made to order · 1–2 weeks</span>
+          </li>
+          <li>
+            <span>Social</span>
+            <span class="contact-socials">
+              <a href="https://www.instagram.com/songleather" target="_blank" rel="noopener">Instagram</a> ·
+              <a href="https://www.tiktok.com/@songleather" target="_blank" rel="noopener">TikTok</a> ·
+              <a href="https://www.etsy.com/shop/songleather" target="_blank" rel="noopener">Etsy</a>
+            </span>
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 
@@ -238,6 +319,15 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="viewer.js?v=8"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>

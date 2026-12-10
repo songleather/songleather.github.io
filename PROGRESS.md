@@ -14,7 +14,7 @@
 - **Shipping & Warranty:** US-only shipping · **5-Year Stitch Warranty**.
 - **Brand Identity:** `Song Leather` (Title Case, `Cormorant Garamond`, tight `0.01em` tracking), sharp miter-corner hourglass mark (`2.4–2.6` web/print, `3.2` physical leather stamp), washed-out warm cream ground (`#F4F1EA`), floating borderless header (brand left, nav right, cart hides `0`), outlined transparent buttons.
 - **v1 Main Page Lineup:**
-  - **Wallets (4 side-by-side):** **The Unison** ($45), **The Cadence** ($55), **The Duet** ($65), **The Opus** ($185)
+  - **Wallets (5):** **The Unison** ($45), **The Cadence** ($55), **The Duet** ($65), **The Opus** ($185), **The Verse** ($120); grid is 3 on top, 2 on the bottom
   - **Belts & Small Goods (2):** **Basic Veg-Tan Belt** ($75 MTO), **Leather Keychain** ($25)
   - **Separate Future Page:** Shell Cordovan Editions ($225+)
   - **Retired / Excluded:** The Solo (V1 & V2), The Chord, Artemis Carving Knife, Slip Sheaths.
@@ -74,5 +74,15 @@
 | **The Cadence** | $55 | Real cutout (`cadence-cutout.png`) | Trimmed render (`cadence-back.png`) | Pending (Phase 4) |
 | **The Duet** | $65 | Trimmed render (`duet-front.png`) | Trimmed render (`duet-back.png`) | Pending (Phase 4) |
 | **The Opus** | $185 | Real cutout (`opus-cutout.png`) | Trimmed render (`opus-back.png`) | Pending (Phase 4) |
-| **Basic Veg-Tan Belt** | $75 | Trimmed render (`belt-front.png`) | Trimmed render (`belt-back.png`) | Pending (Phase 4) |
-| **Leather Keychain** | $25 | Trimmed render (`keychain-front.png`, slanted) | Trimmed render (`keychain-back.png`) | Pending (Phase 4) |
+| **The Verse** | $120 | Trimmed render (`verse-front.png`) | Trimmed render (`verse-back.png`) | Pending (Phase 4) |
+| **Basic Veg-Tan Belt** | $75 | Trimmed Bandera render (`belt-front.png`) | Trimmed render (`belt-back.png`) | Pending (Phase 4) |
+| **Leather Keychain** | $25 | Corrected fold render (`keychain-front.png`) | Trimmed render (`keychain-back.png`) | Pending (Phase 4) |
+
+### Accessory hardware revisions
+
+- The Basic Belt uses the 1½-inch nickel Bandera 1652-03 mesh from the saved Fusion Hardware model. The front, side, top, and bottom views are saved with the belt design previews. [Tandy Bandera](https://tandyleather.com/products/bandera-buckles)
+- The supplemental Masaka Belt uses the saved 30 mm Fusion Hardware model for the brass frame and tongue. Its four hardware views are saved with the belt design previews. [Masaka supplier reference](https://www.rmleathersupply.com/products/japan-brass-co-masaka-belt-buckle-solid-brass)
+- The supplemental Nomad Belt uses both locking loops from the saved 35 mm nickel Fusion Hardware model. Its four hardware views are saved with the belt design previews. [Nomad supplier reference](https://www.rmleathersupply.com/products/belt-buckles-italian-nomad-over-under-solid-brass)
+- The keychain has the chap-snap return tucked beneath the ring flap, with the 14.29 mm Line 24 cap facing outward. The cap and post, socket, and stud with rear eyelet are three separate installed parts. The raised 31.75 mm split ring clears the leather in the Blender mesh. [Tandy Chap Snap](https://tandyleather.com/products/chap-snaps) · [Tandy Line 24 snaps](https://tandyleather.com/products/1263-045-line-24-snaps-nickel-free)
+
+All four updated hero pairs align at 0 px horizontal and vertical offset. The saved Fusion buckle models are reconstructions from supplier references. The keychain fold and snap fit were checked in Blender.

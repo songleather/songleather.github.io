@@ -1,0 +1,356 @@
+/* =========================================================
+   Song Leather — product 3D viewer (three.js)
+   Shows a product's .glb (real leather thickness, thread, hardware) in the
+   quick-view modal: drag to orbit, scroll / pinch to zoom.
+   Models with "unfold_N" morph targets (the notebook cover) open and close:
+   target N holds fold state N, and neighbouring states are blended pairwise
+   so the panel swings round the spine instead of sliding through it.
+   Exposes window.SLViewer = { show(container, url, opts), setOpen(bool), stop() }.
+   ========================================================= */
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const loader = new GLTFLoader();
+const cache = new Map(); // url -> Promise<gltf>
+
+/* ---------------------------------------------------------
+   Real Buttero, from Max's own photos (opus.jpg: cognac grain;
+   cadence.jpg: natural grain and the flesh side through the slot),
+   made seamless by designs/leather-goods/textures/make_buttero_texture.py.
+   The models carry no UVs, so each texture is projected tri-planar in
+   the mesh's rest (un-morphed) space: it stays glued to the leather
+   while the notebook folds. Two rotated samplings, mixed by slow noise,
+   keep the tile from visibly repeating across a large panel.
+   --------------------------------------------------------- */
+const LEATHERS = {
+  cognac: { tile: [54.8, 71.4], mean: "#a25834" },
+  natural: { tile: [60.7, 22.5], mean: "#eecea8" },
+  flesh: { tile: [19.8, 38.2], mean: "#d7d7d1" },
+};
+const texCache = {};
+
+function leatherSet(kind) {
+  if (!texCache[kind]) {
+    const tl = new THREE.TextureLoader();
+    const load = (url, srgb) => {
+      const t = tl.load(url);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+      t.anisotropy = 8;
+      return t;
+    };
+    const L = LEATHERS[kind];
+    texCache[kind] = {
+      color: load(`assets/textures/${kind}-color.jpg`, true),
+      height: load(`assets/textures/${kind}-height.jpg`, false),
+      tile: new THREE.Vector2(L.tile[0] / 1000, L.tile[1] / 1000),
+      mean: new THREE.Color(L.mean),
+    };
+  }
+  return texCache[kind];
+}
+
+const LEATHER_GLSL = /* glsl */ `
+uniform sampler2D leatherColor;
+uniform sampler2D leatherHeight;
+uniform vec2 leatherTile;
+uniform float leatherBump;
+varying vec3 vLeatherPos;
+varying vec3 vLeatherNrm;
+float lHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float lNoise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(lHash(i), lHash(i + vec2(1, 0)), f.x), mix(lHash(i + vec2(0, 1)), lHash(i + vec2(1, 1)), f.x), f.y);
+}
+// one planar projection, de-tiled: a second sampling rotated ~37 deg and offset
+vec4 lPlane(sampler2D t, vec2 p) {
+  vec2 uv = p / leatherTile;
+  vec2 uv2 = mat2(0.799, -0.602, 0.602, 0.799) * uv * 0.87 + vec2(0.37, 0.61);
+  float m = smoothstep(0.3, 0.7, lNoise(p * 14.0));
+  return mix(texture2D(t, uv), texture2D(t, uv2), m);
+}
+vec4 leatherTri(sampler2D t) {
+  vec3 w = pow(abs(normalize(vLeatherNrm)), vec3(4.0));
+  w /= (w.x + w.y + w.z);
+  vec3 p = vLeatherPos;
+  return lPlane(t, p.yz) * w.x + lPlane(t, p.xz) * w.y + lPlane(t, p.xy) * w.z;
+}
+// three.js perturbNormalArb: bump from screen-space height derivatives
+vec3 leatherPerturb(vec3 surfPos, vec3 surfNorm, vec2 dHdxy, float faceDir) {
+  vec3 sx = normalize(dFdx(surfPos));
+  vec3 sy = normalize(dFdy(surfPos));
+  vec3 r1 = cross(sy, surfNorm);
+  vec3 r2 = cross(surfNorm, sx);
+  float det = dot(sx, r1) * faceDir;
+  vec3 grad = sign(det) * (dHdxy.x * r1 + dHdxy.y * r2);
+  return normalize(abs(det) * surfNorm - grad);
+}
+`;
+
+// Which photographed leather a glTF material is, and whether it is that exact
+// leather (keep the photo's colour) or a relative (tint toward its own colour).
+function leatherKind(name) {
+  if (/Flesh/i.test(name)) return { kind: "flesh", exact: false };
+  if (/Verse outer|Whiskey/i.test(name)) return { kind: "cognac", exact: false };
+  if (/cognac/i.test(name)) return { kind: "cognac", exact: true };
+  if (/Verse interior|tan/i.test(name)) return { kind: "natural", exact: false };
+  if (/natural/i.test(name)) return { kind: "natural", exact: true };
+  if (/Leather/i.test(name)) return { kind: "cognac", exact: true };
+  return null;
+}
+
+function leatherize(mat) {
+  if (!mat || mat.userData.leather !== undefined) return;
+  const lk = leatherKind(mat.name || "");
+  mat.userData.leather = !!lk;
+  if (!lk) return;
+  const set = leatherSet(lk.kind);
+  // The natural photo is sun-washed, so natural leather is toned to the render plan's
+  // natural veg-tan (#D6A678) while keeping its own grain and marks.
+  const target = lk.kind === "natural" && lk.exact ? new THREE.Color("#d6a678") : mat.color;
+  if (lk.exact && lk.kind === "cognac") mat.color.setRGB(1, 1, 1);
+  else mat.color.setRGB(target.r / set.mean.r, target.g / set.mean.g, target.b / set.mean.b);
+  const bump = lk.kind === "flesh" ? 0.12 : 0.2;
+
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.leatherColor = { value: set.color };
+    sh.uniforms.leatherHeight = { value: set.height };
+    sh.uniforms.leatherTile = { value: set.tile };
+    sh.uniforms.leatherBump = { value: bump };
+    sh.vertexShader = sh.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vLeatherPos;\nvarying vec3 vLeatherNrm;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvLeatherPos = position;\nvLeatherNrm = normal;");
+    sh.fragmentShader = sh.fragmentShader
+      .replace("#include <common>", "#include <common>\n" + LEATHER_GLSL)
+      .replace("#include <map_fragment>", "#include <map_fragment>\ndiffuseColor.rgb *= leatherTri(leatherColor).rgb;")
+      .replace(
+        "#include <normal_fragment_maps>",
+        `#include <normal_fragment_maps>
+        {
+          float hgt = leatherTri(leatherHeight).r;
+          normal = leatherPerturb(-vViewPosition, normal, vec2(dFdx(hgt), dFdy(hgt)) * leatherBump, faceDirection);
+        }`
+      );
+  };
+  mat.customProgramCacheKey = () => "leather";
+  mat.needsUpdate = true;
+}
+
+let renderer, scene, camera, controls;
+let host = null;
+let model = null;
+let foldMeshes = [];
+let foldSteps = 0;
+let fits = null; // per fold state: { center, dist }
+let unfold = 0; // 0 = as modelled (closed), 1 = flat
+let unfoldTarget = 0;
+let rafId = null;
+let loadToken = 0;
+
+function init() {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.domElement.className = "detail-canvas";
+
+  scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  const key = new THREE.DirectionalLight(0xfff4e6, 1.5);
+  key.position.set(-1.2, 1.6, 1.4);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.6);
+  rim.position.set(1.4, 0.6, -1.2);
+  scene.add(rim);
+
+  camera = new THREE.PerspectiveCamera(30, 1, 0.001, 20);
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.enablePan = false;
+  controls.rotateSpeed = 0.9;
+
+  new ResizeObserver(resize).observe(document.body);
+  window.addEventListener("resize", resize);
+}
+
+function resize() {
+  if (!host || !renderer) return;
+  const w = host.clientWidth;
+  const h = host.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+
+function clearModel() {
+  if (model) scene.remove(model);
+  model = null;
+  foldMeshes = [];
+  foldSteps = 0;
+  fits = null;
+}
+
+function applyUnfold(u) {
+  if (!foldSteps) return;
+  const x = Math.min(Math.max(u, 0), 1) * foldSteps;
+  const k = Math.min(Math.floor(x), foldSteps - 1);
+  const f = x - k;
+  for (const mesh of foldMeshes) {
+    const w = mesh.morphTargetInfluences;
+    w.fill(0);
+    if (k >= 1) w[k - 1] = 1 - f; // state 0 is the base shape
+    w[k] = f;
+  }
+}
+
+// Centre and camera distance that frame the model front-on (front faces +Z
+// after the glTF Y-up export). Box3 ignores morph targets, so measure the
+// morphed vertices directly.
+function measure(obj) {
+  obj.updateMatrixWorld(true);
+  const box = new THREE.Box3();
+  const v = new THREE.Vector3();
+  obj.traverse((o) => {
+    if (!o.isMesh) return;
+    const pos = o.geometry.attributes.position;
+    const stride = o.morphTargetInfluences ? 5 : 1;
+    for (let i = 0; i < pos.count; i += stride) {
+      o.getVertexPosition(i, v);
+      box.expandByPoint(v.applyMatrix4(o.matrixWorld));
+    }
+  });
+  const size = box.getSize(new THREE.Vector3());
+  const vfov = THREE.MathUtils.degToRad(camera.fov);
+  const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
+  const fit = Math.max(size.y / 2 / Math.tan(vfov / 2), size.x / 2 / Math.tan(hfov / 2));
+  return { center: box.getCenter(new THREE.Vector3()), dist: fit * 1.28 + size.z / 2 };
+}
+
+function fitAt(u) {
+  const x = Math.min(Math.max(u, 0), 1) * (fits.length - 1);
+  const k = Math.min(Math.floor(x), fits.length - 2);
+  const f = x - k;
+  return {
+    center: fits[k].center.clone().lerp(fits[k + 1].center, f),
+    dist: THREE.MathUtils.lerp(fits[k].dist, fits[k + 1].dist, f),
+  };
+}
+
+// Keep a folding model centred, and ease the camera in/out so it stays in frame.
+function followFold(u, animating) {
+  if (!fits) return;
+  const { center, dist } = fitAt(u);
+  model.position.copy(center).negate();
+  if (animating) {
+    const dir = camera.position.clone().sub(controls.target).normalize();
+    const cur = camera.position.distanceTo(controls.target);
+    camera.position.copy(dir.multiplyScalar(cur + (dist - cur) * 0.12));
+    controls.minDistance = Math.min(controls.minDistance, dist * 0.4);
+    controls.maxDistance = Math.max(controls.maxDistance, dist * 2.4);
+  }
+}
+
+// Straight on, slightly above and to the right.
+function placeCamera(dist) {
+  camera.position.set(dist * 0.1, dist * 0.08, dist);
+  camera.near = dist / 20;
+  camera.far = dist * 10;
+  camera.updateProjectionMatrix();
+  controls.target.set(0, 0, 0);
+  controls.minDistance = dist * 0.4;
+  controls.maxDistance = dist * 2.4;
+  controls.update();
+}
+
+function loop() {
+  rafId = requestAnimationFrame(loop);
+  if (!host || !host.isConnected || host.offsetParent === null) return;
+  if (model && Math.abs(unfoldTarget - unfold) > 0.0005) {
+    unfold += (unfoldTarget - unfold) * 0.07;
+    applyUnfold(unfold);
+    followFold(unfold, true);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+function load(url) {
+  if (!cache.has(url)) {
+    cache.set(url, new Promise((resolve, reject) => loader.load(url, resolve, undefined, reject)));
+  }
+  return cache.get(url);
+}
+
+async function show(container, url, { onReady, onFoldable, onError } = {}) {
+  if (!renderer) init();
+  const token = ++loadToken;
+  host = container;
+  if (renderer.domElement.parentElement !== container) container.prepend(renderer.domElement);
+  clearModel();
+  resize();
+  if (!rafId) loop();
+
+  try {
+    const gltf = await load(url);
+    if (token !== loadToken) return;
+    model = gltf.scene.clone(true);
+    model.traverse((o) => {
+      // Cut edges are thin strips seen almost edge-on; their depth is unreliable there,
+      // so push them back a little or a hidden edge (e.g. a sleeve behind a panel) bleeds through.
+      if (o.isMesh) leatherize(o.material);
+      if (o.isMesh && /Edge/.test(o.material.name) && !o.material.polygonOffset) {
+        o.material.polygonOffset = true;
+        o.material.polygonOffsetFactor = 2;
+        o.material.polygonOffsetUnits = 2;
+      }
+      const dict = o.isMesh && o.morphTargetDictionary;
+      if (dict && Object.keys(dict).some((n) => n.startsWith("unfold_"))) {
+        foldMeshes.push(o);
+        foldSteps = Math.max(foldSteps, Object.keys(dict).length);
+      }
+    });
+    scene.add(model);
+    unfold = unfoldTarget = 0;
+    applyUnfold(0);
+    resize(); // the modal may have opened while the model loaded
+
+    const closed = measure(model);
+    if (foldSteps) {
+      fits = [];
+      for (let k = 0; k <= foldSteps; k++) {
+        applyUnfold(k / foldSteps);
+        fits.push(measure(model));
+      }
+      applyUnfold(0);
+      followFold(0, false);
+    } else {
+      model.position.copy(closed.center).negate();
+    }
+    placeCamera(closed.dist);
+    onFoldable && onFoldable(foldSteps > 0);
+    onReady && onReady();
+  } catch (err) {
+    console.warn("[viewer] could not load", url, err);
+    onError && onError(err);
+  }
+}
+
+function setOpen(open) {
+  unfoldTarget = open ? 1 : 0;
+}
+
+function stop() {
+  loadToken++;
+  clearModel();
+}
+
+window.SLViewer = { show, setOpen, stop };
+window.dispatchEvent(new Event("slviewer-ready"));

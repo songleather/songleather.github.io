@@ -2,7 +2,7 @@
    Song Leather — Refined Minimalist Storefront
    - Trimmed uniform cutouts across all 4 wallets, belt & keychain
    - Subtle 3D hover rotation + clean '+' add-to-cart symbol
-   - Interactive drag-to-rotate Quick-View modal with clean Features
+   - Quick-View modal with a 3D product viewer (viewer.js) and clean Features
    - Sustainability manifesto, subscribe modal & policy modals
    ========================================================= */
 
@@ -20,6 +20,8 @@ const PRODUCTS = [
     story: "One single, unbroken voice — ultra-minimalist single piece of vegetable-tanned leather folded cleanly with zero thread.",
     front: "assets/photos/unison-cutout.png",
     back: "assets/trimmed/unison-back.png",
+    isNudgeRight: true,
+    model: "assets/models/unison.glb",
     stripeUrl: null,
   },
   {
@@ -35,6 +37,7 @@ const PRODUCTS = [
     story: "The resolving point that brings a phrase to rest — an origami fold anchored by one crisp hand-stitched seam.",
     front: "assets/photos/cadence-cutout.png",
     back: "assets/trimmed/cadence-back.png",
+    model: "assets/models/cadence.glb",
     stripeUrl: null,
   },
   {
@@ -52,6 +55,7 @@ const PRODUCTS = [
     back: "assets/trimmed/duet-back.png",
     isRender: true,
     isWide: true,
+    model: "assets/models/duet.glb",
     stripeUrl: null,
   },
   {
@@ -59,7 +63,7 @@ const PRODUCTS = [
     name: "The Opus",
     subtitle: "Vertical bifold",
     materials: "Full-grain Italian Buttero, hand saddle-stitched",
-    section: "wallets",
+    section: "wallets-2", // second row; add the Verse here too
     price: 185,
     capacity: "10–12 cards + folded cash",
     turnaround: "Made to order · 1–2 weeks",
@@ -67,11 +71,29 @@ const PRODUCTS = [
     story: "A composer's signature work — flagship vertical bifold hand-stitched to order with full everyday capacity.",
     front: "assets/photos/opus-cutout.png",
     back: "assets/trimmed/opus-back.png",
+    model: "assets/models/opus.glb",
+    stripeUrl: null,
+  },
+  {
+    id: "verse",
+    name: "The Verse",
+    subtitle: "Two-tone vertical bifold",
+    materials: "Glazed Italian Buttero shell, natural veg-tan interior, hand saddle-stitched",
+    section: "wallets-2",
+    price: 120,
+    capacity: "6–8 cards + folded cash",
+    turnaround: "Made to order · 1–2 weeks",
+    warranty: "5-Year Stitch Warranty",
+    story: "A single verse of a longer song — a slim vertical bifold with stepped, chamfered card pockets set into a tan interior.",
+    front: "assets/trimmed/verse-front.png",
+    back: "assets/trimmed/verse-back.png",
+    isRender: true,
+    model: "assets/models/verse.glb",
     stripeUrl: null,
   },
   {
     id: "belt",
-    name: "Basic Veg-Tan Belt",
+    name: "Belt",
     subtitle: "Custom waist size · Made to order",
     materials: "Heavy full-grain veg-tan strap, solid hardware",
     section: "belts-small",
@@ -83,23 +105,77 @@ const PRODUCTS = [
     front: "assets/trimmed/belt-front.png",
     back: "assets/trimmed/belt-back.png",
     isRender: true,
+    isBelt: true,
+    model: "assets/models/belt.glb",
     stripeUrl: null,
   },
   {
     id: "keychain",
-    name: "Leather Keychain",
+    name: "Keychain",
     subtitle: "Everyday carry key loop",
-    materials: "Italian Buttero, solid metal swivel clasp",
+    materials: "Italian Buttero, chap snap & Line 24 snap",
     section: "belts-small",
     price: 25,
-    capacity: "Solid swivel clasp + key ring",
+    capacity: "Chap snap hook + 32 mm split ring",
     turnaround: "Made to order · 1 week",
     warranty: "5-Year Craft Guarantee",
-    story: "A clean, pocket-friendly leather key loop designed to age alongside your wallet and belt.",
+    story: "A clean, pocket-friendly leather key loop with a tucked chap-snap fold and solid split ring, designed to age alongside your wallet and belt.",
     front: "assets/trimmed/keychain-front.png",
     back: "assets/trimmed/keychain-back.png",
     isRender: true,
     isSlanted: true,
+    model: "assets/models/keychain.glb",
+    stripeUrl: null,
+  },
+  {
+    id: "notebook-cover",
+    name: "A5 Notebook Cover",
+    subtitle: "One-piece cover with tapered sleeves",
+    materials: "Full-grain Italian Buttero, waxed linen thread",
+    section: "notebooks",
+    price: 85,
+    capacity: "Fits standard A5 notebooks (148 × 210 mm)",
+    turnaround: "Made to order · 1–2 weeks",
+    warranty: "5-Year Stitch Warranty",
+    story: "Cut from a single piece of Buttero. Tapered sleeves fold inside to hold your notebook, hand-stitched along the top and bottom, made to carry your sketches and notes for years.",
+    front: "assets/trimmed/notebook-cover-front.png",
+    back: "assets/trimmed/notebook-cover-back.png",
+    isRender: true,
+    model: "assets/models/notebook-cover.glb",
+    stripeUrl: null,
+  },
+  {
+    id: "quartet",
+    name: "The Quartet",
+    subtitle: "Set of four leather coasters",
+    materials: "Thick 8–10 oz full-grain veg-tan, water-resistant top coat",
+    section: "notebooks",
+    price: 40,
+    capacity: "Four 100 × 100 mm coasters",
+    turnaround: "Made to order · 1–2 weeks",
+    warranty: "5-Year Craft Guarantee",
+    story: "Four voices, one set. Heavy veg-tan cut square with softly rounded corners, beveled and burnished edges, and a top coat that shrugs off rings.",
+    front: "assets/trimmed/quartet-front.png",
+    back: "assets/trimmed/quartet-back.png",
+    isRender: true,
+    model: "assets/models/quartet.glb",
+    stripeUrl: null,
+  },
+  {
+    id: "note",
+    name: "The Note",
+    subtitle: "Folded key fob",
+    materials: "Full-grain veg-tan, solid brass rivet & split ring",
+    section: "notebooks",
+    price: 15,
+    capacity: "25 mm brass split ring",
+    turnaround: "Made to order · 1 week",
+    warranty: "5-Year Craft Guarantee",
+    story: "A single note: one folded strap of veg-tan closed with a solid brass rivet around a 25 mm brass ring. Simple, and built to last.",
+    front: "assets/trimmed/note-front.png",
+    back: "assets/trimmed/note-back.png",
+    isRender: true,
+    model: "assets/models/note.glb",
     stripeUrl: null,
   },
 ];
@@ -136,21 +212,52 @@ const searchOverlay = document.getElementById("searchOverlay");
 const detailModal = document.getElementById("detailModal");
 const accountModal = document.getElementById("accountModal");
 const subscribeModal = document.getElementById("subscribeModal");
+const contactModal = document.getElementById("contactModal");
 const policyModal = document.getElementById("policyModal");
 
+let closeOverlayTimer = null;
+
 function closeAllOverlays() {
-  [menuDrawer, cartDrawer, searchOverlay, detailModal, accountModal, subscribeModal, policyModal].forEach((el) => {
-    el.hidden = true;
+  if (closeOverlayTimer) {
+    clearTimeout(closeOverlayTimer);
+    closeOverlayTimer = null;
+  }
+  backdrop.classList.remove("is-open");
+  [menuDrawer, cartDrawer].forEach((d) => {
+    if (d) d.classList.remove("is-open");
   });
-  backdrop.hidden = true;
+  [searchOverlay, detailModal, accountModal, subscribeModal, contactModal, policyModal].forEach((el) => {
+    if (el) el.hidden = true;
+  });
   document.body.style.overflow = "";
+  closeOverlayTimer = setTimeout(() => {
+    [menuDrawer, cartDrawer].forEach((d) => {
+      if (d && !d.classList.contains("is-open")) d.hidden = true;
+    });
+    if (!backdrop.classList.contains("is-open")) backdrop.hidden = true;
+  }, 360);
 }
 
 function openOverlay(el) {
-  closeAllOverlays();
+  if (closeOverlayTimer) {
+    clearTimeout(closeOverlayTimer);
+    closeOverlayTimer = null;
+  }
+  [menuDrawer, cartDrawer, searchOverlay, detailModal, accountModal, subscribeModal, contactModal, policyModal].forEach((other) => {
+    if (other && other !== el) {
+      other.classList.remove("is-open");
+      other.hidden = true;
+    }
+  });
   backdrop.hidden = false;
   el.hidden = false;
   document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      backdrop.classList.add("is-open");
+      if (el.classList.contains("drawer")) el.classList.add("is-open");
+    });
+  });
 }
 
 backdrop.addEventListener("click", closeAllOverlays);
@@ -161,12 +268,13 @@ window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeAllOverlays();
 });
 
-document.getElementById("menuOpenBtn").addEventListener("click", () => openOverlay(menuDrawer));
+document.getElementById("menuOpenBtn")?.addEventListener("click", () => openOverlay(menuDrawer));
 document.getElementById("cartOpenBtn").addEventListener("click", () => {
   renderCart();
   openOverlay(cartDrawer);
 });
 document.getElementById("accountOpenBtn").addEventListener("click", () => openOverlay(accountModal));
+document.getElementById("contactOpenBtn").addEventListener("click", () => openOverlay(contactModal));
 document.getElementById("subscribeOpenBtn").addEventListener("click", () => {
   document.getElementById("subscribeStatus").hidden = true;
   openOverlay(subscribeModal);
@@ -206,6 +314,10 @@ function updateCartBadge() {
   if (total > 0) {
     badge.textContent = String(total);
     badge.hidden = false;
+    badge.classList.remove("is-bump");
+    void badge.offsetWidth;
+    badge.classList.add("is-bump");
+    setTimeout(() => badge.classList.remove("is-bump"), 280);
   } else {
     badge.textContent = "";
     badge.hidden = true;
@@ -283,115 +395,201 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
   }
   statusEl.hidden = false;
   statusEl.textContent =
-    "Stripe Payment Links will be connected here in Phase 4 for secure US checkout.";
+    "Online checkout will be live shortly — email songleatherworks@gmail.com for early orders.";
 });
 
 /* =========================================================
    SEARCH OVERLAY
    ========================================================= */
-function renderSearchResults(query) {
-  const q = query.trim().toLowerCase();
-  const matches = PRODUCTS.filter(
-    (p) =>
-      !q ||
-      p.name.toLowerCase().includes(q) ||
-      p.subtitle.toLowerCase().includes(q) ||
-      p.materials.toLowerCase().includes(q)
-  );
+// Extra words people might type for each piece (style, use, construction).
+const SEARCH_TAGS = {
+  unison: "slim minimal minimalist origami stitchless front-pocket cardholder card-holder gift",
+  cadence: "slim minimal origami cardholder card-holder thumb-slot natural light one-stitch gift",
+  duet: "two-tone cardholder card-holder slim two-piece stitched gift",
+  opus: "bifold vertical cash bills flagship full-size everyday hand-stitched saddle-stitch",
+  verse: "bifold vertical two-tone slim cash bills stitched saddle-stitch",
+  belt: "belt custom sized fitted buckle hardware gift",
+  keychain: "key keys keychain key-loop snap accessory gift",
+};
+const SEARCH_SUGGESTIONS = ["Slim", "No stitching", "10+ cards", "Under $60", "Bifold", "Gift"];
+const SEARCH_STOP = new Set(["a", "an", "the", "for", "with", "and", "of", "in", "to", "leather", "hold", "holds", "that", "my"]);
 
+function maxCards(p) {
+  const m = p.capacity.match(/(\d+)\s*(?:–|-)?\s*(\d+)?\s*cards?/i);
+  return m ? Number(m[2] || m[1]) : 0;
+}
+
+// Turn the query into hard filters (price, card count) plus free-text words.
+function parseSearch(query) {
+  let q = ` ${query.toLowerCase()} `;
+  const filters = {};
+  q = q.replace(/(?:under|below|less than|<)\s*\$?\s*(\d+)/g, (_, n) => ((filters.maxPrice = Number(n)), " "));
+  q = q.replace(/(?:over|above|more than|>)\s*\$?\s*(\d+)/g, (_, n) => ((filters.minPrice = Number(n)), " "));
+  q = q.replace(/(\d+)\s*\+?\s*cards?/g, (_, n) => ((filters.minCards = Number(n)), " "));
+  q = q
+    .replace(/no[\s-]?stitch\w*|stitch[\s-]?free|without stitch\w*/g, " stitchless ")
+    .replace(/card[\s-]holders?/g, " cardholder ")
+    .replace(/bi[\s-]fold/g, " bifold ")
+    .replace(/key[\s-]?chains?|key[\s-]?rings?/g, " keychain ");
+  const words = q
+    .split(/[^a-z0-9$-]+/)
+    .map((w) => w.replace(/^\$/, ""))
+    .filter((w) => w && !SEARCH_STOP.has(w))
+    .map((w) => (w.length > 4 && w.endsWith("s") ? w.slice(0, -1) : w));
+  return { filters, words };
+}
+
+function searchProducts(query) {
+  const { filters, words } = parseSearch(query);
+  const results = [];
+  for (const p of PRODUCTS) {
+    if (filters.maxPrice != null && p.price > filters.maxPrice) continue;
+    if (filters.minPrice != null && p.price < filters.minPrice) continue;
+    if (filters.minCards != null && maxCards(p) < filters.minCards) continue;
+    const kind = p.section.startsWith("wallets") ? "wallet" : p.id;
+    const fields = [
+      [p.name.toLowerCase(), 6],
+      [`${SEARCH_TAGS[p.id] || ""} ${kind}`, 4],
+      [p.subtitle.toLowerCase(), 3],
+      [p.materials.toLowerCase(), 2],
+      [`${p.capacity} ${p.story}`.toLowerCase(), 1],
+    ];
+    let score = 0;
+    let allMatched = true;
+    for (const w of words) {
+      const best = Math.max(0, ...fields.map(([text, wgt]) => (text.includes(w) ? wgt : 0)));
+      if (!best) {
+        allMatched = false;
+        break;
+      }
+      score += best;
+    }
+    if (allMatched) results.push({ p, score, order: results.length });
+  }
+  // best match first; ties keep shop order (wallets, then belt & keychain)
+  results.sort((a, b) => b.score - a.score || a.order - b.order);
+  return results.map((r) => r.p);
+}
+
+let searchActive = 0;
+
+function renderSearchResults(query) {
+  const matches = searchProducts(query);
   const wrap = document.getElementById("searchResults");
+  const hint = document.getElementById("searchHint");
+  const q = query.trim();
+  searchActive = 0;
+
+  hint.textContent = !q
+    ? "Every piece is made to order in Houston."
+    : matches.length
+    ? `${matches.length} ${matches.length === 1 ? "piece" : "pieces"}`
+    : "";
+
   if (matches.length === 0) {
-    wrap.innerHTML = `<p class="muted-small">No matching pieces found.</p>`;
+    wrap.innerHTML = `<p class="search-empty">Nothing matches “${q.replace(/[<>&"]/g, "")}”. Try <button type="button" data-suggest="Slim">slim</button>, <button type="button" data-suggest="Under $60">under $60</button> or <button type="button" data-suggest="10+ cards">10+ cards</button>.</p>`;
+    wrap.querySelectorAll("[data-suggest]").forEach((b) =>
+      b.addEventListener("click", () => applySearchSuggestion(b.dataset.suggest))
+    );
     return;
   }
 
   wrap.innerHTML = matches
     .map(
-      (p) => `
-      <div class="search-result-row" data-open-detail="${p.id}">
-        <div>
-          <strong style="font-family:var(--font-serif);font-size:1.15rem;font-weight:500;">${p.name}</strong>
-          <div class="muted-small" style="margin-top:2px;">${p.subtitle}</div>
-        </div>
-        <span style="font-family:var(--font-serif);">${formatUSD(p.price)}</span>
-      </div>
-    `
+      (p, i) => `
+      <button type="button" class="search-card${i === 0 ? " is-active" : ""}" role="option" data-open-detail="${p.id}">
+        <span class="search-card-media"><img src="${p.front}" alt="" loading="lazy" /></span>
+        <span class="search-card-name">${p.name}</span>
+        <span class="search-card-sub">${p.subtitle}</span>
+        <span class="search-card-price">${formatUSD(p.price)}</span>
+      </button>`
     )
     .join("");
 
-  wrap.querySelectorAll("[data-open-detail]").forEach((row) => {
-    row.addEventListener("click", () => openProductDetail(row.dataset.openDetail));
+  wrap.querySelectorAll("[data-open-detail]").forEach((card) => {
+    card.addEventListener("click", () => openProductDetail(card.dataset.openDetail));
   });
 }
+
+function applySearchSuggestion(text) {
+  const input = document.getElementById("searchInput");
+  input.value = text;
+  renderSearchResults(text);
+  input.focus();
+}
+
+document.getElementById("searchSuggest").innerHTML = SEARCH_SUGGESTIONS.map(
+  (t) => `<button type="button" class="search-chip" data-suggest="${t}">${t}</button>`
+).join("");
+document.querySelectorAll("#searchSuggest [data-suggest]").forEach((b) =>
+  b.addEventListener("click", () => applySearchSuggestion(b.dataset.suggest))
+);
 
 document.getElementById("searchInput").addEventListener("input", (e) => {
   renderSearchResults(e.target.value);
 });
 
+// Arrow keys move through results, Enter opens the highlighted piece.
+document.getElementById("searchInput").addEventListener("keydown", (e) => {
+  const cards = Array.from(document.querySelectorAll("#searchResults .search-card"));
+  if (!cards.length) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "ArrowLeft") {
+    if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && e.target.value) return; // keep caret movement
+    e.preventDefault();
+    const step = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1;
+    searchActive = (searchActive + step + cards.length) % cards.length;
+    cards.forEach((c, i) => c.classList.toggle("is-active", i === searchActive));
+    cards[searchActive].scrollIntoView({ block: "nearest" });
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    openProductDetail(cards[searchActive].dataset.openDetail);
+  }
+});
+
 /* =========================================================
-   PRODUCT QUICK-VIEW MODAL + INTERACTIVE 3D DRAG-TO-ROTATE
+   PRODUCT QUICK-VIEW MODAL + 3D VIEWER
    ========================================================= */
 let currentDetailId = null;
-let rotY = 0;
-let rotX = 0;
 
-const detailRotator = document.getElementById("detailRotator");
-const detailFlipWrap = document.getElementById("detailFlipWrap");
+const detailViewer = document.getElementById("detailViewer");
+const detailFallback = document.getElementById("detailFallback");
+const detailFoldBtn = document.getElementById("detailFoldBtn");
+let detailOpen = false;
 
-function applyDetailTransform() {
-  detailFlipWrap.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+// Load the product's 3D model into the viewer (viewer.js is a module and may arrive later).
+function showDetailModel(p) {
+  detailViewer.classList.remove("is-3d");
+  detailFoldBtn.hidden = true;
+  detailOpen = false;
+  detailFoldBtn.textContent = "Unfold";
+  if (!p.model) {
+    if (window.SLViewer) window.SLViewer.stop();
+    return;
+  }
+  const start = () =>
+    window.SLViewer.show(detailViewer, p.model, {
+      onReady: () => currentDetailId === p.id && detailViewer.classList.add("is-3d"),
+      onFoldable: (foldable) => {
+        if (currentDetailId === p.id) detailFoldBtn.hidden = !foldable;
+      },
+    });
+  if (window.SLViewer) start();
+  else window.addEventListener("slviewer-ready", start, { once: true });
 }
 
-let isDraggingDetail = false;
-let dragStartX = 0;
-let dragStartY = 0;
-let startRotY = 0;
-let startRotX = 0;
-
-detailRotator.addEventListener("pointerdown", (e) => {
-  isDraggingDetail = true;
-  dragStartX = e.clientX;
-  dragStartY = e.clientY;
-  startRotY = rotY;
-  startRotX = rotX;
-  detailRotator.classList.add("dragging");
-  detailFlipWrap.style.transition = "none";
-  detailRotator.setPointerCapture(e.pointerId);
+detailFoldBtn.addEventListener("click", () => {
+  detailOpen = !detailOpen;
+  detailFoldBtn.textContent = detailOpen ? "Fold" : "Unfold";
+  if (window.SLViewer) window.SLViewer.setOpen(detailOpen);
 });
-
-detailRotator.addEventListener("pointermove", (e) => {
-  if (!isDraggingDetail) return;
-  const dx = e.clientX - dragStartX;
-  const dy = e.clientY - dragStartY;
-  rotY = startRotY + dx * 0.65;
-  rotX = Math.max(-28, Math.min(28, startRotX - dy * 0.35));
-  applyDetailTransform();
-});
-
-function stopDetailDrag() {
-  if (!isDraggingDetail) return;
-  isDraggingDetail = false;
-  detailRotator.classList.remove("dragging");
-  detailFlipWrap.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
-  rotX = 0;
-  applyDetailTransform();
-}
-
-detailRotator.addEventListener("pointerup", stopDetailDrag);
-detailRotator.addEventListener("pointercancel", stopDetailDrag);
 
 function openProductDetail(productId) {
   const p = PRODUCTS.find((x) => x.id === productId);
   if (!p) return;
   currentDetailId = productId;
-  rotY = 0;
-  rotX = 0;
-  detailFlipWrap.style.transition = "transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)";
-  applyDetailTransform();
-
-  document.getElementById("detailFrontMedia").innerHTML = `<img src="${p.front}" alt="${p.name} front" />`;
-  document.getElementById("detailBackMedia").innerHTML = `<img src="${p.back || p.front}" alt="${p.name} reverse" />`;
-  document.getElementById("detailFlipBtn").hidden = p.front === p.back;
+  detailFallback.src = p.front;
+  detailFallback.alt = `${p.name}`;
+  showDetailModel(p);
 
   document.getElementById("detailTitle").textContent = p.name;
   document.getElementById("detailPrice").textContent = formatUSD(p.price);
@@ -410,43 +608,245 @@ function openProductDetail(productId) {
     stripeBtn.textContent = `Buy Now — ${formatUSD(p.price)}`;
   } else {
     stripeBtn.href = "#craft";
-    stripeBtn.textContent = "Stripe Checkout (Phase 4)";
+    stripeBtn.textContent = "Checkout";
   }
 
   openOverlay(detailModal);
 }
-
-document.getElementById("detailFlipBtn").addEventListener("click", () => {
-  detailFlipWrap.style.transition = "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)";
-  rotY = Math.round(rotY / 180) * 180 + 180;
-  rotX = 0;
-  applyDetailTransform();
-});
 
 document.getElementById("detailAddCartBtn").addEventListener("click", () => {
   if (currentDetailId) addToCart(currentDetailId, true);
 });
 
 /* =========================================================
-   HERO INTERACTIONS
+   SCROLL-CRAFT HERO: 60fps Transparent Frame-Sequence Bench-to-Opus
    ========================================================= */
-(function initHero() {
-  const objectWrap = document.getElementById("heroObjectWrap");
-  const takeALookBtn = document.getElementById("heroTakeALookBtn");
+(function initCraftHero() {
+  const hero = document.getElementById("craftHero");
+  const canvas = document.getElementById("craftCanvas");
+  const visualBtn = document.getElementById("craftVisual");
+  const ctaBtn = document.getElementById("craftHeroCta");
+  const threadRail = document.getElementById("craftThreadRail");
+  const progressFill = document.getElementById("craftProgressFill");
 
-  objectWrap.addEventListener("click", () => openProductDetail("unison"));
-  takeALookBtn.addEventListener("click", () => openProductDetail("unison"));
+  if (!hero || !canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      const progress = Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * 0.75)));
-      const ry = progress * 28;
-      const ty = progress * -18;
-      objectWrap.style.transform = `translateY(${ty}px) rotateY(${ry}deg)`;
-    },
-    { passive: true }
-  );
+  const TOTAL_FRAMES = 160;
+  const frames = new Array(TOTAL_FRAMES);
+  const loaded = new Array(TOTAL_FRAMES).fill(false);
+
+  const frameUrl = (idx) => `assets/hero-opus-v2/frame_${String(idx).padStart(3, "0")}.webp?v=11`;
+
+  let targetP = 0;
+  let currentP = 0;
+  let lastDrawnIdx = -1;
+  let rafId = null;
+  let tiltX = 0;
+  let tiltY = 0;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // the animation itself is not clickable; only the "Inspect The Opus" button opens the piece
+  if (ctaBtn) ctaBtn.addEventListener("click", () => openProductDetail("opus"));
+
+  function clamp01(v) {
+    return v < 0 ? 0 : v > 1 ? 1 : v;
+  }
+
+  function smooth01(a, b, x) {
+    const t = clamp01((x - a) / (b - a));
+    return t * t * (3 - 2 * t);
+  }
+
+  function findNearestLoaded(desired) {
+    if (loaded[desired]) return desired;
+    for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+      if (desired - offset >= 0 && loaded[desired - offset]) return desired - offset;
+      if (desired + offset < TOTAL_FRAMES && loaded[desired + offset]) return desired + offset;
+    }
+    return -1;
+  }
+
+  function drawFrameForProgress(p) {
+    const desired = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(p * (TOTAL_FRAMES - 1))));
+    const actual = findNearestLoaded(desired);
+    if (actual === -1) return;
+    if (actual === lastDrawnIdx && loaded[actual]) return;
+
+    const img = frames[actual];
+    if (!img || !img.complete || img.naturalWidth === 0) return;
+
+    // Fit the wide frame to the full page width (transparent edges, so no letterbox shows).
+    // On tall/narrow screens, scale up and let the edges crop so the wallet stays a good size.
+    const cw = canvas.width;
+    const ch = canvas.height;
+    const iw = img.naturalWidth;
+    const ih = img.naturalHeight;
+    let scale = Math.min(cw / iw, ch / ih);
+    if (cw < ch) scale = Math.min(ch / ih, (cw * 1.8) / iw);
+    const dw = iw * scale;
+    const dh = ih * scale;
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+    lastDrawnIdx = actual;
+  }
+
+  function sizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(canvas.clientWidth * dpr);
+    const h = Math.round(canvas.clientHeight * dpr);
+    if (w > 0 && h > 0 && (canvas.width !== w || canvas.height !== h)) {
+      canvas.width = w;
+      canvas.height = h;
+      lastDrawnIdx = -1;
+      drawFrameForProgress(currentP);
+    }
+  }
+
+  function updateUI(p) {
+    drawFrameForProgress(p);
+
+
+
+    if (progressFill) {
+      progressFill.style.width = `${(p * 100).toFixed(1)}%`;
+    }
+
+    if (threadRail) {
+      threadRail.style.opacity = p > 0.94 ? clamp01(1 - (p - 0.94) / 0.06).toFixed(3) : "1";
+    }
+
+    const settled = p >= 0.97;
+    if (visualBtn) {
+      visualBtn.classList.toggle("is-settled", settled);
+      const lift = (1 - p) * 6;
+      visualBtn.style.transform = `translateY(${lift.toFixed(1)}px)`;
+    }
+
+    if (settled && (tiltX !== 0 || tiltY !== 0)) {
+      canvas.style.transform = `perspective(1200px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) scale(1.015)`;
+    } else {
+      canvas.style.transform = "";
+    }
+
+    if (ctaBtn) {
+      // hide once the hero is scrolling off (e.g. after jumping to SHOP)
+      const heroOnScreen = hero.getBoundingClientRect().bottom > window.innerHeight * 0.6;
+      ctaBtn.classList.toggle("is-visible", settled && heroOnScreen);
+    }
+  }
+
+  function tick() {
+    if (prefersReducedMotion) {
+      currentP = targetP;
+    } else {
+      const diff = targetP - currentP;
+      if (Math.abs(diff) < 0.0006) {
+        currentP = targetP;
+      } else {
+        currentP += diff * 0.18;
+      }
+    }
+
+    updateUI(currentP);
+
+    if (Math.abs(targetP - currentP) >= 0.0006) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function readScrollTarget() {
+    const rect = hero.getBoundingClientRect();
+    const scrollable = Math.max(1, hero.offsetHeight - window.innerHeight);
+    targetP = clamp01(-rect.top / scrollable);
+    if (!rafId) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  // Subtle interactive pointer tilt when settled
+  if (visualBtn) {
+    visualBtn.addEventListener("pointermove", (e) => {
+      if (currentP < 0.97) return;
+      const r = visualBtn.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      tiltY = nx * 6.5;
+      tiltX = -ny * 4.5;
+      updateUI(currentP);
+    });
+
+    visualBtn.addEventListener("pointerleave", () => {
+      tiltX = 0;
+      tiltY = 0;
+      updateUI(currentP);
+    });
+  }
+
+  // Progressive frame loader: prioritize frame 0, then key beats, then fill in batches
+  function loadFrame(idx) {
+    return new Promise((resolve) => {
+      if (frames[idx]) {
+        resolve();
+        return;
+      }
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => {
+        loaded[idx] = true;
+        const desired = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(currentP * (TOTAL_FRAMES - 1))));
+        const closer = Math.abs(idx - desired) < Math.abs(lastDrawnIdx - desired);
+        if (lastDrawnIdx === -1 || closer) {
+          lastDrawnIdx = -1;
+          drawFrameForProgress(currentP);
+        }
+        resolve();
+      };
+      img.onerror = resolve;
+      frames[idx] = img;
+      img.src = frameUrl(idx);
+    });
+  }
+
+  async function preloadSequence() {
+    await loadFrame(0);
+    // Load keyframe milestones right away for fast initial scrubbing
+    const keyIndices = [20, 40, 60, 80, 100, 120, 140, 159];
+    await Promise.all(keyIndices.map(loadFrame));
+
+    // Fill remaining frames in clean batches of 8
+    const remaining = [];
+    for (let i = 1; i < TOTAL_FRAMES; i++) {
+      if (!frames[i]) remaining.push(i);
+    }
+    for (let i = 0; i < remaining.length; i += 8) {
+      await Promise.all(remaining.slice(i, i + 8).map(loadFrame));
+    }
+  }
+
+  preloadSequence();
+  readScrollTarget();
+  window.addEventListener("scroll", readScrollTarget, { passive: true });
+  window.addEventListener("resize", readScrollTarget, { passive: true });
+  sizeCanvas();
+  window.addEventListener("resize", sizeCanvas, { passive: true });
+})();
+
+/* =========================================================
+   SUBTLE TOPBAR SCROLL BACKDROP
+   ========================================================= */
+(function initTopbarScroll() {
+  const topbar = document.getElementById("topbar");
+  if (!topbar) return;
+  const onScroll = () => {
+    topbar.classList.toggle("is-scrolled", window.scrollY > 18);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 })();
 
 /* =========================================================
@@ -459,7 +859,7 @@ function renderSectionGrid(containerId, sectionName) {
   grid.innerHTML = items
     .map(
       (p) => `
-      <article class="hg-item ${p.isSlanted ? "is-slanted" : ""} ${p.isWide ? "is-wide" : ""}">
+      <article class="hg-item ${p.isSlanted ? "is-slanted" : ""} ${p.isWide ? "is-wide" : ""} ${p.isNudgeRight ? "is-nudge-right" : ""} ${p.isBelt ? "is-belt" : ""}">
         <div class="hg-media-wrap" data-detail="${p.id}">
           <div class="hg-media-inner">
             <img class="hg-img hg-img-front ${p.isRender ? "is-render" : ""}" src="${p.front}" alt="${p.name}" loading="lazy" />
@@ -489,4 +889,6 @@ function renderSectionGrid(containerId, sectionName) {
 }
 
 renderSectionGrid("walletsGrid", "wallets");
+renderSectionGrid("walletsGrid2", "wallets-2");
 renderSectionGrid("beltsSmallGrid", "belts-small");
+renderSectionGrid("notebooksGrid", "notebooks");
