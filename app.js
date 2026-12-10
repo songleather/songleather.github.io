@@ -638,7 +638,7 @@ document.getElementById("detailAddCartBtn").addEventListener("click", () => {
   const frames = new Array(TOTAL_FRAMES);
   const loaded = new Array(TOTAL_FRAMES).fill(false);
 
-  const frameUrl = (idx) => `assets/hero-opus-v2/frame_${String(idx).padStart(3, "0")}.webp?v=11`;
+  const frameUrl = (idx) => `assets/hero-opus-v2/frame_${String(idx).padStart(3, "0")}.webp?v=12`;
 
   let targetP = 0;
   let currentP = 0;
