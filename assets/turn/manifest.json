@@ -1,10 +1,10 @@
 {
  "duet": {
   "frames": 8,
-  "w": 358,
+  "w": 359,
   "h": 248,
   "mmPerPx": 0.264,
-  "restW": 338,
+  "restW": 339,
   "restH": 228
  },
  "cadence": {
@@ -25,10 +25,10 @@
  },
  "verse": {
   "frames": 8,
-  "w": 302,
+  "w": 291,
   "h": 380,
   "mmPerPx": 0.264,
-  "restW": 282,
+  "restW": 271,
   "restH": 360
  },
  "belt": {
@@ -70,5 +70,13 @@
   "mmPerPx": 0.19333,
   "restW": 518,
   "restH": 550
+ },
+ "unison": {
+  "frames": 8,
+  "w": 249,
+  "h": 376,
+  "mmPerPx": 0.264,
+  "restW": 229,
+  "restH": 356
  }
 }

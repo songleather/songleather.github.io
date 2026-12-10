@@ -5,6 +5,8 @@
    Models with "unfold_N" morph targets (the notebook cover) open and close:
    target N holds fold state N, and neighbouring states are blended pairwise
    so the panel swings round the spine instead of sliding through it.
+   Products with a separate opened model (opts.openUrl) swap between the two
+   behind a short fade instead.
    Exposes window.SLViewer = { show(container, url, opts), setOpen(bool), stop() }.
    ========================================================= */
 import * as THREE from "three";
@@ -157,6 +159,12 @@ let foldSteps = 0;
 let fits = null; // per fold state: { center, dist }
 let unfold = 0; // 0 = as modelled (closed), 1 = flat
 let unfoldTarget = 0;
+// Products with a separate opened model (modelOpen): the toggle swaps models instead of morphing.
+let variants = null; // { closed: { model, fit }, open: Promise<{ model, fit }> | { model, fit } }
+let showingOpen = false;
+let swapTimer = null;
+let distTarget = null; // camera distance to ease to after a swap
+let lastFrame = 0;
 let rafId = null;
 let loadToken = 0;
 
@@ -206,6 +214,11 @@ function clearModel() {
   foldMeshes = [];
   foldSteps = 0;
   fits = null;
+  variants = null;
+  showingOpen = false;
+  distTarget = null;
+  clearTimeout(swapTimer);
+  if (renderer) renderer.domElement.style.opacity = "";
 }
 
 function applyUnfold(u) {
@@ -268,9 +281,12 @@ function followFold(u, animating) {
   }
 }
 
-// Straight on, slightly above and to the right.
-function placeCamera(dist) {
-  camera.position.set(dist * 0.1, dist * 0.08, dist);
+// Straight on, slightly above and to the right; yaw (degrees) turns the start view further
+// round, for a front whose detail only shows at an angle (the Ensemble's tucked tab).
+function placeCamera(dist, yaw = 0) {
+  const a = THREE.MathUtils.degToRad(yaw);
+  const x = dist * 0.1, z = dist;
+  camera.position.set(x * Math.cos(a) + z * Math.sin(a), dist * 0.08, z * Math.cos(a) - x * Math.sin(a));
   camera.near = dist / 20;
   camera.far = dist * 10;
   camera.updateProjectionMatrix();
@@ -283,6 +299,17 @@ function placeCamera(dist) {
 function loop() {
   rafId = requestAnimationFrame(loop);
   if (!host || !host.isConnected || host.offsetParent === null) return;
+  const now = performance.now();
+  const dt = Math.min(0.1, (now - (lastFrame || now)) / 1000);
+  lastFrame = now;
+  if (distTarget !== null) {
+    // time-based, so a slow device frames the swapped model as quickly as a fast one
+    const dir = camera.position.clone().sub(controls.target).normalize();
+    const cur = camera.position.distanceTo(controls.target);
+    const next = cur + (distTarget - cur) * (1 - Math.exp(-dt * 9));
+    camera.position.copy(dir.multiplyScalar(next));
+    if (Math.abs(distTarget - next) < distTarget * 0.002) distTarget = null;
+  }
   if (model && Math.abs(unfoldTarget - unfold) > 0.0005) {
     unfold += (unfoldTarget - unfold) * 0.07;
     applyUnfold(unfold);
@@ -299,7 +326,7 @@ function load(url) {
   return cache.get(url);
 }
 
-async function show(container, url, { onReady, onFoldable, onError, leather } = {}) {
+async function show(container, url, { onReady, onFoldable, onError, leather, openUrl, viewYaw = 0 } = {}) {
   if (!renderer) init();
   const token = ++loadToken;
   host = container;
@@ -311,22 +338,7 @@ async function show(container, url, { onReady, onFoldable, onError, leather } = 
   try {
     const gltf = await load(url);
     if (token !== loadToken) return;
-    model = gltf.scene.clone(true);
-    model.traverse((o) => {
-      // Cut edges are thin strips seen almost edge-on; their depth is unreliable there,
-      // so push them back a little or a hidden edge (e.g. a sleeve behind a panel) bleeds through.
-      if (o.isMesh) leatherize(o.material, leather);
-      if (o.isMesh && /Edge/.test(o.material.name) && !o.material.polygonOffset) {
-        o.material.polygonOffset = true;
-        o.material.polygonOffsetFactor = 2;
-        o.material.polygonOffsetUnits = 2;
-      }
-      const dict = o.isMesh && o.morphTargetDictionary;
-      if (dict && Object.keys(dict).some((n) => n.startsWith("unfold_"))) {
-        foldMeshes.push(o);
-        foldSteps = Math.max(foldSteps, Object.keys(dict).length);
-      }
-    });
+    model = prepare(gltf, leather);
     scene.add(model);
     unfold = unfoldTarget = 0;
     applyUnfold(0);
@@ -344,8 +356,19 @@ async function show(container, url, { onReady, onFoldable, onError, leather } = 
     } else {
       model.position.copy(closed.center).negate();
     }
-    placeCamera(closed.dist);
-    onFoldable && onFoldable(foldSteps > 0);
+    placeCamera(closed.dist, viewYaw);
+    if (openUrl && !foldSteps) {
+      variants = { closed: { model, fit: closed } };
+      variants.open = load(openUrl).then((g) => {
+        if (token !== loadToken) return null;
+        const m = prepare(g, leather, true);
+        const fit = measure(m);
+        m.position.copy(fit.center).negate();
+        return (variants.open = { model: m, fit });
+      });
+      variants.open.catch((err) => console.warn("[viewer] could not load", openUrl, err));
+    }
+    onFoldable && onFoldable(foldSteps > 0 || !!variants);
     onReady && onReady();
   } catch (err) {
     console.warn("[viewer] could not load", url, err);
@@ -353,7 +376,55 @@ async function show(container, url, { onReady, onFoldable, onError, leather } = 
   }
 }
 
+// A loaded glTF scene, cloned and dressed in the leather shader. Morph-target fold meshes
+// are collected unless this is a second (opened) model.
+function prepare(gltf, leather, second = false) {
+  const root = gltf.scene.clone(true);
+  root.traverse((o) => {
+    // Cut edges are thin strips seen almost edge-on; their depth is unreliable there,
+    // so push them back a little or a hidden edge (e.g. a sleeve behind a panel) bleeds through.
+    if (o.isMesh) leatherize(o.material, leather);
+    if (o.isMesh && /Edge/.test(o.material.name) && !o.material.polygonOffset) {
+      o.material.polygonOffset = true;
+      o.material.polygonOffsetFactor = 2;
+      o.material.polygonOffsetUnits = 2;
+    }
+    const dict = o.isMesh && o.morphTargetDictionary;
+    if (!second && dict && Object.keys(dict).some((n) => n.startsWith("unfold_"))) {
+      foldMeshes.push(o);
+      foldSteps = Math.max(foldSteps, Object.keys(dict).length);
+    }
+  });
+  return root;
+}
+
+// Swap to the other model behind a quick fade, and ease the camera to frame it.
+async function swapTo(open) {
+  const token = loadToken;
+  const v = await (open ? variants.open : variants.closed);
+  if (!v || token !== loadToken || showingOpen !== open) return;
+  const canvas = renderer.domElement;
+  canvas.style.transition = "opacity 0.18s ease";
+  canvas.style.opacity = "0";
+  clearTimeout(swapTimer);
+  swapTimer = setTimeout(() => {
+    if (token !== loadToken || showingOpen !== open) return;
+    scene.remove(model);
+    model = v.model;
+    scene.add(model);
+    distTarget = v.fit.dist;
+    controls.minDistance = Math.min(controls.minDistance, v.fit.dist * 0.4);
+    controls.maxDistance = Math.max(controls.maxDistance, v.fit.dist * 2.4);
+    canvas.style.opacity = "1";
+  }, 180);
+}
+
 function setOpen(open) {
+  if (variants) {
+    showingOpen = open;
+    swapTo(open);
+    return;
+  }
   unfoldTarget = open ? 1 : 0;
 }
 

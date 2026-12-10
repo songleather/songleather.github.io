@@ -1288,13 +1288,57 @@ a {
   opacity: 0;
 }
 
-/* Fold / unfold, bottom middle of the viewer */
+/* Open / closed toggle: a small icon button in the viewer's top right corner.
+   Shows an open book while closed (tap to open) and a closed wallet while open. */
 .detail-fold-btn {
   position: absolute;
-  bottom: 6px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 10px;
+  right: 10px;
   z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: rgba(251, 247, 239, 0.88);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.detail-fold-btn[hidden] {
+  display: none;
+}
+
+.detail-fold-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--accent);
+}
+
+.detail-fold-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.fold-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.detail-fold-btn .fold-icon-close,
+.detail-fold-btn[aria-pressed="true"] .fold-icon-open {
+  display: none;
+}
+
+.detail-fold-btn[aria-pressed="true"] .fold-icon-close {
+  display: block;
 }
 
 /* Right side — unified Cormorant Garamond serif */
@@ -1552,6 +1596,11 @@ a {
   .detail-sheet {
     grid-template-columns: 1fr;
     padding: 28px 22px;
+  }
+  /* the sheet's close button sits over the viewer's corner here: drop the toggle below it */
+  .detail-fold-btn {
+    top: 34px;
+    right: 4px;
   }
 }
 

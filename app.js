@@ -14,17 +14,17 @@ const PRODUCTS = [
     subtitle: "No-stitch origami wallet",
     materials: "Full-grain Italian Buttero veg-tan",
     section: "wallets",
-    realSizeMm: [73, 100], // photo card: approx. closed width x height, for true-scale sizing
+    turn: { frames: 8, w: 249, h: 376, mmPerPx: 0.264 }, // Blender turntable (assets/turn/unison), from the Fusion two-part build
     price: 45,
     capacity: "4–6 cards + folded bills",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Craft Guarantee",
-    story: "Every part playing together — one single piece of vegetable-tanned leather, its folds locking into each other with zero thread.",
+    story: "Every part playing together — an outer sleeve and an inner wrap of vegetable-tanned leather, their folds locking into each other with zero thread.",
     front: "assets/photos/unison-cutout.png",
-    back: "assets/trimmed/unison-back.png?v=2",
-    tiltOnly: true, // the Blender model doesn't match the Fusion two-piece build yet: tilt the real photo instead
-    isNudgeRight: true,
-    model: "assets/models/unison.glb",
+    back: "assets/trimmed/unison-back.png?v=3",
+    model: "assets/models/unison.glb?v=2",
+    modelOpen: "assets/models/unison-open.glb", // both parts laid flat
+    viewYaw: 24, // the tucked tab and slit only read at an angle
     stripeUrl: null,
   },
   {
@@ -50,38 +50,39 @@ const PRODUCTS = [
     name: "The Duet",
     type: "Folding Wallet",
     subtitle: "Two-piece folding wallet",
-    materials: "Two-tone Italian Buttero, waxed linen thread",
+    materials: "Full-grain Italian Buttero, waxed linen thread",
     section: "wallets",
-    turn: { frames: 8, w: 358, h: 248, mmPerPx: 0.264 }, // Blender turntable (assets/turn/duet)
+    turn: { frames: 8, w: 359, h: 248, mmPerPx: 0.264 }, // Blender turntable (assets/turn/duet)
     price: 65,
     capacity: "6–8 cards + folded cash",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
-    story: "Two distinct leather tones woven into one — compact two-piece folding structure crafted in vegetable-tanned leather.",
-    front: "assets/trimmed/duet-front.png?v=2",
-    back: "assets/trimmed/duet-back.png?v=2",
+    story: "Two pieces playing as one — a compact two-piece folding structure in a single tone of vegetable-tanned Buttero.",
+    front: "assets/trimmed/duet-front.png?v=3",
+    back: "assets/trimmed/duet-back.png?v=3",
     isRender: true,
     isWide: true,
-    model: "assets/models/duet.glb",
+    model: "assets/models/duet.glb?v=2",
     stripeUrl: null,
   },
   {
     id: "verse",
     name: "The Motif",
     type: "Vertical Bifold",
-    subtitle: "Two-tone vertical bifold",
-    materials: "Glazed Italian Buttero shell, natural veg-tan interior, hand saddle-stitched",
+    subtitle: "Slim vertical bifold",
+    materials: "Full-grain Italian Buttero, hand saddle-stitched",
     section: "wallets-2",
-    turn: { frames: 8, w: 302, h: 380, mmPerPx: 0.264 }, // Blender turntable (assets/turn/verse)
+    turn: { frames: 8, w: 291, h: 380, mmPerPx: 0.264 }, // Blender turntable (assets/turn/verse)
     price: 120,
     capacity: "6–8 cards + folded cash",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
-    story: "A familiar theme, played our way — a slim vertical bifold with stepped, chamfered card pockets set into a tan interior.",
-    front: "assets/trimmed/verse-front.png?v=2",
-    back: "assets/trimmed/verse-back.png?v=2",
+    story: "A familiar theme, played our way — a slim vertical bifold with stepped, chamfered card pockets, in one tone of Buttero inside and out.",
+    front: "assets/trimmed/verse-front.png?v=3",
+    back: "assets/trimmed/verse-back.png?v=3",
     isRender: true,
-    model: "assets/models/verse.glb",
+    model: "assets/models/verse.glb?v=2",
+    modelOpen: "assets/models/verse-open.glb",
     stripeUrl: null,
   },
   {
@@ -99,7 +100,8 @@ const PRODUCTS = [
     story: "Many notes struck as one — our flagship vertical bifold, hand-stitched to order with full everyday capacity.",
     front: "assets/photos/opus-cutout.png",
     back: "assets/trimmed/opus-back.png?v=2",
-    model: "assets/models/opus.glb",
+    model: "assets/models/opus.glb?v=2",
+    modelOpen: "assets/models/opus-open.glb",
     stripeUrl: null,
   },
   {
@@ -431,9 +433,9 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
 const SEARCH_TAGS = {
   unison: "ensemble unison slim minimal minimalist origami stitchless front-pocket cardholder card-holder gift",
   cadence: "staccato cadence slim minimal origami cardholder card-holder thumb-slot natural light one-stitch gift",
-  duet: "two-tone cardholder card-holder slim two-piece stitched gift",
+  duet: "cardholder card-holder slim two-piece stitched gift",
   opus: "chord opus bifold vertical cash bills flagship full-size everyday hand-stitched saddle-stitch",
-  verse: "motif verse bifold vertical two-tone slim cash bills stitched saddle-stitch",
+  verse: "motif verse bifold vertical slim cash bills stitched saddle-stitch",
   belt: "segno measure belt custom sized fitted buckle hardware gift",
   keychain: "key keys keychain key-loop snap accessory gift",
 };
@@ -587,7 +589,7 @@ function showDetailModel(p) {
   detailViewer.classList.remove("is-3d");
   detailFoldBtn.hidden = true;
   detailOpen = false;
-  detailFoldBtn.textContent = "Unfold";
+  setFoldButton();
   if (!p.model) {
     if (window.SLViewer) window.SLViewer.stop();
     return;
@@ -595,6 +597,8 @@ function showDetailModel(p) {
   const start = () =>
     window.SLViewer.show(detailViewer, p.model, {
       leather: p.leather,
+      openUrl: p.modelOpen,
+      viewYaw: p.viewYaw,
       onReady: () => currentDetailId === p.id && detailViewer.classList.add("is-3d"),
       onFoldable: (foldable) => {
         if (currentDetailId === p.id) detailFoldBtn.hidden = !foldable;
@@ -604,9 +608,17 @@ function showDetailModel(p) {
   else window.addEventListener("slviewer-ready", start, { once: true });
 }
 
+// Icon toggle, top right of the viewer: open book = show it opened, closed wallet = close it.
+function setFoldButton() {
+  const label = detailOpen ? "Show it closed" : "Show it opened";
+  detailFoldBtn.setAttribute("aria-pressed", String(detailOpen));
+  detailFoldBtn.setAttribute("aria-label", label);
+  detailFoldBtn.title = label;
+}
+
 detailFoldBtn.addEventListener("click", () => {
   detailOpen = !detailOpen;
-  detailFoldBtn.textContent = detailOpen ? "Fold" : "Unfold";
+  setFoldButton();
   if (window.SLViewer) window.SLViewer.setOpen(detailOpen);
 });
 
@@ -929,7 +941,7 @@ function renderSectionGrid(containerId, sectionName) {
 
 /* ---------- Turntable cards: Blender frames of the real model, so the leather keeps its
    thickness as it turns (a flat photo tilted in CSS looks paper-thin) ---------- */
-const TURN_V = 2;
+const TURN_V = 3;
 function turnFrame(p, i) {
   return `assets/turn/${p.id}/f${String(i).padStart(2, "0")}.webp?v=${TURN_V}`;
 }
