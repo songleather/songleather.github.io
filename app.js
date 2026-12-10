@@ -21,6 +21,7 @@ const PRODUCTS = [
     story: "Every part playing together — one single piece of vegetable-tanned leather, its folds locking into each other with zero thread.",
     front: "assets/photos/unison-cutout.png",
     back: "assets/trimmed/unison-back.png?v=2",
+    tiltOnly: true, // the Blender model doesn't match the Fusion two-piece build yet: tilt the real photo instead
     isNudgeRight: true,
     model: "assets/models/unison.glb",
     stripeUrl: null,
@@ -37,9 +38,8 @@ const PRODUCTS = [
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "One short, crisp note — an origami fold anchored by a single hand-stitched seam.",
-    front: "assets/photos/cadence-cutout.png",
-    back: "assets/trimmed/cadence-back.png?v=2",
-    tiltOnly: true, // hover tilts the real front photo instead of swapping to the back
+    front: "assets/trimmed/cadence-back.png?v=3", // the diagonal-pocket side is the front
+    back: "assets/photos/cadence-cutout.png", // hover: the real photo of the thumb-slot side
     model: "assets/models/cadence.glb",
     stripeUrl: null,
   },
@@ -63,23 +63,6 @@ const PRODUCTS = [
     stripeUrl: null,
   },
   {
-    id: "opus",
-    name: "The Chord",
-    type: "Vertical Bifold",
-    subtitle: "Vertical bifold",
-    materials: "Full-grain Italian Buttero, hand saddle-stitched",
-    section: "wallets-2", // second row: The Chord and The Motif
-    price: 185,
-    capacity: "10–12 cards + folded cash",
-    turnaround: "Made to order · 1–2 weeks",
-    warranty: "5-Year Stitch Warranty",
-    story: "Many notes struck as one — our flagship vertical bifold, hand-stitched to order with full everyday capacity.",
-    front: "assets/photos/opus-cutout.png",
-    back: "assets/trimmed/opus-back.png?v=2",
-    model: "assets/models/opus.glb",
-    stripeUrl: null,
-  },
-  {
     id: "verse",
     name: "The Motif",
     type: "Vertical Bifold",
@@ -95,6 +78,23 @@ const PRODUCTS = [
     back: "assets/trimmed/verse-back.png?v=2",
     isRender: true,
     model: "assets/models/verse.glb",
+    stripeUrl: null,
+  },
+  {
+    id: "opus",
+    name: "The Chord",
+    type: "Vertical Bifold",
+    subtitle: "Vertical bifold",
+    materials: "Full-grain Italian Buttero, hand saddle-stitched",
+    section: "wallets-2", // second row: The Chord and The Motif
+    price: 185,
+    capacity: "10–12 cards + folded cash",
+    turnaround: "Made to order · 1–2 weeks",
+    warranty: "5-Year Stitch Warranty",
+    story: "Many notes struck as one — our flagship vertical bifold, hand-stitched to order with full everyday capacity.",
+    front: "assets/photos/opus-cutout.png",
+    back: "assets/trimmed/opus-back.png?v=2",
+    model: "assets/models/opus.glb",
     stripeUrl: null,
   },
   {
@@ -123,13 +123,14 @@ const PRODUCTS = [
     subtitle: "Everyday carry key loop",
     materials: "Italian Buttero, chap snap & Line 24 snap",
     section: "small-goods",
+    leather: "vegtan", // natural (undyed) veg-tan in the 3D viewer, matching its card
     price: 25,
     capacity: "Chap snap hook + 32 mm split ring",
     turnaround: "Made to order · 1 week",
     warranty: "5-Year Craft Guarantee",
     story: "A clean, pocket-friendly leather key loop with a tucked chap-snap fold and solid split ring, designed to age alongside your wallet and belt.",
-    front: "assets/trimmed/keychain-front.png?v=2",
-    back: "assets/trimmed/keychain-back.png?v=2",
+    front: "assets/trimmed/keychain-front.png?v=3",
+    back: "assets/trimmed/keychain-back.png?v=3",
     isRender: true,
     isSlanted: true,
     model: "assets/models/keychain.glb",
@@ -160,14 +161,15 @@ const PRODUCTS = [
     subtitle: "Set of four leather coasters",
     materials: "Thick 8–10 oz full-grain veg-tan, water-resistant top coat",
     section: "small-goods",
+    leather: "vegtan", // natural (undyed) veg-tan in the 3D viewer, matching its card
     displayScale: 0.62, // shown smaller, closer to its real size beside the keychain
     price: 40,
     capacity: "Four 100 × 100 mm coasters",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Craft Guarantee",
     story: "Four voices, one set. Heavy veg-tan cut square with softly rounded corners, beveled and burnished edges, and a top coat that shrugs off rings.",
-    front: "assets/trimmed/quartet-front.png?v=2",
-    back: "assets/trimmed/quartet-back.png?v=2",
+    front: "assets/trimmed/quartet-front.png?v=3",
+    back: "assets/trimmed/quartet-back.png?v=3",
     isRender: true,
     model: "assets/models/quartet.glb",
     stripeUrl: null,
@@ -179,14 +181,15 @@ const PRODUCTS = [
     subtitle: "Folded key fob",
     materials: "Full-grain veg-tan, solid brass rivet & split ring",
     section: "small-goods",
+    leather: "vegtan", // natural (undyed) veg-tan in the 3D viewer, matching its card
     displayScale: 0.72, // shown smaller, closer to its real size beside the keychain
     price: 15,
     capacity: "25 mm brass split ring",
     turnaround: "Made to order · 1 week",
     warranty: "5-Year Craft Guarantee",
     story: "A single note: one folded strap of veg-tan closed with a solid brass rivet around a 25 mm brass ring. Simple, and built to last.",
-    front: "assets/trimmed/note-front.png?v=2",
-    back: "assets/trimmed/note-back.png?v=2",
+    front: "assets/trimmed/note-front.png?v=3",
+    back: "assets/trimmed/note-back.png?v=3",
     isRender: true,
     model: "assets/models/note.glb",
     stripeUrl: null,
@@ -581,6 +584,7 @@ function showDetailModel(p) {
   }
   const start = () =>
     window.SLViewer.show(detailViewer, p.model, {
+      leather: p.leather,
       onReady: () => currentDetailId === p.id && detailViewer.classList.add("is-3d"),
       onFoldable: (foldable) => {
         if (currentDetailId === p.id) detailFoldBtn.hidden = !foldable;

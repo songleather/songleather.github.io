@@ -28,6 +28,9 @@ const LEATHERS = {
   cognac: { tile: [54.8, 71.4], mean: "#a25834" },
   natural: { tile: [60.7, 22.5], mean: "#eecea8" },
   flesh: { tile: [19.8, 38.2], mean: "#d7d7d1" },
+  // natural (undyed) veg-tan from a photo of a rolled side: its colour and mottling,
+  // with the natural Buttero grain for the bump (that photo is too coarse for grain)
+  vegtan: { tile: [243.8, 162.5], mean: "#dbad87", height: "natural" },
 };
 const texCache = {};
 
@@ -42,10 +45,12 @@ function leatherSet(kind) {
       return t;
     };
     const L = LEATHERS[kind];
+    const H = LEATHERS[L.height || kind];
     texCache[kind] = {
       color: load(`assets/textures/${kind}-color.jpg`, true),
-      height: load(`assets/textures/${kind}-height.jpg`, false),
+      height: load(`assets/textures/${L.height || kind}-height.jpg`, false),
       tile: new THREE.Vector2(L.tile[0] / 1000, L.tile[1] / 1000),
+      heightTile: new THREE.Vector2(H.tile[0] / 1000, H.tile[1] / 1000),
       mean: new THREE.Color(L.mean),
     };
   }
@@ -56,6 +61,7 @@ const LEATHER_GLSL = /* glsl */ `
 uniform sampler2D leatherColor;
 uniform sampler2D leatherHeight;
 uniform vec2 leatherTile;
+uniform vec2 leatherHeightTile;
 uniform float leatherBump;
 varying vec3 vLeatherPos;
 varying vec3 vLeatherNrm;
@@ -66,17 +72,17 @@ float lNoise(vec2 p) {
   return mix(mix(lHash(i), lHash(i + vec2(1, 0)), f.x), mix(lHash(i + vec2(0, 1)), lHash(i + vec2(1, 1)), f.x), f.y);
 }
 // one planar projection, de-tiled: a second sampling rotated ~37 deg and offset
-vec4 lPlane(sampler2D t, vec2 p) {
-  vec2 uv = p / leatherTile;
+vec4 lPlane(sampler2D t, vec2 p, vec2 tile) {
+  vec2 uv = p / tile;
   vec2 uv2 = mat2(0.799, -0.602, 0.602, 0.799) * uv * 0.87 + vec2(0.37, 0.61);
   float m = smoothstep(0.3, 0.7, lNoise(p * 14.0));
   return mix(texture2D(t, uv), texture2D(t, uv2), m);
 }
-vec4 leatherTri(sampler2D t) {
+vec4 leatherTri(sampler2D t, vec2 tile) {
   vec3 w = pow(abs(normalize(vLeatherNrm)), vec3(4.0));
   w /= (w.x + w.y + w.z);
   vec3 p = vLeatherPos;
-  return lPlane(t, p.yz) * w.x + lPlane(t, p.xz) * w.y + lPlane(t, p.xy) * w.z;
+  return lPlane(t, p.yz, tile) * w.x + lPlane(t, p.xz, tile) * w.y + lPlane(t, p.xy, tile) * w.z;
 }
 // three.js perturbNormalArb: bump from screen-space height derivatives
 vec3 leatherPerturb(vec3 surfPos, vec3 surfNorm, vec2 dHdxy, float faceDir) {
@@ -102,9 +108,10 @@ function leatherKind(name) {
   return null;
 }
 
-function leatherize(mat) {
+function leatherize(mat, override) {
   if (!mat || mat.userData.leather !== undefined) return;
-  const lk = leatherKind(mat.name || "");
+  let lk = leatherKind(mat.name || "");
+  if (lk && override && lk.kind !== "flesh") lk = { kind: override, exact: true };
   mat.userData.leather = !!lk;
   if (!lk) return;
   const set = leatherSet(lk.kind);
@@ -112,6 +119,8 @@ function leatherize(mat) {
   // natural veg-tan (#D6A678) while keeping its own grain and marks.
   const target = lk.kind === "natural" && lk.exact ? new THREE.Color("#d6a678") : mat.color;
   if (lk.exact && lk.kind === "cognac") mat.color.setRGB(1, 1, 1);
+  // the studio light washes the pale veg-tan out; warm it to match the card renders
+  else if (lk.kind === "vegtan") mat.color.setRGB(0.83, 0.6, 0.47);
   else mat.color.setRGB(target.r / set.mean.r, target.g / set.mean.g, target.b / set.mean.b);
   const bump = lk.kind === "flesh" ? 0.12 : 0.2;
 
@@ -119,18 +128,19 @@ function leatherize(mat) {
     sh.uniforms.leatherColor = { value: set.color };
     sh.uniforms.leatherHeight = { value: set.height };
     sh.uniforms.leatherTile = { value: set.tile };
+    sh.uniforms.leatherHeightTile = { value: set.heightTile };
     sh.uniforms.leatherBump = { value: bump };
     sh.vertexShader = sh.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vLeatherPos;\nvarying vec3 vLeatherNrm;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvLeatherPos = position;\nvLeatherNrm = normal;");
     sh.fragmentShader = sh.fragmentShader
       .replace("#include <common>", "#include <common>\n" + LEATHER_GLSL)
-      .replace("#include <map_fragment>", "#include <map_fragment>\ndiffuseColor.rgb *= leatherTri(leatherColor).rgb;")
+      .replace("#include <map_fragment>", "#include <map_fragment>\ndiffuseColor.rgb *= leatherTri(leatherColor, leatherTile).rgb;")
       .replace(
         "#include <normal_fragment_maps>",
         `#include <normal_fragment_maps>
         {
-          float hgt = leatherTri(leatherHeight).r;
+          float hgt = leatherTri(leatherHeight, leatherHeightTile).r;
           normal = leatherPerturb(-vViewPosition, normal, vec2(dFdx(hgt), dFdy(hgt)) * leatherBump, faceDirection);
         }`
       );
@@ -289,7 +299,7 @@ function load(url) {
   return cache.get(url);
 }
 
-async function show(container, url, { onReady, onFoldable, onError } = {}) {
+async function show(container, url, { onReady, onFoldable, onError, leather } = {}) {
   if (!renderer) init();
   const token = ++loadToken;
   host = container;
@@ -305,7 +315,7 @@ async function show(container, url, { onReady, onFoldable, onError } = {}) {
     model.traverse((o) => {
       // Cut edges are thin strips seen almost edge-on; their depth is unreliable there,
       // so push them back a little or a hidden edge (e.g. a sleeve behind a panel) bleeds through.
-      if (o.isMesh) leatherize(o.material);
+      if (o.isMesh) leatherize(o.material, leather);
       if (o.isMesh && /Edge/.test(o.material.name) && !o.material.polygonOffset) {
         o.material.polygonOffset = true;
         o.material.polygonOffsetFactor = 2;

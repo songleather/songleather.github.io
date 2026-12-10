@@ -605,7 +605,7 @@ a {
    BRAND INTRO (UNDER HERO ANIMATION)
    ========================================================= */
 .brand-intro {
-  padding: 72px 24px 56px;
+  padding: 36px 24px 56px;
   text-align: center;
   max-width: 720px;
   margin: 0 auto;
@@ -667,7 +667,7 @@ a {
    SUSTAINABILITY MANIFESTO + GIANT STATEMENT + SUBSCRIBE
    ========================================================= */
 .manifesto-section {
-  padding: 56px 24px 68px;
+  padding: 56px 24px 13px;
   text-align: center;
   scroll-margin-top: 84px;
 }
@@ -1490,8 +1490,10 @@ a {
     flex-basis: calc((100% - 52px) / 3);
   }
   .detail-sheet {
-    grid-template-columns: 1fr;
-    padding: 28px 22px;
+    width: min(760px, 100%);
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 30px 26px;
   }
 }
 
@@ -1534,6 +1536,10 @@ a {
   }
   .grid-section {
     padding: 16px 20px 36px;
+  }
+  .detail-sheet {
+    grid-template-columns: 1fr;
+    padding: 28px 22px;
   }
 }
 
