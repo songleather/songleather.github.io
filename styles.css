@@ -512,6 +512,11 @@ a {
   opacity: 1;
 }
 
+/* Tilt-only cards (Cadence): keep the real front photo on hover, no swap */
+.hg-item.is-tilt-only .hg-media-wrap:hover .hg-img-front {
+  opacity: 1;
+}
+
 /* Keychain slanted so it sits balanced beside the coiled belt */
 .hg-item.is-slanted .hg-media-inner {
   align-items: center;

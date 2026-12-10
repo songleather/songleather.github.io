@@ -37,6 +37,7 @@ const PRODUCTS = [
     story: "The resolving point that brings a phrase to rest — an origami fold anchored by one crisp hand-stitched seam.",
     front: "assets/photos/cadence-cutout.png",
     back: "assets/trimmed/cadence-back.png",
+    tiltOnly: true, // hover tilts the real front photo instead of swapping to the back
     model: "assets/models/cadence.glb",
     stripeUrl: null,
   },
@@ -859,11 +860,11 @@ function renderSectionGrid(containerId, sectionName) {
   grid.innerHTML = items
     .map(
       (p) => `
-      <article class="hg-item ${p.isSlanted ? "is-slanted" : ""} ${p.isWide ? "is-wide" : ""} ${p.isNudgeRight ? "is-nudge-right" : ""} ${p.isBelt ? "is-belt" : ""}">
+      <article class="hg-item ${p.isSlanted ? "is-slanted" : ""} ${p.isWide ? "is-wide" : ""} ${p.isNudgeRight ? "is-nudge-right" : ""} ${p.isBelt ? "is-belt" : ""} ${p.tiltOnly ? "is-tilt-only" : ""}">
         <div class="hg-media-wrap" data-detail="${p.id}">
           <div class="hg-media-inner">
             <img class="hg-img hg-img-front ${p.isRender ? "is-render" : ""}" src="${p.front}" alt="${p.name}" loading="lazy" />
-            <img class="hg-img hg-img-back ${p.isRender ? "is-render" : ""}" src="${p.back}" alt="${p.name} reverse view" loading="lazy" />
+            ${p.tiltOnly ? "" : `<img class="hg-img hg-img-back ${p.isRender ? "is-render" : ""}" src="${p.back}" alt="${p.name} reverse view" loading="lazy" />`}
           </div>
         </div>
         <div class="hg-caption" data-detail="${p.id}">
