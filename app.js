@@ -34,7 +34,7 @@ const PRODUCTS = [
     subtitle: "One-stitch origami wallet",
     materials: "Full-grain Italian Buttero, waxed linen thread",
     section: "wallets",
-    turn: { frames: 24, w: 275, h: 388, mmPerPx: 0.264 }, // Blender turntable (assets/turn/cadence)
+    turn: { frames: 8, w: 267, h: 388, mmPerPx: 0.264 }, // Blender turntable (assets/turn/cadence)
     price: 55,
     capacity: "4–7 cards + quick thumb slot",
     turnaround: "Made to order · 1–2 weeks",
@@ -52,7 +52,7 @@ const PRODUCTS = [
     subtitle: "Two-piece folding wallet",
     materials: "Two-tone Italian Buttero, waxed linen thread",
     section: "wallets",
-    turn: { frames: 24, w: 385, h: 248, mmPerPx: 0.264 }, // Blender turntable (assets/turn/duet)
+    turn: { frames: 8, w: 358, h: 248, mmPerPx: 0.264 }, // Blender turntable (assets/turn/duet)
     price: 65,
     capacity: "6–8 cards + folded cash",
     turnaround: "Made to order · 1–2 weeks",
@@ -72,7 +72,7 @@ const PRODUCTS = [
     subtitle: "Two-tone vertical bifold",
     materials: "Glazed Italian Buttero shell, natural veg-tan interior, hand saddle-stitched",
     section: "wallets-2",
-    turn: { frames: 24, w: 269, h: 364, mmPerPx: 0.264 }, // Blender turntable (assets/turn/verse)
+    turn: { frames: 8, w: 302, h: 380, mmPerPx: 0.264 }, // Blender turntable (assets/turn/verse)
     price: 120,
     capacity: "6–8 cards + folded cash",
     turnaround: "Made to order · 1–2 weeks",
@@ -91,7 +91,7 @@ const PRODUCTS = [
     subtitle: "Vertical bifold",
     materials: "Full-grain Italian Buttero, hand saddle-stitched",
     section: "wallets-2", // second row: The Chord and The Motif
-    turn: { frames: 24, w: 304, h: 410, mmPerPx: 0.264 }, // Blender turntable (assets/turn/opus)
+    turn: { frames: 8, w: 290, h: 410, mmPerPx: 0.264 }, // Blender turntable (assets/turn/opus)
     price: 185,
     capacity: "10–12 cards + folded cash",
     turnaround: "Made to order · 1–2 weeks",
@@ -109,7 +109,7 @@ const PRODUCTS = [
     subtitle: "Custom waist size · Made to order",
     materials: "Heavy full-grain veg-tan strap, solid hardware",
     section: "belts-small",
-    turn: { frames: 24, w: 493, h: 441, mmPerPx: 0.34571 }, // Blender turntable (assets/turn/belt)
+    turn: { frames: 8, w: 466, h: 441, mmPerPx: 0.34571 }, // Blender turntable (assets/turn/belt)
     price: 75,
     capacity: "Custom fitted waist size (28″–44″)",
     turnaround: "Made to order · 1–2 weeks",
@@ -129,7 +129,7 @@ const PRODUCTS = [
     subtitle: "Everyday carry key loop",
     materials: "Italian Buttero, chap snap & Line 24 snap",
     section: "small-goods",
-    turn: { frames: 24, w: 210, h: 574, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/keychain)
+    turn: { frames: 8, w: 194, h: 574, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/keychain)
     leather: "vegtan", // natural (undyed) veg-tan in the 3D viewer, matching its card
     price: 25,
     capacity: "Chap snap hook + 32 mm split ring",
@@ -150,7 +150,7 @@ const PRODUCTS = [
     subtitle: "One-piece cover with tapered sleeves",
     materials: "Full-grain Italian Buttero, waxed linen thread",
     section: "belts-small",
-    turn: { frames: 24, w: 480, h: 666, mmPerPx: 0.33333 }, // Blender turntable (assets/turn/notebook-cover)
+    turn: { frames: 8, w: 451, h: 666, mmPerPx: 0.33333 }, // Blender turntable (assets/turn/notebook-cover)
     price: 85,
     capacity: "Fits standard A5 notebooks (148 × 210 mm)",
     turnaround: "Made to order · 1–2 weeks",
@@ -169,7 +169,7 @@ const PRODUCTS = [
     subtitle: "Set of four leather coasters",
     materials: "Thick 8–10 oz full-grain veg-tan, water-resistant top coat",
     section: "small-goods",
-    turn: { frames: 24, w: 576, h: 570, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/quartet)
+    turn: { frames: 8, w: 538, h: 570, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/quartet)
     leather: "vegtan", // natural (undyed) veg-tan in the 3D viewer, matching its card
     displayScale: 0.62, // shown smaller, closer to its real size beside the keychain
     price: 40,
@@ -190,7 +190,7 @@ const PRODUCTS = [
     subtitle: "Folded key fob",
     materials: "Full-grain veg-tan, solid brass rivet & split ring",
     section: "small-goods",
-    turn: { frames: 24, w: 187, h: 591, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/note)
+    turn: { frames: 8, w: 186, h: 591, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/note)
     leather: "vegtan", // natural (undyed) veg-tan in the 3D viewer, matching its card
     displayScale: 0.72, // shown smaller, closer to its real size beside the keychain
     price: 15,
@@ -929,7 +929,7 @@ function renderSectionGrid(containerId, sectionName) {
 
 /* ---------- Turntable cards: Blender frames of the real model, so the leather keeps its
    thickness as it turns (a flat photo tilted in CSS looks paper-thin) ---------- */
-const TURN_V = 1;
+const TURN_V = 2;
 function turnFrame(p, i) {
   return `assets/turn/${p.id}/f${String(i).padStart(2, "0")}.webp?v=${TURN_V}`;
 }
@@ -939,7 +939,7 @@ function setupTurn(img) {
   const wrap = img.closest(".hg-media-wrap");
   const n = p.turn.frames;
   let cache = null;
-  let pos = 0; // 0 = resting front, 1 = turned to the back
+  let pos = 0; // 0 = resting, 1 = turned a little further (18 degrees)
   let target = 0;
   let raf = null;
   let last = 0;
@@ -955,7 +955,7 @@ function setupTurn(img) {
   const step = (t) => {
     const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016;
     last = t;
-    const speed = 1 / 0.7; // a full turn in 0.7 s
+    const speed = 1 / 0.35; // the slight hover turn takes 0.35 s
     pos = target > pos ? Math.min(target, pos + dt * speed) : Math.max(target, pos - dt * speed);
     const e = pos * pos * (3 - 2 * pos);
     const i = Math.round(e * (n - 1));
