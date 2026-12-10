@@ -399,7 +399,9 @@ a {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: 28px;
   row-gap: 52px;
-  align-items: end;
+  /* image shelves share one height, so aligning tops keeps every name on one line
+     whether or not a card has a type line */
+  align-items: start;
 }
 
 /* Wallets: three across, then a centred second row (Opus, later Verse)
@@ -415,7 +417,7 @@ a {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 48px;
   max-width: 1180px;
   margin: 72px auto 0;
@@ -443,7 +445,7 @@ a {
 .hg-media-wrap {
   position: relative;
   width: 100%;
-  height: 295px;
+  height: clamp(180px, 22vw, 295px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -452,7 +454,7 @@ a {
 }
 
 .belts-section .hg-media-wrap {
-  height: 265px;
+  height: clamp(170px, 20vw, 265px);
 }
 
 .hg-media-inner {
@@ -472,8 +474,8 @@ a {
 }
 
 .hg-img {
-  max-width: 90%;
-  max-height: 92%;
+  max-width: calc(90% * var(--display-scale, 1));
+  max-height: calc(92% * var(--display-scale, 1));
   width: auto;
   height: auto;
   object-fit: contain;
@@ -566,6 +568,15 @@ a {
   text-shadow: 0 1px 10px rgba(246, 240, 228, 0.95);
 }
 
+.hg-type {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
 .hg-price {
   margin: 0;
   font-family: var(--font-serif);
@@ -655,12 +666,6 @@ a {
   color: var(--ink-soft);
 }
 
-/* =========================================================
-   NOTEBOOK COVER ROW (single centred product card)
-   ========================================================= */
-.hardgraft-grid.notebook-row {
-  margin-top: 0;
-}
 
 /* =========================================================
    SUSTAINABILITY MANIFESTO + GIANT STATEMENT + SUBSCRIBE
@@ -1478,15 +1483,15 @@ a {
     row-gap: 48px;
   }
   .hardgraft-grid.three-col {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 30px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 26px;
   }
   .hardgraft-grid.wallet-row-centered {
-    gap: 30px;
+    gap: 26px;
     margin-top: 48px;
   }
   .wallet-row-centered > .hg-item {
-    flex-basis: calc((100% - 30px) / 2);
+    flex-basis: calc((100% - 52px) / 3);
   }
   .detail-sheet {
     grid-template-columns: 1fr;
@@ -1524,6 +1529,12 @@ a {
   }
   .wallet-row-centered > .hg-item {
     flex-basis: 100%;
+  }
+  .hg-media-wrap {
+    height: 295px;
+  }
+  .belts-section .hg-media-wrap {
+    height: 265px;
   }
   .grid-section {
     padding: 16px 20px 36px;

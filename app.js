@@ -10,6 +10,7 @@ const PRODUCTS = [
   {
     id: "unison",
     name: "The Unison",
+    type: "Origami Wallet",
     subtitle: "No-stitch origami wallet",
     materials: "Full-grain Italian Buttero veg-tan",
     section: "wallets",
@@ -27,6 +28,7 @@ const PRODUCTS = [
   {
     id: "cadence",
     name: "The Cadence",
+    type: "Origami Wallet",
     subtitle: "One-stitch origami wallet",
     materials: "Full-grain Italian Buttero, waxed linen thread",
     section: "wallets",
@@ -44,6 +46,7 @@ const PRODUCTS = [
   {
     id: "duet",
     name: "The Duet",
+    type: "Folding Wallet",
     subtitle: "Two-piece folding wallet",
     materials: "Two-tone Italian Buttero, waxed linen thread",
     section: "wallets",
@@ -62,6 +65,7 @@ const PRODUCTS = [
   {
     id: "opus",
     name: "The Opus",
+    type: "Vertical Bifold",
     subtitle: "Vertical bifold",
     materials: "Full-grain Italian Buttero, hand saddle-stitched",
     section: "wallets-2", // second row; add the Verse here too
@@ -78,6 +82,7 @@ const PRODUCTS = [
   {
     id: "verse",
     name: "The Verse",
+    type: "Vertical Bifold",
     subtitle: "Two-tone vertical bifold",
     materials: "Glazed Italian Buttero shell, natural veg-tan interior, hand saddle-stitched",
     section: "wallets-2",
@@ -115,7 +120,7 @@ const PRODUCTS = [
     name: "Keychain",
     subtitle: "Everyday carry key loop",
     materials: "Italian Buttero, chap snap & Line 24 snap",
-    section: "belts-small",
+    section: "small-goods",
     price: 25,
     capacity: "Chap snap hook + 32 mm split ring",
     turnaround: "Made to order · 1 week",
@@ -130,10 +135,11 @@ const PRODUCTS = [
   },
   {
     id: "notebook-cover",
-    name: "A5 Notebook Cover",
+    name: "The Score",
+    type: "A5 Notebook Cover",
     subtitle: "One-piece cover with tapered sleeves",
     materials: "Full-grain Italian Buttero, waxed linen thread",
-    section: "notebooks",
+    section: "belts-small",
     price: 85,
     capacity: "Fits standard A5 notebooks (148 × 210 mm)",
     turnaround: "Made to order · 1–2 weeks",
@@ -148,9 +154,11 @@ const PRODUCTS = [
   {
     id: "quartet",
     name: "The Quartet",
+    type: "Coasters",
     subtitle: "Set of four leather coasters",
     materials: "Thick 8–10 oz full-grain veg-tan, water-resistant top coat",
-    section: "notebooks",
+    section: "small-goods",
+    displayScale: 0.62, // shown smaller, closer to its real size beside the keychain
     price: 40,
     capacity: "Four 100 × 100 mm coasters",
     turnaround: "Made to order · 1–2 weeks",
@@ -165,9 +173,11 @@ const PRODUCTS = [
   {
     id: "note",
     name: "The Note",
+    type: "Key Fob",
     subtitle: "Folded key fob",
     materials: "Full-grain veg-tan, solid brass rivet & split ring",
-    section: "notebooks",
+    section: "small-goods",
+    displayScale: 0.72, // shown smaller, closer to its real size beside the keychain
     price: 15,
     capacity: "25 mm brass split ring",
     turnaround: "Made to order · 1 week",
@@ -687,6 +697,13 @@ document.getElementById("detailAddCartBtn").addEventListener("click", () => {
     const ih = img.naturalHeight;
     let scale = Math.min(cw / iw, ch / ih);
     if (cw < ch) scale = Math.min(ch / ih, (cw * 1.8) / iw);
+    // Split-screen / narrow desktop windows: size the frames to the window's height so the
+    // finished wallet (about a quarter of the frame wide, two thirds tall) stays big. The
+    // pieces flying in at the start may run past the edges, which is fine.
+    const cssW = canvas.clientWidth;
+    if (cssW >= 700 && cw / ch < 1.75) {
+      scale = Math.max(scale, Math.min(ch / ih, (cw * 0.62) / (iw * 0.25)));
+    }
     const dw = iw * scale;
     const dh = ih * scale;
     ctx.clearRect(0, 0, cw, ch);
@@ -861,7 +878,7 @@ function renderSectionGrid(containerId, sectionName) {
     .map(
       (p) => `
       <article class="hg-item ${p.isSlanted ? "is-slanted" : ""} ${p.isWide ? "is-wide" : ""} ${p.isNudgeRight ? "is-nudge-right" : ""} ${p.isBelt ? "is-belt" : ""} ${p.tiltOnly ? "is-tilt-only" : ""}">
-        <div class="hg-media-wrap" data-detail="${p.id}">
+        <div class="hg-media-wrap" data-detail="${p.id}"${p.displayScale ? ` style="--display-scale:${p.displayScale}"` : ""}>
           <div class="hg-media-inner">
             <img class="hg-img hg-img-front ${p.isRender ? "is-render" : ""}" src="${p.front}" alt="${p.name}" loading="lazy" />
             ${p.tiltOnly ? "" : `<img class="hg-img hg-img-back ${p.isRender ? "is-render" : ""}" src="${p.back}" alt="${p.name} reverse view" loading="lazy" />`}
@@ -869,6 +886,7 @@ function renderSectionGrid(containerId, sectionName) {
         </div>
         <div class="hg-caption" data-detail="${p.id}">
           <h3 class="hg-title">${p.name}</h3>
+          ${p.type ? `<p class="hg-type">${p.type}</p>` : ""}
           <p class="hg-price">${formatUSD(p.price)}</p>
           <button class="hg-plus-btn" data-add="${p.id}" type="button" aria-label="Add ${p.name} to cart" title="Add to cart">+</button>
         </div>
@@ -892,4 +910,4 @@ function renderSectionGrid(containerId, sectionName) {
 renderSectionGrid("walletsGrid", "wallets");
 renderSectionGrid("walletsGrid2", "wallets-2");
 renderSectionGrid("beltsSmallGrid", "belts-small");
-renderSectionGrid("notebooksGrid", "notebooks");
+renderSectionGrid("smallGoodsGrid", "small-goods");
