@@ -1,0 +1,74 @@
+{
+ "duet": {
+  "frames": 24,
+  "w": 385,
+  "h": 248,
+  "mmPerPx": 0.264,
+  "restW": 338,
+  "restH": 228
+ },
+ "cadence": {
+  "frames": 24,
+  "w": 275,
+  "h": 388,
+  "mmPerPx": 0.264,
+  "restW": 247,
+  "restH": 368
+ },
+ "opus": {
+  "frames": 24,
+  "w": 304,
+  "h": 410,
+  "mmPerPx": 0.264,
+  "restW": 270,
+  "restH": 390
+ },
+ "verse": {
+  "frames": 24,
+  "w": 269,
+  "h": 364,
+  "mmPerPx": 0.264,
+  "restW": 245,
+  "restH": 344
+ },
+ "belt": {
+  "frames": 24,
+  "w": 493,
+  "h": 441,
+  "mmPerPx": 0.34571,
+  "restW": 446,
+  "restH": 421
+ },
+ "notebook-cover": {
+  "frames": 24,
+  "w": 480,
+  "h": 666,
+  "mmPerPx": 0.33333,
+  "restW": 431,
+  "restH": 646
+ },
+ "keychain": {
+  "frames": 24,
+  "w": 210,
+  "h": 574,
+  "mmPerPx": 0.19333,
+  "restW": 174,
+  "restH": 554
+ },
+ "note": {
+  "frames": 24,
+  "w": 187,
+  "h": 591,
+  "mmPerPx": 0.19333,
+  "restW": 166,
+  "restH": 570
+ },
+ "quartet": {
+  "frames": 24,
+  "w": 576,
+  "h": 570,
+  "mmPerPx": 0.19333,
+  "restW": 518,
+  "restH": 550
+ }
+}

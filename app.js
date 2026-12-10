@@ -14,6 +14,7 @@ const PRODUCTS = [
     subtitle: "No-stitch origami wallet",
     materials: "Full-grain Italian Buttero veg-tan",
     section: "wallets",
+    realSizeMm: [73, 100], // photo card: approx. closed width x height, for true-scale sizing
     price: 45,
     capacity: "4–6 cards + folded bills",
     turnaround: "Made to order · 1–2 weeks",
@@ -33,6 +34,7 @@ const PRODUCTS = [
     subtitle: "One-stitch origami wallet",
     materials: "Full-grain Italian Buttero, waxed linen thread",
     section: "wallets",
+    turn: { frames: 24, w: 275, h: 388, mmPerPx: 0.264 }, // Blender turntable (assets/turn/cadence)
     price: 55,
     capacity: "4–7 cards + quick thumb slot",
     turnaround: "Made to order · 1–2 weeks",
@@ -50,6 +52,7 @@ const PRODUCTS = [
     subtitle: "Two-piece folding wallet",
     materials: "Two-tone Italian Buttero, waxed linen thread",
     section: "wallets",
+    turn: { frames: 24, w: 385, h: 248, mmPerPx: 0.264 }, // Blender turntable (assets/turn/duet)
     price: 65,
     capacity: "6–8 cards + folded cash",
     turnaround: "Made to order · 1–2 weeks",
@@ -69,6 +72,7 @@ const PRODUCTS = [
     subtitle: "Two-tone vertical bifold",
     materials: "Glazed Italian Buttero shell, natural veg-tan interior, hand saddle-stitched",
     section: "wallets-2",
+    turn: { frames: 24, w: 269, h: 364, mmPerPx: 0.264 }, // Blender turntable (assets/turn/verse)
     price: 120,
     capacity: "6–8 cards + folded cash",
     turnaround: "Made to order · 1–2 weeks",
@@ -87,6 +91,7 @@ const PRODUCTS = [
     subtitle: "Vertical bifold",
     materials: "Full-grain Italian Buttero, hand saddle-stitched",
     section: "wallets-2", // second row: The Chord and The Motif
+    turn: { frames: 24, w: 304, h: 410, mmPerPx: 0.264 }, // Blender turntable (assets/turn/opus)
     price: 185,
     capacity: "10–12 cards + folded cash",
     turnaround: "Made to order · 1–2 weeks",
@@ -104,6 +109,7 @@ const PRODUCTS = [
     subtitle: "Custom waist size · Made to order",
     materials: "Heavy full-grain veg-tan strap, solid hardware",
     section: "belts-small",
+    turn: { frames: 24, w: 493, h: 441, mmPerPx: 0.34571 }, // Blender turntable (assets/turn/belt)
     price: 75,
     capacity: "Custom fitted waist size (28″–44″)",
     turnaround: "Made to order · 1–2 weeks",
@@ -123,6 +129,7 @@ const PRODUCTS = [
     subtitle: "Everyday carry key loop",
     materials: "Italian Buttero, chap snap & Line 24 snap",
     section: "small-goods",
+    turn: { frames: 24, w: 210, h: 574, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/keychain)
     leather: "vegtan", // natural (undyed) veg-tan in the 3D viewer, matching its card
     price: 25,
     capacity: "Chap snap hook + 32 mm split ring",
@@ -143,6 +150,7 @@ const PRODUCTS = [
     subtitle: "One-piece cover with tapered sleeves",
     materials: "Full-grain Italian Buttero, waxed linen thread",
     section: "belts-small",
+    turn: { frames: 24, w: 480, h: 666, mmPerPx: 0.33333 }, // Blender turntable (assets/turn/notebook-cover)
     price: 85,
     capacity: "Fits standard A5 notebooks (148 × 210 mm)",
     turnaround: "Made to order · 1–2 weeks",
@@ -161,6 +169,7 @@ const PRODUCTS = [
     subtitle: "Set of four leather coasters",
     materials: "Thick 8–10 oz full-grain veg-tan, water-resistant top coat",
     section: "small-goods",
+    turn: { frames: 24, w: 576, h: 570, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/quartet)
     leather: "vegtan", // natural (undyed) veg-tan in the 3D viewer, matching its card
     displayScale: 0.62, // shown smaller, closer to its real size beside the keychain
     price: 40,
@@ -181,6 +190,7 @@ const PRODUCTS = [
     subtitle: "Folded key fob",
     materials: "Full-grain veg-tan, solid brass rivet & split ring",
     section: "small-goods",
+    turn: { frames: 24, w: 187, h: 591, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/note)
     leather: "vegtan", // natural (undyed) veg-tan in the 3D viewer, matching its card
     displayScale: 0.72, // shown smaller, closer to its real size beside the keychain
     price: 15,
@@ -883,11 +893,13 @@ function renderSectionGrid(containerId, sectionName) {
   grid.innerHTML = items
     .map(
       (p) => `
-      <article class="hg-item ${p.isSlanted ? "is-slanted" : ""} ${p.isWide ? "is-wide" : ""} ${p.isNudgeRight ? "is-nudge-right" : ""} ${p.isBelt ? "is-belt" : ""} ${p.tiltOnly ? "is-tilt-only" : ""}">
+      <article class="hg-item ${p.isSlanted ? "is-slanted" : ""} ${p.isWide ? "is-wide" : ""} ${p.isNudgeRight ? "is-nudge-right" : ""} ${p.isBelt ? "is-belt" : ""} ${p.tiltOnly ? "is-tilt-only" : ""} ${p.turn ? "is-turn" : ""}" data-id="${p.id}">
         <div class="hg-media-wrap" data-detail="${p.id}"${p.displayScale ? ` style="--display-scale:${p.displayScale}"` : ""}>
           <div class="hg-media-inner">
-            <img class="hg-img hg-img-front ${p.isRender ? "is-render" : ""}" src="${p.front}" alt="${p.name}" loading="lazy" />
-            ${p.tiltOnly ? "" : `<img class="hg-img hg-img-back ${p.isRender ? "is-render" : ""}" src="${p.back}" alt="${p.name} reverse view" loading="lazy" />`}
+            ${p.turn
+              ? `<img class="hg-img hg-turn" src="${turnFrame(p, 0)}" alt="${p.name}" loading="lazy" data-turn="${p.id}" />`
+              : `<img class="hg-img hg-img-front ${p.isRender ? "is-render" : ""}" src="${p.front}" alt="${p.name}" loading="lazy" />
+            ${p.tiltOnly ? "" : `<img class="hg-img hg-img-back ${p.isRender ? "is-render" : ""}" src="${p.back}" alt="${p.name} reverse view" loading="lazy" />`}`}
           </div>
         </div>
         <div class="hg-caption" data-detail="${p.id}">
@@ -911,9 +923,102 @@ function renderSectionGrid(containerId, sectionName) {
   grid.querySelectorAll("[data-detail]").forEach((el) => {
     el.addEventListener("click", () => openProductDetail(el.dataset.detail));
   });
+
+  grid.querySelectorAll("img[data-turn]").forEach(setupTurn);
 }
+
+/* ---------- Turntable cards: Blender frames of the real model, so the leather keeps its
+   thickness as it turns (a flat photo tilted in CSS looks paper-thin) ---------- */
+const TURN_V = 1;
+function turnFrame(p, i) {
+  return `assets/turn/${p.id}/f${String(i).padStart(2, "0")}.webp?v=${TURN_V}`;
+}
+
+function setupTurn(img) {
+  const p = PRODUCTS.find((x) => x.id === img.dataset.turn);
+  const wrap = img.closest(".hg-media-wrap");
+  const n = p.turn.frames;
+  let cache = null;
+  let pos = 0; // 0 = resting front, 1 = turned to the back
+  let target = 0;
+  let raf = null;
+  let last = 0;
+  const preload = () => {
+    if (cache) return;
+    cache = [];
+    for (let i = 0; i < n; i++) {
+      const im = new Image();
+      im.src = turnFrame(p, i);
+      cache.push(im);
+    }
+  };
+  const step = (t) => {
+    const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016;
+    last = t;
+    const speed = 1 / 0.7; // a full turn in 0.7 s
+    pos = target > pos ? Math.min(target, pos + dt * speed) : Math.max(target, pos - dt * speed);
+    const e = pos * pos * (3 - 2 * pos);
+    const i = Math.round(e * (n - 1));
+    const im = cache && cache[i];
+    if (im && im.complete && im.naturalWidth) img.src = im.src;
+    if (pos !== target) raf = requestAnimationFrame(step);
+    else { raf = null; last = 0; }
+  };
+  const go = (to) => {
+    preload();
+    target = to;
+    if (!raf) raf = requestAnimationFrame(step);
+  };
+  wrap.addEventListener("mouseenter", () => go(1));
+  wrap.addEventListener("mouseleave", () => go(0));
+  wrap.addEventListener("focusin", () => go(1));
+  wrap.addEventListener("focusout", () => go(0));
+}
+
+/* ---------- True-scale cards: within a row group every piece is drawn at the same
+   pixels-per-millimetre, so a small wallet looks small next to a big one ---------- */
+const SCALE_GROUPS = [
+  ["walletsGrid", "walletsGrid2"],
+  ["beltsSmallGrid"],
+  ["smallGoodsGrid"],
+];
+function realSize(p) {
+  if (p.turn) return [p.turn.w * p.turn.mmPerPx, p.turn.h * p.turn.mmPerPx];
+  return p.realSizeMm || null;
+}
+function sizeCardsToScale() {
+  SCALE_GROUPS.forEach((ids) => {
+    const items = [];
+    ids.forEach((id) => {
+      const g = document.getElementById(id);
+      if (!g) return;
+      g.querySelectorAll(".hg-item[data-id]").forEach((el) => {
+        const p = PRODUCTS.find((x) => x.id === el.dataset.id);
+        const mm = p && realSize(p);
+        const wrap = el.querySelector(".hg-media-wrap");
+        if (mm && wrap) items.push({ el, wrap, mm });
+      });
+    });
+    if (!items.length) return;
+    // one px-per-mm for the whole group: the largest that lets every piece fit its card
+    let k = Infinity;
+    items.forEach(({ wrap, mm }) => {
+      const r = wrap.getBoundingClientRect();
+      if (r.width && r.height) k = Math.min(k, (r.width * 0.94) / mm[0], (r.height * 0.96) / mm[1]);
+    });
+    if (!isFinite(k)) return;
+    items.forEach(({ el, mm }) => {
+      el.querySelectorAll(".hg-img").forEach((im) => {
+        im.style.width = `${(mm[0] * k).toFixed(1)}px`;
+        im.style.height = "auto";
+      });
+    });
+  });
+}
+window.addEventListener("resize", sizeCardsToScale);
 
 renderSectionGrid("walletsGrid", "wallets");
 renderSectionGrid("walletsGrid2", "wallets-2");
 renderSectionGrid("beltsSmallGrid", "belts-small");
 renderSectionGrid("smallGoodsGrid", "small-goods");
+sizeCardsToScale();

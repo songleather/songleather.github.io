@@ -514,6 +514,18 @@ a {
   opacity: 1;
 }
 
+/* Turntable cards: the frames do the turning (with real leather thickness), so no CSS
+   tilt, no swap and none of the old per-card offsets; JS sizes them to true scale */
+.hg-item.is-turn .hg-media-wrap:hover .hg-media-inner {
+  transform: none;
+}
+.hg-item.is-turn .hg-img.hg-turn {
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  transform: none;
+}
+
 /* Tilt-only cards (Cadence): keep the real front photo on hover, no swap */
 .hg-item.is-tilt-only .hg-media-wrap:hover .hg-img-front {
   opacity: 1;
