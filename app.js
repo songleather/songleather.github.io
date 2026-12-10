@@ -99,7 +99,8 @@ const PRODUCTS = [
   },
   {
     id: "belt",
-    name: "Belt",
+    name: "The Measure",
+    type: "Belt",
     subtitle: "Custom waist size · Made to order",
     materials: "Heavy full-grain veg-tan strap, solid hardware",
     section: "belts-small",
@@ -117,7 +118,8 @@ const PRODUCTS = [
   },
   {
     id: "keychain",
-    name: "Keychain",
+    name: "The Key",
+    type: "Keychain",
     subtitle: "Everyday carry key loop",
     materials: "Italian Buttero, chap snap & Line 24 snap",
     section: "small-goods",

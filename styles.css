@@ -485,8 +485,8 @@ a {
 
 /* Keep horizontal Duet visually balanced beside vertical wallets */
 .hg-item.is-wide .hg-img {
-  max-width: 96%;
-  max-height: 76%;
+  max-width: 80%;
+  max-height: 62%;
   margin-bottom: 18px;
 }
 
@@ -540,10 +540,6 @@ a {
   transform: translateX(10px);
 }
 
-/* Give Belt caption a touch more breathing room below the coil */
-.hg-item.is-belt .hg-caption {
-  margin-top: 20px;
-}
 
 /* Compact, evenly spaced serif caption with breathing room below item */
 .hg-caption {
