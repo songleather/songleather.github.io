@@ -9,7 +9,7 @@
 const PRODUCTS = [
   {
     id: "unison",
-    name: "The Unison",
+    name: "The Ensemble",
     type: "Origami Wallet",
     subtitle: "No-stitch origami wallet",
     materials: "Full-grain Italian Buttero veg-tan",
@@ -18,7 +18,7 @@ const PRODUCTS = [
     capacity: "4–6 cards + folded bills",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Craft Guarantee",
-    story: "One single, unbroken voice — ultra-minimalist single piece of vegetable-tanned leather folded cleanly with zero thread.",
+    story: "Every part playing together — one single piece of vegetable-tanned leather, its folds locking into each other with zero thread.",
     front: "assets/photos/unison-cutout.png",
     back: "assets/trimmed/unison-back.png?v=2",
     isNudgeRight: true,
@@ -27,7 +27,7 @@ const PRODUCTS = [
   },
   {
     id: "cadence",
-    name: "The Cadence",
+    name: "The Staccato",
     type: "Origami Wallet",
     subtitle: "One-stitch origami wallet",
     materials: "Full-grain Italian Buttero, waxed linen thread",
@@ -36,7 +36,7 @@ const PRODUCTS = [
     capacity: "4–7 cards + quick thumb slot",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
-    story: "The resolving point that brings a phrase to rest — an origami fold anchored by one crisp hand-stitched seam.",
+    story: "One short, crisp note — an origami fold anchored by a single hand-stitched seam.",
     front: "assets/photos/cadence-cutout.png",
     back: "assets/trimmed/cadence-back.png?v=2",
     tiltOnly: true, // hover tilts the real front photo instead of swapping to the back
@@ -64,16 +64,16 @@ const PRODUCTS = [
   },
   {
     id: "opus",
-    name: "The Opus",
+    name: "The Chord",
     type: "Vertical Bifold",
     subtitle: "Vertical bifold",
     materials: "Full-grain Italian Buttero, hand saddle-stitched",
-    section: "wallets-2", // second row; add the Verse here too
+    section: "wallets-2", // second row: The Chord and The Motif
     price: 185,
     capacity: "10–12 cards + folded cash",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
-    story: "A composer's signature work — flagship vertical bifold hand-stitched to order with full everyday capacity.",
+    story: "Many notes struck as one — our flagship vertical bifold, hand-stitched to order with full everyday capacity.",
     front: "assets/photos/opus-cutout.png",
     back: "assets/trimmed/opus-back.png?v=2",
     model: "assets/models/opus.glb",
@@ -81,7 +81,7 @@ const PRODUCTS = [
   },
   {
     id: "verse",
-    name: "The Verse",
+    name: "The Motif",
     type: "Vertical Bifold",
     subtitle: "Two-tone vertical bifold",
     materials: "Glazed Italian Buttero shell, natural veg-tan interior, hand saddle-stitched",
@@ -90,7 +90,7 @@ const PRODUCTS = [
     capacity: "6–8 cards + folded cash",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
-    story: "A single verse of a longer song — a slim vertical bifold with stepped, chamfered card pockets set into a tan interior.",
+    story: "A familiar theme, played our way — a slim vertical bifold with stepped, chamfered card pockets set into a tan interior.",
     front: "assets/trimmed/verse-front.png?v=2",
     back: "assets/trimmed/verse-back.png?v=2",
     isRender: true,
@@ -99,7 +99,7 @@ const PRODUCTS = [
   },
   {
     id: "belt",
-    name: "The Measure",
+    name: "The Segno",
     type: "Belt",
     subtitle: "Custom waist size · Made to order",
     materials: "Heavy full-grain veg-tan strap, solid hardware",
@@ -108,7 +108,7 @@ const PRODUCTS = [
     capacity: "Custom fitted waist size (28″–44″)",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Hardware & Craft Warranty",
-    story: "Cut to your exact waist measurement from thick full-grain vegetable-tanned leather with hand-burnished edges.",
+    story: "Like the sign that sends the music back around, it loops back to its buckle. Cut to your exact waist from thick full-grain vegetable-tanned leather with hand-burnished edges.",
     front: "assets/trimmed/belt-front.png?v=2",
     back: "assets/trimmed/belt-back.png?v=2",
     isRender: true,
@@ -137,7 +137,7 @@ const PRODUCTS = [
   },
   {
     id: "notebook-cover",
-    name: "The Score",
+    name: "The Folio",
     type: "A5 Notebook Cover",
     subtitle: "One-piece cover with tapered sleeves",
     materials: "Full-grain Italian Buttero, waxed linen thread",
@@ -416,12 +416,12 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
    ========================================================= */
 // Extra words people might type for each piece (style, use, construction).
 const SEARCH_TAGS = {
-  unison: "slim minimal minimalist origami stitchless front-pocket cardholder card-holder gift",
-  cadence: "slim minimal origami cardholder card-holder thumb-slot natural light one-stitch gift",
+  unison: "ensemble unison slim minimal minimalist origami stitchless front-pocket cardholder card-holder gift",
+  cadence: "staccato cadence slim minimal origami cardholder card-holder thumb-slot natural light one-stitch gift",
   duet: "two-tone cardholder card-holder slim two-piece stitched gift",
-  opus: "bifold vertical cash bills flagship full-size everyday hand-stitched saddle-stitch",
-  verse: "bifold vertical two-tone slim cash bills stitched saddle-stitch",
-  belt: "belt custom sized fitted buckle hardware gift",
+  opus: "chord opus bifold vertical cash bills flagship full-size everyday hand-stitched saddle-stitch",
+  verse: "motif verse bifold vertical two-tone slim cash bills stitched saddle-stitch",
+  belt: "segno measure belt custom sized fitted buckle hardware gift",
   keychain: "key keys keychain key-loop snap accessory gift",
 };
 const SEARCH_SUGGESTIONS = ["Slim", "No stitching", "10+ cards", "Under $60", "Bifold", "Gift"];
@@ -632,7 +632,7 @@ document.getElementById("detailAddCartBtn").addEventListener("click", () => {
 });
 
 /* =========================================================
-   SCROLL-CRAFT HERO: 60fps Transparent Frame-Sequence Bench-to-Opus
+   SCROLL-CRAFT HERO: 60fps Transparent Frame-Sequence Bench-to-Chord (the Opus model)
    ========================================================= */
 (function initCraftHero() {
   const hero = document.getElementById("craftHero");
@@ -661,7 +661,7 @@ document.getElementById("detailAddCartBtn").addEventListener("click", () => {
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // the animation itself is not clickable; only the "Inspect The Opus" button opens the piece
+  // the animation itself is not clickable; only a button would open the piece (The Chord)
   if (ctaBtn) ctaBtn.addEventListener("click", () => openProductDetail("opus"));
 
   function clamp01(v) {
