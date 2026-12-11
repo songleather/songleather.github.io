@@ -1292,16 +1292,14 @@ a {
   opacity: 0;
 }
 
-/* Open / closed toggle: a small bare icon beside the product name, level with it.
+/* Open / closed toggle: a small bare icon at the model's top right, raised level with the
+   product name (app.js sets --fold-top from the name's position).
    Shows an open book while closed (tap to open) and a closed wallet while open. */
-.detail-title-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
 .detail-fold-btn {
-  flex: none;
+  position: absolute;
+  top: var(--fold-top, 10px);
+  right: 10px;
+  z-index: 2;
   width: 28px;
   height: 28px;
   display: grid;

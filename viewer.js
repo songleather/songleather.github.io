@@ -389,7 +389,7 @@ function load(url) {
   return cache.get(url);
 }
 
-async function show(container, url, { onReady, onFoldable, onError, leather, openUrl, viewYaw = 0, photo, photoYaw = 0 } = {}) {
+async function show(container, url, { onReady, onFoldable, onError, leather, openUrl, viewYaw = 0, photo, photoYaw = 0, flip = false } = {}) {
   if (!renderer) init();
   const token = ++loadToken;
   host = container;
@@ -402,6 +402,7 @@ async function show(container, url, { onReady, onFoldable, onError, leather, ope
     const gltf = await load(url);
     if (token !== loadToken) return;
     model = prepare(gltf, leather);
+    if (flip) model.rotation.y = Math.PI; // the model was built facing away
     scene.add(model);
     unfold = unfoldTarget = 0;
     applyUnfold(0);
@@ -425,6 +426,7 @@ async function show(container, url, { onReady, onFoldable, onError, leather, ope
       variants.open = load(openUrl).then((g) => {
         if (token !== loadToken) return null;
         const m = prepare(g, leather, true);
+        if (flip) m.rotation.y = Math.PI;
         const fit = measure(m);
         m.position.copy(fit.center).negate();
         return (variants.open = { model: m, fit });

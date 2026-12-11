@@ -21,6 +21,7 @@ const PREVIEW_LEATHER = (() => {
   return v && LEATHER_VERSIONS[v] ? v : null;
 })();
 
+
 const PRODUCTS = [
   {
     id: "unison",
@@ -41,6 +42,7 @@ const PRODUCTS = [
     modelOpen: "assets/models/unison-open.glb", // both parts laid flat
     viewYaw: 24, // the tucked tab and slit only read at an angle
     photoYaw: 24, // opens at that angle too
+    flip: true, // the model was built with its back toward the camera
     stripeUrl: null,
   },
   {
@@ -50,15 +52,16 @@ const PRODUCTS = [
     subtitle: "One-stitch origami wallet",
     materials: "Full-grain Italian Buttero, waxed linen thread",
     section: "wallets",
-    turn: { frames: 8, w: 267, h: 388, mmPerPx: 0.264 }, // Blender turntable (assets/turn/cadence)
+    turn: { frames: 8, w: 266, h: 388, mmPerPx: 0.264 }, // Blender turntable (assets/turn/cadence)
     price: 55,
     capacity: "4–7 cards + quick thumb slot",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "One short, crisp note — an origami fold anchored by a single hand-stitched seam.",
-    front: "assets/trimmed/cadence-back.png?v=3", // the diagonal-pocket side is the front
+    front: "assets/trimmed/cadence-front.png?v=4", // thumb-slot side, as the card and the 3D view show it
     back: "assets/photos/cadence-cutout.png", // hover: the real photo of the thumb-slot side
     model: "assets/models/cadence.glb",
+    leather: "cognac", // modelled in natural; shown in cognac like the rest
     stripeUrl: null,
   },
   {
@@ -148,7 +151,7 @@ const PRODUCTS = [
     subtitle: "Everyday carry key loop",
     materials: "Italian Buttero, chap snap & Line 24 snap",
     section: "small-goods",
-    turn: { frames: 8, w: 210, h: 574, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/keychain)
+    turn: { frames: 8, w: 194, h: 574, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/keychain)
     leather: "cognac", // cognac in the 3D viewer, nickel hardware, matching its card
     price: 25,
     capacity: "Chap snap hook + 32 mm split ring",
@@ -188,7 +191,7 @@ const PRODUCTS = [
     subtitle: "Set of four leather coasters",
     materials: "Thick 8–10 oz full-grain veg-tan, water-resistant top coat",
     section: "small-goods",
-    turn: { frames: 8, w: 574, h: 570, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/quartet)
+    turn: { frames: 8, w: 538, h: 570, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/quartet)
     leather: "cognac", // cognac in the 3D viewer, nickel hardware, matching its card
     displayScale: 0.62, // shown smaller, closer to its real size beside the keychain
     price: 40,
@@ -209,7 +212,7 @@ const PRODUCTS = [
     subtitle: "Folded key fob",
     materials: "Full-grain veg-tan, solid brass rivet & split ring",
     section: "small-goods",
-    turn: { frames: 8, w: 187, h: 591, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/note)
+    turn: { frames: 8, w: 186, h: 591, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/note)
     leather: "cognac", // cognac in the 3D viewer, nickel hardware, matching its card
     displayScale: 0.72, // shown smaller, closer to its real size beside the keychain
     price: 15,
@@ -615,17 +618,32 @@ function showDetailModel(p) {
     window.SLViewer.show(detailViewer, p.model, {
       leather: PREVIEW_LEATHER || p.leather, // wallets: as modelled (cognac)
       photo: detailFallback,
-      photoYaw: p.photoYaw, // a product whose photo shows its back: 180
+      photoYaw: p.photoYaw,
+      flip: p.flip,
       openUrl: p.modelOpen,
       viewYaw: p.viewYaw,
       onReady: () => currentDetailId === p.id && detailViewer.classList.add("is-3d"),
       onFoldable: (foldable) => {
-        if (currentDetailId === p.id) detailFoldBtn.hidden = !foldable;
+        if (currentDetailId !== p.id) return;
+        detailFoldBtn.hidden = !foldable;
+        placeFoldButton();
       },
     });
   if (window.SLViewer) start();
   else window.addEventListener("slviewer-ready", start, { once: true });
 }
+
+// The toggle sits at the viewer's top right, raised level with the product name when the
+// name sits beside the viewer (two columns); stacked on a phone it keeps the corner.
+function placeFoldButton() {
+  const title = document.getElementById("detailTitle");
+  const v = detailViewer.getBoundingClientRect();
+  const t = title.getBoundingClientRect();
+  const besides = t.left >= v.right - 1;
+  const top = besides ? t.top + t.height / 2 - v.top - detailFoldBtn.offsetHeight / 2 : 10;
+  detailFoldBtn.style.setProperty("--fold-top", `${Math.round(top)}px`);
+}
+window.addEventListener("resize", () => !detailFoldBtn.hidden && placeFoldButton());
 
 // Icon toggle, top right of the viewer: open book = show it opened, closed wallet = close it.
 function setFoldButton() {
@@ -960,7 +978,7 @@ function renderSectionGrid(containerId, sectionName) {
 
 /* ---------- Turntable cards: Blender frames of the real model, so the leather keeps its
    thickness as it turns (a flat photo tilted in CSS looks paper-thin) ---------- */
-const TURN_V = 5;
+const TURN_V = 6;
 function turnFrame(p, i) {
   return `assets/turn/${p.id}/f${String(i).padStart(2, "0")}.webp?v=${TURN_V}`;
 }
