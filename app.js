@@ -14,15 +14,15 @@ const PRODUCTS = [
     subtitle: "No-stitch origami wallet",
     materials: "Full-grain Italian Buttero veg-tan",
     section: "wallets",
-    turn: { frames: 8, w: 249, h: 376, mmPerPx: 0.264 }, // Blender turntable (assets/turn/unison), from the Fusion two-part build
+    turn: { frames: 8, w: 248, h: 377, mmPerPx: 0.264 }, // Blender turntable (assets/turn/unison), from the Fusion two-part build
     price: 45,
     capacity: "4–6 cards + folded bills",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Craft Guarantee",
     story: "Every part playing together — an outer sleeve and an inner wrap of vegetable-tanned leather, their folds locking into each other with zero thread.",
     front: "assets/photos/unison-cutout.png",
-    back: "assets/trimmed/unison-back.png?v=3",
-    model: "assets/models/unison.glb?v=2",
+    back: "assets/trimmed/unison-back.png?v=4",
+    model: "assets/models/unison.glb?v=3",
     modelOpen: "assets/models/unison-open.glb", // both parts laid flat
     viewYaw: 24, // the tucked tab and slit only read at an angle
     stripeUrl: null,
@@ -941,7 +941,7 @@ function renderSectionGrid(containerId, sectionName) {
 
 /* ---------- Turntable cards: Blender frames of the real model, so the leather keeps its
    thickness as it turns (a flat photo tilted in CSS looks paper-thin) ---------- */
-const TURN_V = 3;
+const TURN_V = 4;
 function turnFrame(p, i) {
   return `assets/turn/${p.id}/f${String(i).padStart(2, "0")}.webp?v=${TURN_V}`;
 }
