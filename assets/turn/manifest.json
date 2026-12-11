@@ -9,11 +9,11 @@
  },
  "cadence": {
   "frames": 8,
-  "w": 266,
-  "h": 388,
+  "w": 257,
+  "h": 383,
   "mmPerPx": 0.264,
-  "restW": 246,
-  "restH": 368
+  "restW": 237,
+  "restH": 363
  },
  "opus": {
   "frames": 8,
@@ -73,10 +73,10 @@
  },
  "unison": {
   "frames": 8,
-  "w": 248,
-  "h": 377,
+  "w": 244,
+  "h": 370,
   "mmPerPx": 0.264,
-  "restW": 228,
-  "restH": 357
+  "restW": 224,
+  "restH": 350
  }
 }

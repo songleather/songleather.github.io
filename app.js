@@ -30,18 +30,17 @@ const PRODUCTS = [
     subtitle: "No-stitch origami wallet",
     materials: "Full-grain Italian Buttero veg-tan",
     section: "wallets",
-    turn: { frames: 8, w: 248, h: 377, mmPerPx: 0.264 }, // Blender turntable (assets/turn/unison), from the Fusion two-part build
+    turn: { frames: 8, w: 244, h: 370, mmPerPx: 0.264 }, // Blender turntable (assets/turn/unison), from its back pose
     price: 45,
     capacity: "4–6 cards + folded bills",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Craft Guarantee",
     story: "Every part playing together — an outer sleeve and an inner wrap of vegetable-tanned leather, their folds locking into each other with zero thread.",
-    front: "assets/photos/unison-cutout.png",
-    back: "assets/trimmed/unison-back.png?v=4",
+    front: "assets/trimmed/unison-back.png?v=5", // the plain side, as the card and the 3D view show it
+    back: "assets/trimmed/unison-front.png?v=5",
     model: "assets/models/unison.glb?v=3",
     modelOpen: "assets/models/unison-open.glb", // both parts laid flat
     viewYaw: 24, // the tucked tab and slit only read at an angle
-    photoYaw: 24, // opens at that angle too
     flip: true, // the model was built with its back toward the camera
     stripeUrl: null,
   },
@@ -52,16 +51,17 @@ const PRODUCTS = [
     subtitle: "One-stitch origami wallet",
     materials: "Full-grain Italian Buttero, waxed linen thread",
     section: "wallets",
-    turn: { frames: 8, w: 266, h: 388, mmPerPx: 0.264 }, // Blender turntable (assets/turn/cadence)
+    turn: { frames: 8, w: 257, h: 383, mmPerPx: 0.264 }, // Blender turntable (assets/turn/cadence), from its back pose
     price: 55,
     capacity: "4–7 cards + quick thumb slot",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "One short, crisp note — an origami fold anchored by a single hand-stitched seam.",
-    front: "assets/trimmed/cadence-front.png?v=4", // thumb-slot side, as the card and the 3D view show it
+    front: "assets/trimmed/cadence-back.png?v=5", // diagonal-pocket side, as the card and the 3D view show it
     back: "assets/photos/cadence-cutout.png", // hover: the real photo of the thumb-slot side
     model: "assets/models/cadence.glb",
     leather: "cognac", // modelled in natural; shown in cognac like the rest
+    flip: true, // diagonal-pocket side forward
     stripeUrl: null,
   },
   {
@@ -978,7 +978,7 @@ function renderSectionGrid(containerId, sectionName) {
 
 /* ---------- Turntable cards: Blender frames of the real model, so the leather keeps its
    thickness as it turns (a flat photo tilted in CSS looks paper-thin) ---------- */
-const TURN_V = 6;
+const TURN_V = 7;
 function turnFrame(p, i) {
   return `assets/turn/${p.id}/f${String(i).padStart(2, "0")}.webp?v=${TURN_V}`;
 }
