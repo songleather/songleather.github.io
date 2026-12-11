@@ -39,7 +39,7 @@ const PRODUCTS = [
     front: "assets/trimmed/unison-back.png?v=5", // the plain side, as the card and the 3D view show it
     back: "assets/trimmed/unison-front.png?v=5",
     model: "assets/models/unison.glb?v=3",
-    modelOpen: "assets/models/unison-open.glb", // both parts laid flat
+    modelOpen: "assets/models/unison-open.glb?v=2", // the top flap lifted 170 degrees
     viewYaw: 24, // the tucked tab and slit only read at an angle
     flip: true, // the model was built with its back toward the camera
     stripeUrl: null,
@@ -51,15 +51,15 @@ const PRODUCTS = [
     subtitle: "One-stitch origami wallet",
     materials: "Full-grain Italian Buttero, waxed linen thread",
     section: "wallets",
-    turn: { frames: 8, w: 257, h: 383, mmPerPx: 0.264 }, // Blender turntable (assets/turn/cadence), from its back pose
+    turn: { frames: 8, w: 263, h: 383, mmPerPx: 0.264 }, // Blender turntable (assets/turn/cadence), from its back pose
     price: 55,
     capacity: "4–7 cards + quick thumb slot",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "One short, crisp note — an origami fold anchored by a single hand-stitched seam.",
-    front: "assets/trimmed/cadence-back.png?v=5", // diagonal-pocket side, as the card and the 3D view show it
+    front: "assets/trimmed/cadence-back.png?v=6", // diagonal-pocket side, as the card and the 3D view show it
     back: "assets/photos/cadence-cutout.png", // hover: the real photo of the thumb-slot side
-    model: "assets/models/cadence.glb",
+    model: "assets/models/cadence.glb?v=2",
     leather: "cognac", // modelled in natural; shown in cognac like the rest
     flip: true, // diagonal-pocket side forward
     stripeUrl: null,
@@ -91,17 +91,17 @@ const PRODUCTS = [
     subtitle: "Slim vertical bifold",
     materials: "Full-grain Italian Buttero, hand saddle-stitched",
     section: "wallets-2",
-    turn: { frames: 8, w: 291, h: 380, mmPerPx: 0.264 }, // Blender turntable (assets/turn/verse)
+    turn: { frames: 8, w: 275, h: 371, mmPerPx: 0.264 }, // Blender turntable (assets/turn/verse)
     price: 120,
     capacity: "6–8 cards + folded cash",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "A familiar theme, played our way — a slim vertical bifold with stepped, chamfered card pockets, in one tone of Buttero inside and out.",
-    front: "assets/trimmed/verse-front.png?v=3",
-    back: "assets/trimmed/verse-back.png?v=3",
+    front: "assets/trimmed/verse-front.png?v=4",
+    back: "assets/trimmed/verse-back.png?v=4",
     isRender: true,
     model: "assets/models/verse.glb?v=2",
-    modelOpen: "assets/models/verse-open.glb",
+    modelOpen: "assets/models/verse-open.glb?v=2",
     stripeUrl: null,
   },
   {
@@ -978,7 +978,7 @@ function renderSectionGrid(containerId, sectionName) {
 
 /* ---------- Turntable cards: Blender frames of the real model, so the leather keeps its
    thickness as it turns (a flat photo tilted in CSS looks paper-thin) ---------- */
-const TURN_V = 7;
+const TURN_V = 8;
 function turnFrame(p, i) {
   return `assets/turn/${p.id}/f${String(i).padStart(2, "0")}.webp?v=${TURN_V}`;
 }

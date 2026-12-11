@@ -9,10 +9,10 @@
  },
  "cadence": {
   "frames": 8,
-  "w": 257,
+  "w": 263,
   "h": 383,
   "mmPerPx": 0.264,
-  "restW": 237,
+  "restW": 243,
   "restH": 363
  },
  "opus": {
@@ -25,11 +25,11 @@
  },
  "verse": {
   "frames": 8,
-  "w": 291,
-  "h": 380,
+  "w": 275,
+  "h": 371,
   "mmPerPx": 0.264,
-  "restW": 271,
-  "restH": 360
+  "restW": 255,
+  "restH": 351
  },
  "belt": {
   "frames": 8,
