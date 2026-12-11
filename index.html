@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Fraunces:ital,opsz,SOFT,wght@0,9..144,60,400..600;1,9..144,60,400..500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=21" />
+  <link rel="stylesheet" href="styles.css?v=23" />
 </head>
 <body>
   <!-- =========================================================
@@ -199,12 +199,14 @@
       <div class="detail-media">
         <div class="detail-viewer" id="detailViewer" aria-label="3D view of the product: drag to turn it, scroll or pinch to zoom">
           <img class="detail-fallback" id="detailFallback" alt="" />
-          <button class="detail-fold-btn" id="detailFoldBtn" type="button" aria-pressed="false" aria-label="Show it opened" title="Show it opened" hidden><svg class="fold-icon fold-icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.2 5.2 7.4 4.8 3.5 5v12.6c3.9-.2 6.7.2 8.5 1.4 1.8-1.2 4.6-1.6 8.5-1.4V5c-3.9-.2-6.7.2-8.5 1.5Z"/><path d="M12 6.5V19"/></svg><svg class="fold-icon fold-icon-close" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="1.6"/><path d="M8.6 3.5v17"/></svg></button>
         </div>
       </div>
 
       <div class="detail-info">
-        <h3 class="detail-title" id="detailTitle">The Ensemble</h3>
+        <div class="detail-title-row">
+          <h3 class="detail-title" id="detailTitle">The Ensemble</h3>
+          <button class="detail-fold-btn" id="detailFoldBtn" type="button" aria-pressed="false" aria-label="Show it opened" title="Show it opened" hidden><svg class="fold-icon fold-icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.2 5.2 7.4 4.8 3.5 5v12.6c3.9-.2 6.7.2 8.5 1.4 1.8-1.2 4.6-1.6 8.5-1.4V5c-3.9-.2-6.7.2-8.5 1.5Z"/><path d="M12 6.5V19"/></svg><svg class="fold-icon fold-icon-close" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="1.6"/><path d="M8.6 3.5v17"/></svg></button>
+        </div>
         <p class="detail-price" id="detailPrice">$45.00 USD</p>
         <p class="detail-story" id="detailStory"></p>
 
@@ -327,7 +329,7 @@
       }
     }
   </script>
-  <script type="module" src="viewer.js?v=12"></script>
-  <script src="app.js?v=27"></script>
+  <script type="module" src="viewer.js?v=15"></script>
+  <script src="app.js?v=30"></script>
 </body>
 </html>

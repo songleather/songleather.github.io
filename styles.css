@@ -1276,6 +1276,10 @@ a {
 
 /* Product photo shown until the 3D model has loaded (and if it can't) */
 .detail-fallback {
+  /* out of the flow, so a tall photo (The Key) cannot stretch the viewer box */
+  position: absolute;
+  inset: 0;
+  margin: auto;
   max-width: 88%;
   max-height: 88%;
   object-fit: contain;
@@ -1288,24 +1292,26 @@ a {
   opacity: 0;
 }
 
-/* Open / closed toggle: a small icon button in the viewer's top right corner.
+/* Open / closed toggle: a small bare icon beside the product name, level with it.
    Shows an open book while closed (tap to open) and a closed wallet while open. */
+.detail-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .detail-fold-btn {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
-  width: 40px;
-  height: 40px;
+  flex: none;
+  width: 28px;
+  height: 28px;
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: rgba(251, 247, 239, 0.88);
+  border: 0;
+  background: none;
   color: var(--ink);
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .detail-fold-btn[hidden] {
@@ -1313,7 +1319,6 @@ a {
 }
 
 .detail-fold-btn:hover {
-  border-color: var(--border-strong);
   color: var(--accent);
 }
 
@@ -1323,8 +1328,8 @@ a {
 }
 
 .fold-icon {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;

@@ -34,6 +34,31 @@ const LEATHERS = {
   // with the natural Buttero grain for the bump (that photo is too coarse for grain)
   vegtan: { tile: [243.8, 162.5], mean: "#dbad87", height: "natural" },
 };
+// Leather versions a product can be shown in (opts.leather). Each wears a photographed grain;
+// a tint is the leather's colour, read from the supplier's swatch photo
+// (assets/textures/swatches/<name>-buttero.webp) with the photo's shadow and glare allowed for.
+// Hardware follows the leather: brass on natural, nickel (silver) on darker leathers.
+const FINISHES = {
+  cognac: { kind: "cognac", metal: "nickel" }, // today's shop leather, as photographed
+  whiskey: { kind: "cognac", tint: "#7a4a2a", metal: "nickel" },
+  natural: { kind: "natural", metal: "brass" },
+  black: { kind: "cognac", tint: "#232224", metal: "nickel" },
+  vegtan: { kind: "vegtan", metal: "brass" }, // undyed veg-tan
+};
+const METALS = {
+  brass: { color: "#c9a35a", roughness: 0.38 },
+  nickel: { color: "#d3d4d1", roughness: 0.3 },
+};
+const METAL_NAME = /Hardware|nickel|brass|Chap snap|Bandera|steel|ring|rivet/i;
+
+function metalize(mat, metal) {
+  if (!mat || !metal || mat.userData.leather || !METAL_NAME.test(mat.name || "")) return;
+  const m = METALS[metal];
+  mat.color.set(m.color);
+  mat.metalness = 1;
+  mat.roughness = m.roughness;
+}
+
 const texCache = {};
 
 function leatherSet(kind) {
@@ -113,13 +138,18 @@ function leatherKind(name) {
 function leatherize(mat, override) {
   if (!mat || mat.userData.leather !== undefined) return;
   let lk = leatherKind(mat.name || "");
-  if (lk && override && lk.kind !== "flesh") lk = { kind: override, exact: true };
+  const F = FINISHES[override];
+  if (lk && F && lk.kind !== "flesh") lk = { kind: F.kind, exact: !F.tint, tint: F.tint };
   mat.userData.leather = !!lk;
   if (!lk) return;
   const set = leatherSet(lk.kind);
   // The natural photo is sun-washed, so natural leather is toned to the render plan's
   // natural veg-tan (#D6A678) while keeping its own grain and marks.
-  const target = lk.kind === "natural" && lk.exact ? new THREE.Color("#d6a678") : mat.color;
+  const target = lk.tint
+    ? new THREE.Color(lk.tint)
+    : lk.kind === "natural" && lk.exact
+      ? new THREE.Color("#d6a678")
+      : mat.color;
   if (lk.exact && lk.kind === "cognac") mat.color.setRGB(1, 1, 1);
   // the studio light washes the pale veg-tan out; warm it to match the card renders
   else if (lk.kind === "vegtan") mat.color.setRGB(0.83, 0.6, 0.47);
@@ -173,17 +203,20 @@ function init() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.0;
+  renderer.toneMappingExposure = 0.92;
   renderer.domElement.className = "detail-canvas";
 
   scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  // soft studio light: a gentle environment and a mild key, so the leather keeps its colour
+  // instead of washing out pale where it faces the light
+  scene.environmentIntensity = 0.6;
 
-  const key = new THREE.DirectionalLight(0xfff4e6, 1.5);
+  const key = new THREE.DirectionalLight(0xfff4e6, 1.0);
   key.position.set(-1.2, 1.6, 1.4);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffffff, 0.6);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.4);
   rim.position.set(1.4, 0.6, -1.2);
   scene.add(rim);
 
@@ -254,7 +287,7 @@ function measure(obj) {
   const vfov = THREE.MathUtils.degToRad(camera.fov);
   const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
   const fit = Math.max(size.y / 2 / Math.tan(vfov / 2), size.x / 2 / Math.tan(hfov / 2));
-  return { center: box.getCenter(new THREE.Vector3()), dist: fit * 1.28 + size.z / 2 };
+  return { center: box.getCenter(new THREE.Vector3()), dist: fit * 1.28 + size.z / 2, size };
 }
 
 function fitAt(u) {
@@ -296,6 +329,36 @@ function placeCamera(dist, yaw = 0) {
   controls.update();
 }
 
+// Straight on, at the distance where the model fills the product photo shown while it
+// loaded, so the photo hands over to the 3D view without a jump. The photo is a trimmed
+// render (16 px margin each side) shown with object-fit: contain.
+function placeCameraOnPhoto(fit, photo, yaw = 0) {
+  if (!photo || !photo.naturalWidth || !host) return false;
+  const r = photo.getBoundingClientRect();
+  if (!r.width || !r.height) return false;
+  const k = Math.min(r.width / photo.naturalWidth, r.height / photo.naturalHeight);
+  const w = (photo.naturalWidth - 32) * k;
+  const h = (photo.naturalHeight - 32) * k;
+  const H = host.clientHeight;
+  const t = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+  const s = fit.size;
+  // seen from the side the photo shows: its width across the view, its depth along it
+  const across = Math.abs(Math.cos(THREE.MathUtils.degToRad(yaw))) > 0.5 ? s.x : s.z;
+  const along = across === s.x ? s.z : s.x;
+  const dist = (s.y * H / (2 * t * h) + across * H / (2 * t * w)) / 2 + along / 2;
+  if (!isFinite(dist) || dist <= 0) return false;
+  const a = THREE.MathUtils.degToRad(yaw);
+  camera.position.set(dist * Math.sin(a), 0, dist * Math.cos(a));
+  camera.near = dist / 20;
+  camera.far = dist * 10;
+  camera.updateProjectionMatrix();
+  controls.target.set(0, 0, 0);
+  controls.minDistance = Math.min(dist, fit.dist) * 0.4;
+  controls.maxDistance = Math.max(dist, fit.dist) * 2.4;
+  controls.update();
+  return true;
+}
+
 function loop() {
   rafId = requestAnimationFrame(loop);
   if (!host || !host.isConnected || host.offsetParent === null) return;
@@ -326,7 +389,7 @@ function load(url) {
   return cache.get(url);
 }
 
-async function show(container, url, { onReady, onFoldable, onError, leather, openUrl, viewYaw = 0 } = {}) {
+async function show(container, url, { onReady, onFoldable, onError, leather, openUrl, viewYaw = 0, photo, photoYaw = 0 } = {}) {
   if (!renderer) init();
   const token = ++loadToken;
   host = container;
@@ -356,7 +419,7 @@ async function show(container, url, { onReady, onFoldable, onError, leather, ope
     } else {
       model.position.copy(closed.center).negate();
     }
-    placeCamera(closed.dist, viewYaw);
+    if (!placeCameraOnPhoto(closed, photo, photoYaw)) placeCamera(closed.dist, viewYaw);
     if (openUrl && !foldSteps) {
       variants = { closed: { model, fit: closed } };
       variants.open = load(openUrl).then((g) => {
@@ -383,7 +446,10 @@ function prepare(gltf, leather, second = false) {
   root.traverse((o) => {
     // Cut edges are thin strips seen almost edge-on; their depth is unreliable there,
     // so push them back a little or a hidden edge (e.g. a sleeve behind a panel) bleeds through.
-    if (o.isMesh) leatherize(o.material, leather);
+    if (o.isMesh) {
+      leatherize(o.material, leather);
+      metalize(o.material, FINISHES[leather] && FINISHES[leather].metal);
+    }
     if (o.isMesh && /Edge/.test(o.material.name) && !o.material.polygonOffset) {
       o.material.polygonOffset = true;
       o.material.polygonOffsetFactor = 2;
@@ -433,5 +499,11 @@ function stop() {
   clearModel();
 }
 
-window.SLViewer = { show, setOpen, stop };
+// for checking framing from the console / tests
+function info() {
+  const m = model && measure(model);
+  return m && { size: m.size.toArray(), dist: m.dist, camera: camera.position.length(), fov: camera.fov };
+}
+
+window.SLViewer = { show, setOpen, stop, info };
 window.dispatchEvent(new Event("slviewer-ready"));

@@ -6,6 +6,21 @@
    - Sustainability manifesto, subscribe modal & policy modals
    ========================================================= */
 
+/* Leather versions every product can be made in. The shop shows cognac for now; the others
+   are stored for later and can be previewed with ?leather=whiskey | natural | black on the URL.
+   Hardware follows the leather: brass on natural, nickel (silver) on the darker ones.
+   viewer.js holds each version's colour (FINISHES). */
+const LEATHER_VERSIONS = {
+  cognac: { name: "Cognac", hardware: "nickel" },
+  whiskey: { name: "Whiskey", hardware: "nickel", swatch: "assets/textures/swatches/whiskey-buttero.webp" },
+  natural: { name: "Natural", hardware: "brass", swatch: "assets/textures/swatches/natural-buttero.webp" },
+  black: { name: "Black", hardware: "nickel", swatch: "assets/textures/swatches/black-buttero.webp" },
+};
+const PREVIEW_LEATHER = (() => {
+  const v = new URLSearchParams(location.search).get("leather");
+  return v && LEATHER_VERSIONS[v] ? v : null;
+})();
+
 const PRODUCTS = [
   {
     id: "unison",
@@ -25,6 +40,7 @@ const PRODUCTS = [
     model: "assets/models/unison.glb?v=3",
     modelOpen: "assets/models/unison-open.glb", // both parts laid flat
     viewYaw: 24, // the tucked tab and slit only read at an angle
+    photoYaw: 24, // opens at that angle too
     stripeUrl: null,
   },
   {
@@ -122,6 +138,7 @@ const PRODUCTS = [
     isRender: true,
     isBelt: true,
     model: "assets/models/belt.glb",
+    leather: "cognac",
     stripeUrl: null,
   },
   {
@@ -131,15 +148,15 @@ const PRODUCTS = [
     subtitle: "Everyday carry key loop",
     materials: "Italian Buttero, chap snap & Line 24 snap",
     section: "small-goods",
-    turn: { frames: 8, w: 194, h: 574, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/keychain)
-    leather: "vegtan", // natural (undyed) veg-tan in the 3D viewer, matching its card
+    turn: { frames: 8, w: 210, h: 574, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/keychain)
+    leather: "cognac", // cognac in the 3D viewer, nickel hardware, matching its card
     price: 25,
     capacity: "Chap snap hook + 32 mm split ring",
     turnaround: "Made to order · 1 week",
     warranty: "5-Year Craft Guarantee",
     story: "A clean, pocket-friendly leather key loop with a tucked chap-snap fold and solid split ring, designed to age alongside your wallet and belt.",
-    front: "assets/trimmed/keychain-front.png?v=3",
-    back: "assets/trimmed/keychain-back.png?v=3",
+    front: "assets/trimmed/keychain-front.png?v=4",
+    back: "assets/trimmed/keychain-back.png?v=4",
     isRender: true,
     isSlanted: true,
     model: "assets/models/keychain.glb",
@@ -171,16 +188,16 @@ const PRODUCTS = [
     subtitle: "Set of four leather coasters",
     materials: "Thick 8–10 oz full-grain veg-tan, water-resistant top coat",
     section: "small-goods",
-    turn: { frames: 8, w: 538, h: 570, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/quartet)
-    leather: "vegtan", // natural (undyed) veg-tan in the 3D viewer, matching its card
+    turn: { frames: 8, w: 574, h: 570, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/quartet)
+    leather: "cognac", // cognac in the 3D viewer, nickel hardware, matching its card
     displayScale: 0.62, // shown smaller, closer to its real size beside the keychain
     price: 40,
     capacity: "Four 100 × 100 mm coasters",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Craft Guarantee",
     story: "Four voices, one set. Heavy veg-tan cut square with softly rounded corners, beveled and burnished edges, and a top coat that shrugs off rings.",
-    front: "assets/trimmed/quartet-front.png?v=3",
-    back: "assets/trimmed/quartet-back.png?v=3",
+    front: "assets/trimmed/quartet-front.png?v=4",
+    back: "assets/trimmed/quartet-back.png?v=4",
     isRender: true,
     model: "assets/models/quartet.glb",
     stripeUrl: null,
@@ -192,16 +209,16 @@ const PRODUCTS = [
     subtitle: "Folded key fob",
     materials: "Full-grain veg-tan, solid brass rivet & split ring",
     section: "small-goods",
-    turn: { frames: 8, w: 186, h: 591, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/note)
-    leather: "vegtan", // natural (undyed) veg-tan in the 3D viewer, matching its card
+    turn: { frames: 8, w: 187, h: 591, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/note)
+    leather: "cognac", // cognac in the 3D viewer, nickel hardware, matching its card
     displayScale: 0.72, // shown smaller, closer to its real size beside the keychain
     price: 15,
     capacity: "25 mm brass split ring",
     turnaround: "Made to order · 1 week",
     warranty: "5-Year Craft Guarantee",
     story: "A single note: one folded strap of veg-tan closed with a solid brass rivet around a 25 mm brass ring. Simple, and built to last.",
-    front: "assets/trimmed/note-front.png?v=3",
-    back: "assets/trimmed/note-back.png?v=3",
+    front: "assets/trimmed/note-front.png?v=4",
+    back: "assets/trimmed/note-back.png?v=4",
     isRender: true,
     model: "assets/models/note.glb",
     stripeUrl: null,
@@ -596,7 +613,9 @@ function showDetailModel(p) {
   }
   const start = () =>
     window.SLViewer.show(detailViewer, p.model, {
-      leather: p.leather,
+      leather: PREVIEW_LEATHER || p.leather, // wallets: as modelled (cognac)
+      photo: detailFallback,
+      photoYaw: p.photoYaw, // a product whose photo shows its back: 180
       openUrl: p.modelOpen,
       viewYaw: p.viewYaw,
       onReady: () => currentDetailId === p.id && detailViewer.classList.add("is-3d"),
@@ -941,7 +960,7 @@ function renderSectionGrid(containerId, sectionName) {
 
 /* ---------- Turntable cards: Blender frames of the real model, so the leather keeps its
    thickness as it turns (a flat photo tilted in CSS looks paper-thin) ---------- */
-const TURN_V = 4;
+const TURN_V = 5;
 function turnFrame(p, i) {
   return `assets/turn/${p.id}/f${String(i).padStart(2, "0")}.webp?v=${TURN_V}`;
 }
