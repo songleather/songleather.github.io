@@ -59,7 +59,7 @@
 - [ ] **Real-Photo-to-3D Capture Plan:**
   - Shoot **4–6 straight-on photos per piece** on matte white/cream paper next to an overcast window (Front, Back, Open Interior, 1 close-up Buttero grain + stitch macro, 1 edge/thickness shot)
   - Swap remaining render placeholders (*The Duet*, *Basic Veg-Tan Belt*, *Leather Keychain*) with 100% real isolated photo cutouts
-  - Project real Buttero photo textures onto existing Fusion `.f3d` CAD meshes in Blender (real grain + micro-bump + exact CAD geometry) and export lightweight Draco-compressed **`.glb`** files (< 2 MB each)
+  - Project real Buttero photo textures onto the products' CAD meshes (SolidCraft designs, `designs/leather-goods/*/*/solidcraft/*-solidcraft.glb`) in Blender (real grain + micro-bump + exact CAD geometry) and export lightweight Draco-compressed **`.glb`** files (< 2 MB each)
   - Drop `.glb` models into the Quick-View modal via `<model-viewer>` for true 360° real-leather spinning
 - [ ] Add dedicated **Shell Cordovan Editions ($225+)** page
 - [ ] Expand catalog with **Simple Notebook Covers**, **Valet Trays**, and **Keychain Add-Ons**
@@ -86,3 +86,8 @@
 - The keychain has the chap-snap return tucked beneath the ring flap, with the 14.29 mm Line 24 cap facing outward. The cap and post, socket, and stud with rear eyelet are three separate installed parts. The raised 31.75 mm split ring clears the leather in the Blender mesh. [Tandy Chap Snap](https://tandyleather.com/products/chap-snaps) · [Tandy Line 24 snaps](https://tandyleather.com/products/1263-045-line-24-snaps-nickel-free)
 
 All four updated hero pairs align at 0 px horizontal and vertical offset. The saved Fusion buckle models are reconstructions from supplier references. The keychain fold and snap fit were checked in Blender.
+
+### CAD source (2026-12-10)
+
+Song Leather's CAD moved from Fusion 360 to SolidCraft. Each product's design is now in `designs/leather-goods/<type>/<model>/solidcraft/` in the parent repo. The website's models and turntables are unchanged: they were already built from the same geometry. Each converted design matches Fusion, and the Key (145 mm strap) and Folio match the templates and the models shown here. The buckle hardware models mentioned above are still the earlier Fusion reconstructions, carried into the belts' SolidCraft designs as plain solids.
+
