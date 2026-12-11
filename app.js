@@ -57,9 +57,9 @@ const PRODUCTS = [
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "One short, crisp note — an origami fold anchored by a single hand-stitched seam.",
-    front: "assets/trimmed/cadence-back.png?v=6", // diagonal-pocket side, as the card and the 3D view show it
+    front: "assets/trimmed/cadence-back.png?v=7", // diagonal-pocket side, as the card and the 3D view show it
     back: "assets/photos/cadence-cutout.png", // hover: the real photo of the thumb-slot side
-    model: "assets/models/cadence.glb?v=2",
+    model: "assets/models/cadence.glb?v=3",
     leather: "cognac", // modelled in natural; shown in cognac like the rest
     flip: true, // diagonal-pocket side forward
     stripeUrl: null,
@@ -118,7 +118,7 @@ const PRODUCTS = [
     warranty: "5-Year Stitch Warranty",
     story: "Many notes struck as one — our flagship vertical bifold, hand-stitched to order with full everyday capacity.",
     front: "assets/photos/opus-cutout.png",
-    back: "assets/trimmed/opus-back.png?v=2",
+    back: "assets/trimmed/opus-back.png?v=3",
     model: "assets/models/opus.glb?v=2",
     modelOpen: "assets/models/opus-open.glb",
     stripeUrl: null,
@@ -978,7 +978,7 @@ function renderSectionGrid(containerId, sectionName) {
 
 /* ---------- Turntable cards: Blender frames of the real model, so the leather keeps its
    thickness as it turns (a flat photo tilted in CSS looks paper-thin) ---------- */
-const TURN_V = 8;
+const TURN_V = 9;
 function turnFrame(p, i) {
   return `assets/turn/${p.id}/f${String(i).padStart(2, "0")}.webp?v=${TURN_V}`;
 }
