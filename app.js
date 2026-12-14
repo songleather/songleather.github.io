@@ -117,14 +117,14 @@ const PRODUCTS = [
     subtitle: "Custom waist size · Made to order",
     materials: "Heavy full-grain veg-tan strap, solid hardware",
     section: "belts-small",
-    turn: { frames: 8, w: 458, h: 489, mmPerPx: 0.3626666666666667 }, // Blender turntable (assets/turn/belt)
+    turn: { frames: 8, w: 537, h: 368, mmPerPx: 0.36267, lx: 58, ly: 12, lw: 420, lh: 319 }, // Blender turntable (assets/turn/belt), lying flat, buckle forward; baked overhead shadow, l*: leather box
     price: 75,
     capacity: "Custom fitted waist size (28″–44″)",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Hardware & Craft Warranty",
     story: "Like the sign that sends the music back around, it loops back to its buckle. Cut to your exact waist from thick full-grain vegetable-tanned leather with hand-burnished edges.",
-    front: "assets/trimmed/belt-front.png?v=13",
-    back: "assets/trimmed/belt-back.png?v=13",
+    front: "assets/trimmed/belt-front.png?v=17",
+    back: "assets/trimmed/belt-back.png?v=17",
     isRender: true,
     isBelt: true,
     photoYaw: -28,
@@ -161,17 +161,17 @@ const PRODUCTS = [
     subtitle: "One-piece cover with tapered sleeves",
     materials: "Full-grain Italian Buttero, waxed linen thread",
     section: "belts-small",
-    turn: { frames: 8, w: 370, h: 597, mmPerPx: 0.400000 }, // Blender turntable (assets/turn/notebook-cover)
+    turn: { frames: 8, w: 575, h: 630, mmPerPx: 0.41333, lx: 121, ly: 11, lw: 336, lh: 557 }, // Blender turntable (assets/turn/notebook-cover), closed with the notebook pressing through; baked overhead shadow, l*: leather box
     price: 85,
     capacity: "A5 pages (148 × 210 mm) with 202 mm insert covers",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "Cut from a single piece of Buttero. Tapered sleeves fold inside to hold your notebook, hand-stitched along the top and bottom, made to carry your sketches and notes for years.",
-    loaded: "assets/trimmed/notebook-cover-loaded.png?v=15",
-    closedLoaded: "assets/trimmed/notebook-cover-closed-loaded.png?v=15",
+    loaded: "assets/trimmed/notebook-cover-loaded.png?v=17",
+    closedLoaded: "assets/trimmed/notebook-cover-closed-loaded.png?v=17",
     modelLoaded: "assets/models/notebook-cover-loaded.glb?v=15",
-    front: "assets/trimmed/notebook-cover-front.png?v=13",
-    back: "assets/trimmed/notebook-cover-back.png?v=13",
+    front: "assets/trimmed/notebook-cover-front.png?v=17",
+    back: "assets/trimmed/notebook-cover-back.png?v=17",
     isRender: true,
     photoYaw: 6,
     model: "assets/models/notebook-cover.glb?v=13",
@@ -1075,7 +1075,7 @@ function renderSectionGrid(containerId, sectionName) {
 
 /* ---------- Turntable cards: Blender frames of the real model, so the leather keeps its
    thickness as it turns (a flat photo tilted in CSS looks paper-thin) ---------- */
-const TURN_V = 15;
+const TURN_V = 16;
 function turnFrame(p, i) {
   return "assets/turn/"+p.id+"/f"+String(i).padStart(2,"0")+".webp?v="+TURN_V;
 }
