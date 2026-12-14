@@ -695,6 +695,17 @@ a {
   max-width: 1080px;
 }
 
+/* The craft line leads into The Segno & The Folio; the pillars follow them. */
+.craft-interlude-lead {
+  padding-bottom: 8px;
+}
+.craft-interlude-pillars {
+  padding-top: 24px;
+}
+.craft-interlude-pillars .craft-pillars {
+  margin-top: 0;
+}
+
 .craft-pillars {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
