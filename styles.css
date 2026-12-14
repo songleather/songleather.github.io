@@ -381,7 +381,7 @@ a {
   max-width: 1380px;
   margin: 0 auto;
   padding: 18px 36px 36px;
-  scroll-margin-top: 84px;
+  scroll-margin-top: 54px;
 }
 
 .wallets-section {
@@ -1292,57 +1292,42 @@ a {
   opacity: 0;
 }
 
-/* Open / closed toggle: a small bare icon at the model's top right, raised level with the
-   product name (app.js sets --fold-top from the name's position).
-   Shows an open book while closed (tap to open) and a closed wallet while open. */
-.detail-fold-btn {
+
+.view-tools {
   position: absolute;
-  top: var(--fold-top, 10px);
-  right: 10px;
+  right: 2px;
+  top: -18px;
   z-index: 2;
-  width: 28px;
-  height: 28px;
+  display: flex;
+  gap: 1px;
+}
+.view-tool {
   display: grid;
   place-items: center;
+  width: 40px;
+  height: 40px;
   padding: 0;
-  border: 0;
-  background: none;
   color: var(--ink);
+  border: 0;
+  background: transparent;
   cursor: pointer;
-  transition: color 0.2s ease;
+  border-radius: 50%;
+  touch-action: manipulation;
 }
-
-.detail-fold-btn[hidden] {
-  display: none;
-}
-
-.detail-fold-btn:hover {
-  color: var(--accent);
-}
-
-.detail-fold-btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.fold-icon {
-  width: 18px;
-  height: 18px;
-  fill: none;
+.view-tool[hidden] { display: none; }
+.view-tool svg {
+  width: 19px;
+  height: 19px;
   stroke: currentColor;
   stroke-width: 1.5;
+  fill: none;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-
-.detail-fold-btn .fold-icon-close,
-.detail-fold-btn[aria-pressed="true"] .fold-icon-open {
-  display: none;
-}
-
-.detail-fold-btn[aria-pressed="true"] .fold-icon-close {
-  display: block;
-}
+.view-tool:hover, .view-tool[aria-pressed=true] { color: var(--accent); }
+.view-tool:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+#coastersBtn[aria-pressed=true] svg:first-child,
+#coastersBtn[aria-pressed=false] svg:last-child { display:none; }
 
 /* Right side — unified Cormorant Garamond serif */
 .detail-title {
@@ -1363,7 +1348,7 @@ a {
 .detail-story {
   margin: 0 0 20px;
   font-family: var(--font-serif);
-  font-size: 1.06rem;
+  font-size: 0.95rem;
   line-height: 1.62;
   color: var(--ink-soft);
 }
@@ -1375,13 +1360,6 @@ a {
   margin-bottom: 22px;
 }
 
-.features-heading {
-  margin: 0 0 10px;
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--ink);
-}
 
 .detail-specs {
   list-style: none;
@@ -1395,6 +1373,7 @@ a {
 }
 
 .detail-specs li {
+  align-items: baseline;
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -1405,6 +1384,8 @@ a {
 }
 
 .detail-specs span:last-child {
+  font-size: 78%;
+  line-height: 1.4;
   text-align: right;
   color: var(--ink);
 }
@@ -1600,11 +1581,8 @@ a {
     grid-template-columns: 1fr;
     padding: 28px 22px;
   }
-  /* the sheet's close button sits over the viewer's corner here: drop the toggle below it */
-  .detail-fold-btn {
-    top: 34px;
-    right: 4px;
-  }
+  .view-tools { top: -18px; right: 34px; }
+  .view-tool { width: 44px; height: 44px; }
 }
 
 @media (max-width: 480px) {
@@ -1624,4 +1602,25 @@ a {
   .nav-link-btn {
     letter-spacing: 0.06em;
   }
+}
+
+.detail-close{z-index:4}
+@media(max-width:760px){.craft-thread-rail{top:74px;width:100px}.craft-stage{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){
+ .craft-hero{height:100svh}
+ .craft-hero-sticky{height:100svh}
+ .craft-thread-rail{display:none}
+ .craft-canvas-btn.is-settled:hover .craft-canvas{transform:none}
+}
+
+.hg-media-wrap { border: 0; background: transparent; padding: 0; }
+.hg-media-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.detail-viewer:not(.is-3d) { cursor: default; touch-action: pan-y; }
+.detail-viewer:not(.is-3d) .detail-canvas { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

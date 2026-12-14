@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='none' stroke='%23803c20' stroke-width='3' d='M2 10L18 18L34 10V26L18 18L2 26V10Z'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets/hero-opus-fine/frame_000.webp?v=15" media="(prefers-reduced-motion: no-preference)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/hero-opus-fine/frame_159.webp?v=15" media="(prefers-reduced-motion: reduce)" fetchpriority="high">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Song Leather — Handcrafted Italian Buttero Leather Goods</title>
@@ -8,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Fraunces:ital,opsz,SOFT,wght@0,9..144,60,400..600;1,9..144,60,400..500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=24" />
+  <link rel="stylesheet" href="styles.css?v=30" />
 </head>
 <body>
   <!-- =========================================================
@@ -41,10 +45,7 @@
       <h1 class="sr-only">Song Leather — The Chord, a handcrafted Italian Buttero vertical bifold</h1>
       <div class="craft-hero-sticky">
         <div class="craft-stage" id="craftStage">
-          <button
-            class="craft-canvas-btn"
-            id="craftVisual"
-            type="button"
+          <div class="craft-canvas-btn" id="craftVisual" role="img"
             aria-label="The Chord vertical bifold being handcrafted"
           >
             <canvas
@@ -53,7 +54,7 @@
               width="1920"
               height="1000"
             ></canvas>
-          </button>
+          </div>
 
         </div>
 
@@ -192,14 +193,25 @@
   </div>
 
   <!-- Product Quick-View Modal (Rounded, Interactive 3D Drag-to-Rotate on Left, Clean Serif Info on Right) -->
-  <div class="detail-modal" id="detailModal" role="dialog" aria-modal="true" aria-label="Product details" hidden>
+  <div class="detail-modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
     <div class="detail-sheet">
       <button class="close-btn detail-close" data-close type="button" aria-label="Close product details">✕</button>
 
       <div class="detail-media">
-        <div class="detail-viewer" id="detailViewer" aria-label="3D view of the product: drag to turn it, scroll or pinch to zoom">
+        <div class="detail-viewer" id="detailViewer" role="group" aria-label="3D view of the product: drag to turn it, scroll or pinch to zoom">
           <img class="detail-fallback" id="detailFallback" alt="" />
-          <button class="detail-fold-btn" id="detailFoldBtn" type="button" aria-pressed="false" aria-label="Show it opened" title="Show it opened" hidden><svg class="fold-icon fold-icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.2 5.2 7.4 4.8 3.5 5v12.6c3.9-.2 6.7.2 8.5 1.4 1.8-1.2 4.6-1.6 8.5-1.4V5c-3.9-.2-6.7.2-8.5 1.5Z"/><path d="M12 6.5V19"/></svg><svg class="fold-icon fold-icon-close" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="1.6"/><path d="M8.6 3.5v17"/></svg></button>
+          <div class="view-tools" id="viewTools">
+            <button id="notebookBtn" class="view-tool" type="button" hidden aria-label="Add notebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="1.6"/><path d="M8 2.5v4m4-4v4m4-4v4M8 11h8m-8 4h6"/></svg>
+            </button>
+            <button id="detailFoldBtn" class="view-tool" type="button" hidden aria-label="Open">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.2 5.2 7.4 4.8 3.5 5v12.6c3.9-.2 6.7.2 8.5 1.4 1.8-1.2 4.6-1.6 8.5-1.4V5c-3.9-.2-6.7.2-8.5 1.5Z"/><path d="M12 6.5V19"/></svg>
+            </button>
+            <button id="coastersBtn" class="view-tool" type="button" hidden aria-label="Show four coasters">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -209,7 +221,6 @@
         <p class="detail-story" id="detailStory"></p>
 
         <div class="features-block">
-          <p class="features-heading">Features</p>
           <ul class="detail-specs" id="detailSpecs"></ul>
         </div>
 
@@ -221,7 +232,7 @@
     </div>
   </div>
 
-  <aside class="drawer drawer-right" id="cartDrawer" aria-label="Shopping cart" hidden>
+  <aside class="drawer drawer-right" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping cart" hidden>
     <div class="drawer-header">
       <span class="drawer-label">Your Cart</span>
       <button class="close-btn" data-close type="button" aria-label="Close cart">✕</button>
@@ -322,12 +333,11 @@
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        "three": "./vendor/three.module.min.js",
+        "three/addons/": "./vendor/"
       }
     }
   </script>
-  <script type="module" src="viewer.js?v=16"></script>
-  <script src="app.js?v=34"></script>
+  <script src="app.js?v=40"></script>
 </body>
 </html>

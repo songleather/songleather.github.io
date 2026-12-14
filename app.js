@@ -1,27 +1,4 @@
-/* =========================================================
-   Song Leather — Refined Minimalist Storefront
-   - Trimmed uniform cutouts across all 4 wallets, belt & keychain
-   - Subtle 3D hover rotation + clean '+' add-to-cart symbol
-   - Quick-View modal with a 3D product viewer (viewer.js) and clean Features
-   - Sustainability manifesto, subscribe modal & policy modals
-   ========================================================= */
-
-/* Leather versions every product can be made in. The shop shows cognac for now; the others
-   are stored for later and can be previewed with ?leather=whiskey | natural | black on the URL.
-   Hardware follows the leather: brass on natural, nickel (silver) on the darker ones.
-   viewer.js holds each version's colour (FINISHES). */
-const LEATHER_VERSIONS = {
-  cognac: { name: "Cognac", hardware: "nickel" },
-  whiskey: { name: "Whiskey", hardware: "nickel", swatch: "assets/textures/swatches/whiskey-buttero.webp" },
-  natural: { name: "Natural", hardware: "brass", swatch: "assets/textures/swatches/natural-buttero.webp" },
-  black: { name: "Black", hardware: "nickel", swatch: "assets/textures/swatches/black-buttero.webp" },
-};
-const PREVIEW_LEATHER = (() => {
-  const v = new URLSearchParams(location.search).get("leather");
-  return v && LEATHER_VERSIONS[v] ? v : null;
-})();
-
-
+// Song Leather storefront. The catalog contains one entry per product.
 const PRODUCTS = [
   {
     id: "unison",
@@ -30,16 +7,19 @@ const PRODUCTS = [
     subtitle: "No-stitch origami wallet",
     materials: "Full-grain Italian Buttero veg-tan",
     section: "wallets",
-    turn: { frames: 8, w: 244, h: 370, mmPerPx: 0.264 }, // Blender turntable (assets/turn/unison), from its back pose
+    turn: { frames: 8, w: 240, h: 396, mmPerPx: 0.264000 }, // Blender turntable (assets/turn/unison), from its back pose
     price: 45,
     capacity: "4–6 cards + folded bills",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Craft Guarantee",
     story: "Every part playing together — an outer sleeve and an inner wrap of vegetable-tanned leather, their folds locking into each other with zero thread.",
-    front: "assets/trimmed/unison-back.png?v=5", // the plain side, as the card and the 3D view show it
-    back: "assets/trimmed/unison-front.png?v=5",
-    model: "assets/models/unison.glb?v=3",
-    modelOpen: "assets/models/unison-open.glb?v=2", // the top flap lifted 170 degrees
+    photo: "assets/photos/unison-cutout.png",
+    inside: "assets/trimmed/unison-open.png?v=14",
+    front: "assets/trimmed/unison-back.png?v=13", // the plain side, as the card and the 3D view show it
+    back: "assets/trimmed/unison-front.png?v=13",
+    photoYaw: 24,
+    model: "assets/models/unison.glb?v=13",
+    modelOpen: "assets/models/unison-open.glb?v=14", // the top flap lifted 170 degrees
     viewYaw: 24, // the tucked tab and slit only read at an angle
     flip: true, // the model was built with its back toward the camera
     stripeUrl: null,
@@ -51,15 +31,17 @@ const PRODUCTS = [
     subtitle: "One-stitch origami wallet",
     materials: "Full-grain Italian Buttero, waxed linen thread",
     section: "wallets",
-    turn: { frames: 8, w: 263, h: 383, mmPerPx: 0.264 }, // Blender turntable (assets/turn/cadence), from its back pose
+    turn: { frames: 8, w: 252, h: 411, mmPerPx: 0.264000 }, // Blender turntable (assets/turn/cadence), from its back pose
     price: 55,
     capacity: "4–7 cards + quick thumb slot",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "One short, crisp note — an origami fold anchored by a single hand-stitched seam.",
-    front: "assets/trimmed/cadence-back.png?v=7", // diagonal-pocket side, as the card and the 3D view show it
-    back: "assets/photos/cadence-cutout.png", // hover: the real photo of the thumb-slot side
-    model: "assets/models/cadence.glb?v=3",
+    photo: "assets/photos/cadence-cutout.png",
+    front: "assets/trimmed/cadence-back.png?v=14", // diagonal-pocket side, as the card and the 3D view show it
+    back: "assets/trimmed/cadence-front.png?v=14",
+    photoYaw: 6,
+    model: "assets/models/cadence.glb?v=14",
     leather: "cognac", // modelled in natural; shown in cognac like the rest
     flip: true, // diagonal-pocket side forward
     stripeUrl: null,
@@ -71,17 +53,18 @@ const PRODUCTS = [
     subtitle: "Two-piece folding wallet",
     materials: "Full-grain Italian Buttero, waxed linen thread",
     section: "wallets",
-    turn: { frames: 8, w: 359, h: 248, mmPerPx: 0.264 }, // Blender turntable (assets/turn/duet)
+    turn: { frames: 8, w: 357, h: 289, mmPerPx: 0.264000 }, // Blender turntable (assets/turn/duet)
     price: 65,
     capacity: "6–8 cards + folded cash",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "Two pieces playing as one — a compact two-piece folding structure in a single tone of vegetable-tanned Buttero.",
-    front: "assets/trimmed/duet-front.png?v=3",
-    back: "assets/trimmed/duet-back.png?v=3",
+    front: "assets/trimmed/duet-front.png?v=13",
+    back: "assets/trimmed/duet-back.png?v=13",
     isRender: true,
     isWide: true,
-    model: "assets/models/duet.glb?v=2",
+    photoYaw: 6,
+    model: "assets/models/duet.glb?v=13",
     stripeUrl: null,
   },
   {
@@ -91,17 +74,18 @@ const PRODUCTS = [
     subtitle: "Slim vertical bifold",
     materials: "Full-grain Italian Buttero, hand saddle-stitched",
     section: "wallets-2",
-    turn: { frames: 8, w: 275, h: 371, mmPerPx: 0.264 }, // Blender turntable (assets/turn/verse)
+    turn: { frames: 8, w: 267, h: 399, mmPerPx: 0.264000 }, // Blender turntable (assets/turn/verse)
     price: 120,
     capacity: "6–8 cards + folded cash",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "A familiar theme, played our way — a slim vertical bifold with stepped, chamfered card pockets, in one tone of Buttero inside and out.",
-    front: "assets/trimmed/verse-front.png?v=4",
-    back: "assets/trimmed/verse-back.png?v=4",
+    front: "assets/trimmed/verse-front.png?v=13",
+    back: "assets/trimmed/verse-back.png?v=13",
     isRender: true,
-    model: "assets/models/verse.glb?v=2",
-    modelOpen: "assets/models/verse-open.glb?v=2",
+    photoYaw: 6,
+    model: "assets/models/verse.glb?v=13",
+    modelOpen: "assets/models/verse-open.glb?v=13",
     stripeUrl: null,
   },
   {
@@ -111,16 +95,19 @@ const PRODUCTS = [
     subtitle: "Vertical bifold",
     materials: "Full-grain Italian Buttero, hand saddle-stitched",
     section: "wallets-2", // second row: The Chord and The Motif
-    turn: { frames: 8, w: 290, h: 410, mmPerPx: 0.264 }, // Blender turntable (assets/turn/opus)
+    turn: { frames: 8, w: 279, h: 438, mmPerPx: 0.264000 }, // Blender turntable (assets/turn/opus)
     price: 185,
     capacity: "10–12 cards + folded cash",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "Many notes struck as one — our flagship vertical bifold, hand-stitched to order with full everyday capacity.",
-    front: "assets/photos/opus-cutout.png",
-    back: "assets/trimmed/opus-back.png?v=3",
-    model: "assets/models/opus.glb?v=2",
-    modelOpen: "assets/models/opus-open.glb",
+    photo: "assets/photos/opus-cutout.png",
+    front: "assets/trimmed/opus-front.png?v=13",
+    photoYaw: 6,
+    leather: "cognac",
+    back: "assets/trimmed/opus-back.png?v=13",
+    model: "assets/models/opus.glb?v=13",
+    modelOpen: "assets/models/opus-open.glb?v=13",
     stripeUrl: null,
   },
   {
@@ -130,17 +117,18 @@ const PRODUCTS = [
     subtitle: "Custom waist size · Made to order",
     materials: "Heavy full-grain veg-tan strap, solid hardware",
     section: "belts-small",
-    turn: { frames: 8, w: 466, h: 441, mmPerPx: 0.34571 }, // Blender turntable (assets/turn/belt)
+    turn: { frames: 8, w: 458, h: 489, mmPerPx: 0.3626666666666667 }, // Blender turntable (assets/turn/belt)
     price: 75,
     capacity: "Custom fitted waist size (28″–44″)",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Hardware & Craft Warranty",
     story: "Like the sign that sends the music back around, it loops back to its buckle. Cut to your exact waist from thick full-grain vegetable-tanned leather with hand-burnished edges.",
-    front: "assets/trimmed/belt-front.png?v=2",
-    back: "assets/trimmed/belt-back.png?v=2",
+    front: "assets/trimmed/belt-front.png?v=13",
+    back: "assets/trimmed/belt-back.png?v=13",
     isRender: true,
     isBelt: true,
-    model: "assets/models/belt.glb",
+    photoYaw: -28,
+    model: "assets/models/belt.glb?v=13",
     leather: "cognac",
     stripeUrl: null,
   },
@@ -151,18 +139,19 @@ const PRODUCTS = [
     subtitle: "Everyday carry key loop",
     materials: "Italian Buttero, chap snap & Line 24 snap",
     section: "small-goods",
-    turn: { frames: 8, w: 194, h: 574, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/keychain)
+    turn: { frames: 8, w: 176, h: 560, mmPerPx: 0.19333333333333333 }, // Blender turntable (assets/turn/keychain)
     leather: "cognac", // cognac in the 3D viewer, nickel hardware, matching its card
     price: 25,
     capacity: "Chap snap hook + 32 mm split ring",
     turnaround: "Made to order · 1 week",
     warranty: "5-Year Craft Guarantee",
     story: "A clean, pocket-friendly leather key loop with a tucked chap-snap fold and solid split ring, designed to age alongside your wallet and belt.",
-    front: "assets/trimmed/keychain-front.png?v=4",
-    back: "assets/trimmed/keychain-back.png?v=4",
+    front: "assets/trimmed/keychain-front.png?v=13",
+    back: "assets/trimmed/keychain-back.png?v=13",
     isRender: true,
     isSlanted: true,
-    model: "assets/models/keychain.glb",
+    photoYaw: 28,
+    model: "assets/models/keychain.glb?v=13",
     stripeUrl: null,
   },
   {
@@ -172,16 +161,20 @@ const PRODUCTS = [
     subtitle: "One-piece cover with tapered sleeves",
     materials: "Full-grain Italian Buttero, waxed linen thread",
     section: "belts-small",
-    turn: { frames: 8, w: 451, h: 666, mmPerPx: 0.33333 }, // Blender turntable (assets/turn/notebook-cover)
+    turn: { frames: 8, w: 370, h: 597, mmPerPx: 0.400000 }, // Blender turntable (assets/turn/notebook-cover)
     price: 85,
-    capacity: "Fits standard A5 notebooks (148 × 210 mm)",
+    capacity: "A5 pages (148 × 210 mm) with 202 mm insert covers",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "Cut from a single piece of Buttero. Tapered sleeves fold inside to hold your notebook, hand-stitched along the top and bottom, made to carry your sketches and notes for years.",
-    front: "assets/trimmed/notebook-cover-front.png?v=2",
-    back: "assets/trimmed/notebook-cover-back.png?v=2",
+    loaded: "assets/trimmed/notebook-cover-loaded.png?v=15",
+    closedLoaded: "assets/trimmed/notebook-cover-closed-loaded.png?v=15",
+    modelLoaded: "assets/models/notebook-cover-loaded.glb?v=15",
+    front: "assets/trimmed/notebook-cover-front.png?v=13",
+    back: "assets/trimmed/notebook-cover-back.png?v=13",
     isRender: true,
-    model: "assets/models/notebook-cover.glb",
+    photoYaw: 6,
+    model: "assets/models/notebook-cover.glb?v=13",
     stripeUrl: null,
   },
   {
@@ -191,7 +184,7 @@ const PRODUCTS = [
     subtitle: "Set of four leather coasters",
     materials: "Thick 8–10 oz full-grain veg-tan, water-resistant top coat",
     section: "small-goods",
-    turn: { frames: 8, w: 538, h: 570, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/quartet)
+    turn: { frames: 8, w: 440, h: 494, mmPerPx: 0.2613333333333333 }, // Blender turntable (assets/turn/quartet)
     leather: "cognac", // cognac in the 3D viewer, nickel hardware, matching its card
     displayScale: 0.62, // shown smaller, closer to its real size beside the keychain
     price: 40,
@@ -199,10 +192,13 @@ const PRODUCTS = [
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Craft Guarantee",
     story: "Four voices, one set. Heavy veg-tan cut square with softly rounded corners, beveled and burnished edges, and a top coat that shrugs off rings.",
-    front: "assets/trimmed/quartet-front.png?v=4",
-    back: "assets/trimmed/quartet-back.png?v=4",
+    single: "assets/trimmed/quartet-single.png?v=14",
+    modelSingle: "assets/models/quartet-single.glb?v=14",
+    front: "assets/trimmed/quartet-front.png?v=13",
+    back: "assets/trimmed/quartet-back.png?v=13",
     isRender: true,
-    model: "assets/models/quartet.glb",
+    photoYaw: 24,
+    model: "assets/models/quartet.glb?v=13",
     stripeUrl: null,
   },
   {
@@ -212,7 +208,7 @@ const PRODUCTS = [
     subtitle: "Folded key fob",
     materials: "Full-grain veg-tan, solid brass rivet & split ring",
     section: "small-goods",
-    turn: { frames: 8, w: 186, h: 591, mmPerPx: 0.19333 }, // Blender turntable (assets/turn/note)
+    turn: { frames: 8, w: 145, h: 579, mmPerPx: 0.19333333333333333 }, // Blender turntable (assets/turn/note)
     leather: "cognac", // cognac in the 3D viewer, nickel hardware, matching its card
     displayScale: 0.72, // shown smaller, closer to its real size beside the keychain
     price: 15,
@@ -220,13 +216,34 @@ const PRODUCTS = [
     turnaround: "Made to order · 1 week",
     warranty: "5-Year Craft Guarantee",
     story: "A single note: one folded strap of veg-tan closed with a solid brass rivet around a 25 mm brass ring. Simple, and built to last.",
-    front: "assets/trimmed/note-front.png?v=4",
-    back: "assets/trimmed/note-back.png?v=4",
+    front: "assets/trimmed/note-front.png?v=13",
+    back: "assets/trimmed/note-back.png?v=13",
     isRender: true,
-    model: "assets/models/note.glb",
+    photoYaw: 6,
+    model: "assets/models/note.glb?v=13",
     stripeUrl: null,
   },
 ];
+
+// On the bifolds and Folio the second still is the open view.
+for (const p of PRODUCTS) {
+  if (p.modelOpen || p.modelLoaded) p.inside ??= p.back;
+}
+// Keep a usable image if a studio file or a card's first frame is missing.
+document.addEventListener("error", event => {
+  const img = event.target;
+  if (!(img instanceof HTMLImageElement)) return;
+  const id = img.dataset.turn || img.dataset.product;
+  const p = PRODUCTS.find(item => item.id === id);
+  if (!p) return;
+  const src = img.getAttribute("src");
+  const sequence = [...new Set([p.front, p.photo, turnFrame(p, 0)].filter(Boolean))];
+  const visited = new Set((img.dataset.failed || "").split(" "));
+  visited.add(src);
+  img.dataset.failed = [...visited].join(" ");
+  const next = sequence.find(url => !visited.has(url));
+  if (next) img.src = next;
+}, true);
 
 const POLICIES = {
   privacy: {
@@ -264,8 +281,26 @@ const contactModal = document.getElementById("contactModal");
 const policyModal = document.getElementById("policyModal");
 
 let closeOverlayTimer = null;
+let overlay = null;
+let returnFocus = null;
+
+function stopDetail() {
+  ++modelRequest;
+  window.SLViewer?.stop();
+  detailViewer.classList.remove("is-3d");
+}
+
+function focusables(panel) {
+  return [...panel.querySelectorAll("button, input, a[href]")]
+    .filter(el => !el.disabled && el.getClientRects().length);
+}
 
 function closeAllOverlays() {
+  if (overlay === detailModal) stopDetail();
+  overlay = null;
+  document.getElementById("searchOpenBtn").setAttribute("aria-expanded", "false");
+  returnFocus?.focus({preventScroll: true});
+  returnFocus = null;
   if (closeOverlayTimer) {
     clearTimeout(closeOverlayTimer);
     closeOverlayTimer = null;
@@ -287,6 +322,10 @@ function closeAllOverlays() {
 }
 
 function openOverlay(el) {
+  if (!overlay) returnFocus = document.activeElement;
+  if (overlay === detailModal && el !== detailModal) stopDetail();
+  overlay = el;
+  document.getElementById("searchOpenBtn").setAttribute("aria-expanded", String(el === searchOverlay));
   if (closeOverlayTimer) {
     clearTimeout(closeOverlayTimer);
     closeOverlayTimer = null;
@@ -300,8 +339,12 @@ function openOverlay(el) {
   backdrop.hidden = false;
   el.hidden = false;
   document.body.style.overflow = "hidden";
+  const sheet = el.querySelector(".detail-sheet, .search-box");
+  if (sheet) sheet.scrollTop = 0;
+  focusables(el)[0]?.focus({preventScroll: true});
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
+      if (overlay !== el) return;
       backdrop.classList.add("is-open");
       if (el.classList.contains("drawer")) el.classList.add("is-open");
     });
@@ -313,7 +356,15 @@ document.querySelectorAll("[data-close]").forEach((btn) => {
   btn.addEventListener("click", closeAllOverlays);
 });
 window.addEventListener("keydown", (e) => {
+  if (!overlay) return;
   if (e.key === "Escape") closeAllOverlays();
+  if (e.key !== "Tab" || !overlay) return;
+  const items = focusables(overlay);
+  const first = items[0], last = items.at(-1);
+  if (!items.includes(document.activeElement) || document.activeElement === (e.shiftKey ? first : last)) {
+    e.preventDefault();
+    (e.shiftKey ? last : first)?.focus();
+  }
 });
 
 document.getElementById("menuOpenBtn")?.addEventListener("click", () => openOverlay(menuDrawer));
@@ -332,7 +383,7 @@ document.getElementById("searchOpenBtn").addEventListener("click", () => {
   const input = document.getElementById("searchInput");
   input.value = "";
   renderSearchResults("");
-  setTimeout(() => input.focus(), 40);
+  input.focus();
 });
 
 document.querySelectorAll("[data-policy]").forEach((btn) => {
@@ -411,15 +462,15 @@ function renderCart() {
       subtotal += p.price * item.qty;
       return `
         <div class="cart-row">
-          <img class="cart-thumb" src="${p.front}" alt="${p.name}" />
+          <img class="cart-thumb" data-product="${p.id}" src="${p.front}" alt="${p.name}" />
           <div>
             <p class="cart-row-title">${p.name}</p>
             <p class="cart-row-meta">${formatUSD(p.price)}</p>
           </div>
           <div class="cart-qty">
-            <button class="qty-btn" data-qty="${p.id}" data-delta="-1" type="button">−</button>
+            <button class="qty-btn" data-qty="${p.id}" data-delta="-1" aria-label="Decrease quantity of ${p.name}" type="button">−</button>
             <span>${item.qty}</span>
-            <button class="qty-btn" data-qty="${p.id}" data-delta="1" type="button">+</button>
+            <button class="qty-btn" data-qty="${p.id}" data-delta="1" aria-label="Increase quantity of ${p.name}" type="button">+</button>
           </div>
         </div>
       `;
@@ -429,7 +480,12 @@ function renderCart() {
   subtotalEl.textContent = formatUSD(subtotal);
 
   container.querySelectorAll(".qty-btn").forEach((btn) => {
-    btn.addEventListener("click", () => updateQty(btn.dataset.qty, Number(btn.dataset.delta)));
+    btn.addEventListener("click", () => {
+      const {qty, delta} = btn.dataset;
+      updateQty(qty, Number(delta));
+      const next = container.querySelector(`[data-qty="${qty}"][data-delta="${delta}"]`);
+      (next || container.querySelector(".qty-btn") || cartDrawer.querySelector("[data-close]")).focus();
+    });
   });
 }
 
@@ -546,7 +602,7 @@ function renderSearchResults(query) {
     .map(
       (p, i) => `
       <button type="button" class="search-card${i === 0 ? " is-active" : ""}" role="option" data-open-detail="${p.id}">
-        <span class="search-card-media"><img src="${p.front}" alt="" loading="lazy" /></span>
+        <span class="search-card-media"><img data-product="${p.id}" src="${p.front}" alt="" loading="lazy" /></span>
         <span class="search-card-name">${p.name}</span>
         <span class="search-card-sub">${p.subtitle}</span>
         <span class="search-card-price">${formatUSD(p.price)}</span>
@@ -602,70 +658,102 @@ let currentDetailId = null;
 const detailViewer = document.getElementById("detailViewer");
 const detailFallback = document.getElementById("detailFallback");
 const detailFoldBtn = document.getElementById("detailFoldBtn");
-let detailOpen = false;
+// The active pose affects display only. The catalog, price and cart always
+// represent the same product, including the full four-piece Quartet.
+const notebookBtn = document.getElementById("notebookBtn");
+const coastersBtn = document.getElementById("coastersBtn");
+let pose = "front";
+let modelRequest = 0;
 
-// Load the product's 3D model into the viewer (viewer.js is a module and may arrive later).
-function showDetailModel(p) {
-  detailViewer.classList.remove("is-3d");
-  detailFoldBtn.hidden = true;
-  detailOpen = false;
-  setFoldButton();
-  if (!p.model) {
-    if (window.SLViewer) window.SLViewer.stop();
+function describe(button, visible, pressed, label) {
+  button.hidden = !visible;
+  button.setAttribute("aria-pressed", String(pressed));
+  button.setAttribute("aria-label", label);
+  button.title = label;
+}
+
+// Each control changes just one axis, including during an outstanding load.
+const hasInsert = view => view === "loaded" || view === "closedLoaded";
+const isSpread = view => view === "inside" || view === "loaded";
+function folioPose(open, inserted) {
+  return inserted ? (open ? "loaded" : "closedLoaded") : (open ? "inside" : "front");
+}
+
+function renderPose(p, next, toggle = false) {
+  const sameInsert = hasInsert(pose) === hasInsert(next);
+  pose = next;
+  const folio = !!p.modelLoaded;
+  const single = !!p.modelSingle && pose === "front";
+  const loaded = hasInsert(pose);
+  const opened = isSpread(pose);
+  const url = loaded ? p.modelLoaded : single ? p.modelSingle : p.model;
+  const image = single ? p.single : pose === "set" ? p.front : p[pose];
+  const description = single ? "One coaster" : pose === "set" ? "Four coasters" :
+    folio ? (opened ? "Open" : "Closed") + (loaded ? " with notebook" : " without notebook") :
+    opened ? "Open" : "Front";
+  describe(detailFoldBtn, folio || !!p.modelOpen, opened, (opened ? "Close " : "Open ") + p.name);
+  describe(notebookBtn, folio, loaded, loaded ? "Remove notebook" : "Add notebook");
+  describe(coastersBtn, !!p.modelSingle, !single, single ? "Show four coasters" : "Show one coaster");
+  detailFallback.alt = p.name + " — " + description;
+  detailFallback.src = image;
+  detailViewer.setAttribute("aria-label", detailFallback.alt);
+  if (toggle && sameInsert && !p.modelSingle &&
+      detailViewer.classList.contains("is-3d")) {
+    window.SLViewer.setOpen(opened);
+    detailViewer.setAttribute("aria-label", detailFallback.alt + ". Drag to rotate, scroll or pinch to zoom.");
     return;
   }
-  const start = () =>
-    window.SLViewer.show(detailViewer, p.model, {
-      leather: PREVIEW_LEATHER || p.leather, // wallets: as modelled (cognac)
+
+  stopDetail();
+  const request = modelRequest;
+  const active = () => request === modelRequest && currentDetailId === p.id;
+  const fallback = () => {
+    if (!active()) return;
+    stopDetail();
+    detailViewer.setAttribute("aria-label", detailFallback.alt);
+  };
+  async function start() {
+    await Promise.all([
+      import("./viewer.js?v=22"),
+      Promise.race([detailFallback.decode().catch(() => {}), new Promise(ok => setTimeout(ok, 350))])
+    ]);
+    if (!active()) return;
+    await window.SLViewer.show(detailViewer, url, {
+      initiallyOpen: opened,
+      finish: "fine",
+      leather: p.leather || "cognac",
       photo: detailFallback,
-      photoYaw: p.photoYaw,
+      photoYaw: loaded ? (opened ? -18 : 38) : p.photoYaw,
       flip: p.flip,
       openUrl: p.modelOpen,
       viewYaw: p.viewYaw,
-      onReady: () => currentDetailId === p.id && detailViewer.classList.add("is-3d"),
-      onFoldable: (foldable) => {
-        if (currentDetailId !== p.id) return;
-        detailFoldBtn.hidden = !foldable;
-        placeFoldButton();
+      onError: fallback,
+      onReady: () => {
+        if (!active()) return;
+        detailViewer.classList.add("is-3d");
+        detailViewer.setAttribute("aria-label", detailFallback.alt + ". Drag to rotate, scroll or pinch to zoom.");
       },
     });
-  if (window.SLViewer) start();
-  else window.addEventListener("slviewer-ready", start, { once: true });
+  }
+  start().catch(fallback);
 }
 
-// The toggle sits at the viewer's top right, raised level with the product name when the
-// name sits beside the viewer (two columns); stacked on a phone it keeps the corner.
-function placeFoldButton() {
-  const title = document.getElementById("detailTitle");
-  const v = detailViewer.getBoundingClientRect();
-  const t = title.getBoundingClientRect();
-  const besides = t.left >= v.right - 1;
-  const top = besides ? t.top + t.height / 2 - v.top - detailFoldBtn.offsetHeight / 2 : 10;
-  detailFoldBtn.style.setProperty("--fold-top", `${Math.round(top)}px`);
+function changePose(next) {
+  const p = PRODUCTS.find(item => item.id === currentDetailId);
+  if (p && !detailModal.hidden) renderPose(p, next, true);
 }
-window.addEventListener("resize", () => !detailFoldBtn.hidden && placeFoldButton());
-
-// Icon toggle, top right of the viewer: open book = show it opened, closed wallet = close it.
-function setFoldButton() {
-  const label = detailOpen ? "Show it closed" : "Show it opened";
-  detailFoldBtn.setAttribute("aria-pressed", String(detailOpen));
-  detailFoldBtn.setAttribute("aria-label", label);
-  detailFoldBtn.title = label;
-}
-
-detailFoldBtn.addEventListener("click", () => {
-  detailOpen = !detailOpen;
-  setFoldButton();
-  if (window.SLViewer) window.SLViewer.setOpen(detailOpen);
-});
+detailFoldBtn.addEventListener("click", () => changePose(folioPose(!isSpread(pose), hasInsert(pose))));
+notebookBtn.addEventListener("click", () => changePose(folioPose(isSpread(pose), !hasInsert(pose))));
+coastersBtn.addEventListener("click", () => changePose(pose === "front" ? "set" : "front"));
 
 function openProductDetail(productId) {
   const p = PRODUCTS.find((x) => x.id === productId);
   if (!p) return;
+  if (overlay === detailModal) stopDetail();
   currentDetailId = productId;
-  detailFallback.src = p.front;
-  detailFallback.alt = `${p.name}`;
-  showDetailModel(p);
+  detailFallback.dataset.product = p.id;
+  detailFallback.dataset.failed = "";
+  renderPose(p, "front");
 
   document.getElementById("detailTitle").textContent = p.name;
   document.getElementById("detailPrice").textContent = formatUSD(p.price);
@@ -713,7 +801,7 @@ document.getElementById("detailAddCartBtn").addEventListener("click", () => {
   const frames = new Array(TOTAL_FRAMES);
   const loaded = new Array(TOTAL_FRAMES).fill(false);
 
-  const frameUrl = (idx) => `assets/hero-opus-v2/frame_${String(idx).padStart(3, "0")}.webp?v=13`;
+  const frameUrl = (idx) => `assets/hero-opus-fine/frame_${String(idx).padStart(3, "0")}.webp?v=15`;
 
   let targetP = 0;
   let currentP = 0;
@@ -769,11 +857,16 @@ document.getElementById("detailAddCartBtn").addEventListener("click", () => {
     if (cssW >= 700 && cw / ch < 1.75) {
       scale = Math.max(scale, Math.min(ch / ih, (cw * 0.62) / (iw * 0.25)));
     }
+    // Keep all six pieces in view until they have reached the shell.
+    const arrival = smooth01(0.17, 0.36, actual / (TOTAL_FRAMES - 1));
+    scale = Math.min(scale, cw / iw * (1.02 + arrival * .88));
+    if(cw < ch) scale = Math.min(ch / ih, scale * (1 + .28 * smooth01(.40, .55, actual / (TOTAL_FRAMES - 1))));
     const dw = iw * scale;
     const dh = ih * scale;
     ctx.clearRect(0, 0, cw, ch);
     ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
     lastDrawnIdx = actual;
+    canvas.dataset.frame = String(actual);
   }
 
   function sizeCanvas() {
@@ -845,14 +938,14 @@ document.getElementById("detailAddCartBtn").addEventListener("click", () => {
   function readScrollTarget() {
     const rect = hero.getBoundingClientRect();
     const scrollable = Math.max(1, hero.offsetHeight - window.innerHeight);
-    targetP = clamp01(-rect.top / scrollable);
+    targetP = prefersReducedMotion ? 1 : clamp01(-rect.top / scrollable);
     if (!rafId) {
       rafId = requestAnimationFrame(tick);
     }
   }
 
   // Subtle interactive pointer tilt when settled
-  if (visualBtn) {
+  if (visualBtn && !prefersReducedMotion) {
     visualBtn.addEventListener("pointermove", (e) => {
       if (currentP < 0.97) return;
       const r = visualBtn.getBoundingClientRect();
@@ -879,6 +972,7 @@ document.getElementById("detailAddCartBtn").addEventListener("click", () => {
       }
       const img = new Image();
       img.decoding = "async";
+      if (idx !== 0 && !prefersReducedMotion) img.fetchPriority = "low";
       img.onload = () => {
         loaded[idx] = true;
         const desired = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(currentP * (TOTAL_FRAMES - 1))));
@@ -896,19 +990,21 @@ document.getElementById("detailAddCartBtn").addEventListener("click", () => {
   }
 
   async function preloadSequence() {
-    await loadFrame(0);
-    // Load keyframe milestones right away for fast initial scrubbing
-    const keyIndices = [20, 40, 60, 80, 100, 120, 140, 159];
-    await Promise.all(keyIndices.map(loadFrame));
-
-    // Fill remaining frames in clean batches of 8
-    const remaining = [];
+    if (prefersReducedMotion) {
+      currentP=targetP=1;
+      await loadFrame(TOTAL_FRAMES-1);
+      if (!loaded[TOTAL_FRAMES-1]) await loadFrame(TOTAL_FRAMES-2);
+      return;
+    }
+    // Prioritize milestones, then fill gaps. One slow frame cannot stall the queue.
+    const queue = [0, 159, 14, 28, 42, 54, 70, 83, 106, 120, 134, 147];
     for (let i = 1; i < TOTAL_FRAMES; i++) {
-      if (!frames[i]) remaining.push(i);
+      if (!queue.includes(i)) queue.push(i);
     }
-    for (let i = 0; i < remaining.length; i += 8) {
-      await Promise.all(remaining.slice(i, i + 8).map(loadFrame));
+    async function loadNext() {
+      while (queue.length) await loadFrame(queue.shift());
     }
+    await Promise.all(Array.from({length: 8}, loadNext));
   }
 
   preloadSequence();
@@ -933,7 +1029,7 @@ document.getElementById("detailAddCartBtn").addEventListener("click", () => {
 })();
 
 /* =========================================================
-   RENDER 2 CLEAN SECTIONS: 4 WALLETS + BELTS & SMALL GOODS
+   RENDER 2 CLEAN SECTIONS: WALLETS + BELTS & SMALL GOODS
    ========================================================= */
 function renderSectionGrid(containerId, sectionName) {
   const grid = document.getElementById(containerId);
@@ -943,14 +1039,14 @@ function renderSectionGrid(containerId, sectionName) {
     .map(
       (p) => `
       <article class="hg-item ${p.isSlanted ? "is-slanted" : ""} ${p.isWide ? "is-wide" : ""} ${p.isNudgeRight ? "is-nudge-right" : ""} ${p.isBelt ? "is-belt" : ""} ${p.tiltOnly ? "is-tilt-only" : ""} ${p.turn ? "is-turn" : ""}" data-id="${p.id}">
-        <div class="hg-media-wrap" data-detail="${p.id}"${p.displayScale ? ` style="--display-scale:${p.displayScale}"` : ""}>
-          <div class="hg-media-inner">
+        <button type="button" aria-label="View ${p.name}" aria-haspopup="dialog" class="hg-media-wrap" data-detail="${p.id}"${p.displayScale ? ` style="--display-scale:${p.displayScale}"` : ""}>
+          <span class="hg-media-inner">
             ${p.turn
-              ? `<img class="hg-img hg-turn" src="${turnFrame(p, 0)}" alt="${p.name}" loading="lazy" data-turn="${p.id}" />`
-              : `<img class="hg-img hg-img-front ${p.isRender ? "is-render" : ""}" src="${p.front}" alt="${p.name}" loading="lazy" />
+              ? `<img class="hg-img hg-turn" src="${turnFrame(p, 0)}" width="${p.turn.w}" height="${p.turn.h}" alt="${p.name}" loading="lazy" data-turn="${p.id}" />`
+              : `<img class="hg-img hg-img-front ${p.isRender ? "is-render" : ""}" data-product="${p.id}" src="${p.front}" alt="${p.name}" loading="lazy" />
             ${p.tiltOnly ? "" : `<img class="hg-img hg-img-back ${p.isRender ? "is-render" : ""}" src="${p.back}" alt="${p.name} reverse view" loading="lazy" />`}`}
-          </div>
-        </div>
+          </span>
+        </button>
         <div class="hg-caption" data-detail="${p.id}">
           <h3 class="hg-title">${p.name}</h3>
           ${p.type ? `<p class="hg-type">${p.type}</p>` : ""}
@@ -978,9 +1074,9 @@ function renderSectionGrid(containerId, sectionName) {
 
 /* ---------- Turntable cards: Blender frames of the real model, so the leather keeps its
    thickness as it turns (a flat photo tilted in CSS looks paper-thin) ---------- */
-const TURN_V = 9;
+const TURN_V = 14;
 function turnFrame(p, i) {
-  return `assets/turn/${p.id}/f${String(i).padStart(2, "0")}.webp?v=${TURN_V}`;
+  return "assets/turn/"+p.id+"/f"+String(i).padStart(2,"0")+".webp?v="+TURN_V;
 }
 
 function setupTurn(img) {
@@ -997,6 +1093,9 @@ function setupTurn(img) {
     cache = [];
     for (let i = 0; i < n; i++) {
       const im = new Image();
+      im.onload = () => {
+        if (i === target * (n - 1) && pos === target) img.src = im.src;
+      };
       im.src = turnFrame(p, i);
       cache.push(im);
     }
@@ -1014,13 +1113,15 @@ function setupTurn(img) {
     else { raf = null; last = 0; }
   };
   const go = (to) => {
+    if (!cache && !to) return;
     preload();
     target = to;
     if (!raf) raf = requestAnimationFrame(step);
   };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   wrap.addEventListener("mouseenter", () => go(1));
   wrap.addEventListener("mouseleave", () => go(0));
-  wrap.addEventListener("focusin", () => go(1));
+  wrap.addEventListener("focusin", () => { if (wrap.matches(":focus-visible")) go(1); });
   wrap.addEventListener("focusout", () => go(0));
 }
 

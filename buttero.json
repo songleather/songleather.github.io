@@ -1,0 +1,259 @@
+{
+  "version": 4,
+  "recommended": "fine",
+  "fineSurface": {
+    "grainSize": 0.62,
+    "grain": 0.12,
+    "reliefWeights": [
+      0.5,
+      0.5,
+      0.9
+    ],
+    "coat": 0.16,
+    "specular": 0.26,
+    "panelRelief": 0.2
+  },
+  "satinColors": {
+    "cognac": {
+      "target": "#803c20",
+      "fine": 0.27,
+      "tone": [
+        0.064,
+        0.097,
+        0.075
+      ],
+      "edge": [
+        0.101,
+        0.032,
+        0.018
+      ],
+      "proDye": "Dark Brown",
+      "flesh": "#a36f52"
+    },
+    "black": {
+      "target": "#1b1a1c",
+      "fine": 0.16,
+      "tone": [
+        0.055,
+        0.052,
+        0.053
+      ],
+      "edge": [
+        0.005,
+        0.005,
+        0.006
+      ],
+      "proDye": "Black",
+      "flesh": "#403f41"
+    },
+    "natural": {
+      "target": "#e2b58f",
+      "fine": 0.22,
+      "tone": [
+        0.021,
+        0.034,
+        0.044
+      ],
+      "edge": [
+        0.365,
+        0.148,
+        0.051
+      ],
+      "proDye": "Golden Brown",
+      "flesh": "#e8ceb0"
+    },
+    "whiskey": {
+      "target": "#87532a",
+      "fine": 0.27,
+      "tone": [
+        0.084,
+        0.111,
+        0.069
+      ],
+      "edge": [
+        0.117,
+        0.044,
+        0.021
+      ],
+      "proDye": "Dark Brown",
+      "flesh": "#bd8862"
+    }
+  },
+  "smoothSurface": {
+    "grain": 0.12,
+    "reliefWeights": [
+      0.5,
+      0.5,
+      1
+    ]
+  },
+  "colors": {
+    "cognac": {
+      "photo": "cognac",
+      "target": "#7c3b1e",
+      "edge": [
+        0.101,
+        0.032,
+        0.018
+      ],
+      "saturation": 1.04
+    },
+    "black": {
+      "photo": "cognac",
+      "target": "#232224",
+      "edge": [
+        0.005,
+        0.005,
+        0.006
+      ],
+      "saturation": 1
+    },
+    "natural": {
+      "photo": "natural",
+      "target": "#d6a678",
+      "edge": [
+        0.365,
+        0.148,
+        0.051
+      ],
+      "saturation": 1
+    },
+    "whiskey": {
+      "photo": "cognac",
+      "target": "#7a4a2a",
+      "edge": [
+        0.117,
+        0.044,
+        0.021
+      ],
+      "saturation": 1
+    }
+  },
+  "finish": {
+    "original": {
+      "photoWeight": 1,
+      "dye": [
+        0.8,
+        1.16
+      ],
+      "roughness": [
+        0.3,
+        0.56
+      ],
+      "coatRoughness": [
+        0.22,
+        0.43
+      ]
+    },
+    "light": {
+      "photoWeight": 0.8,
+      "dye": [
+        0.87,
+        1.09
+      ],
+      "roughness": [
+        0.35,
+        0.51
+      ],
+      "coatRoughness": [
+        0.26,
+        0.39
+      ]
+    },
+    "fresh": {
+      "photoWeight": 0.62,
+      "dye": [
+        0.925,
+        1.035
+      ],
+      "roughness": [
+        0.385,
+        0.475
+      ],
+      "coatRoughness": [
+        0.29,
+        0.36
+      ]
+    },
+    "smooth": {
+      "photoWeight": 0.62,
+      "dye": [
+        0.925,
+        1.035
+      ],
+      "roughness": [
+        0.385,
+        0.475
+      ],
+      "coatRoughness": [
+        0.29,
+        0.36
+      ],
+      "surface": "smoothSurface"
+    },
+    "satin": {
+      "photoWeight": 1,
+      "dye": [
+        0.925,
+        1.035
+      ],
+      "roughness": [
+        0.385,
+        0.475
+      ],
+      "coatRoughness": [
+        0.29,
+        0.36
+      ],
+      "surface": "smoothSurface",
+      "dyes": "satinColors"
+    },
+    "fine": {
+      "photoWeight": 1,
+      "dye": [
+        0.925,
+        1.035
+      ],
+      "roughness": [
+        0.365,
+        0.455
+      ],
+      "coatRoughness": [
+        0.265,
+        0.335
+      ],
+      "surface": "fineSurface",
+      "dyes": "satinColors"
+    }
+  },
+  "surface": {
+    "dyeScale": 48,
+    "polishScale": 114,
+    "compression": 0.43,
+    "coat": 0.105,
+    "specular": 0.22,
+    "grain": 0.19,
+    "relief": [
+      [
+        1750,
+        0.000065,
+        0.54
+      ],
+      [
+        310,
+        0.00024,
+        0.61
+      ],
+      [
+        76,
+        0.00052,
+        0.5
+      ]
+    ]
+  },
+  "edgeFinish": {
+    "roughness": 0.305,
+    "variation": 0.16,
+    "scale": 1160
+  }
+}

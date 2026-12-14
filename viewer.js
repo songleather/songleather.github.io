@@ -15,7 +15,10 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const loader = new GLTFLoader();
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const cache = new Map(); // url -> Promise<gltf>
+const buttero = await fetch("./buttero.json?v=13").then(r => r.json());
+const surface = buttero.surface;
 
 /* ---------------------------------------------------------
    Real Buttero, from Max's own photos (opus.jpg: cognac grain;
@@ -61,11 +64,14 @@ function metalize(mat, metal) {
 
 const texCache = {};
 
-function leatherSet(kind) {
-  if (!texCache[kind]) {
+function leatherSet(kind, baked) {
+  const id = baked ? kind+"-"+baked : kind;
+  if (!texCache[id]) {
     const tl = new THREE.TextureLoader();
+    const pending = [];
     const load = (url, srgb) => {
-      const t = tl.load(url);
+      let t;
+      pending.push(new Promise((ok, fail) => { t = tl.load(url + "?v=13", ok, undefined, fail); }));
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
       t.anisotropy = 8;
@@ -73,15 +79,17 @@ function leatherSet(kind) {
     };
     const L = LEATHERS[kind];
     const H = LEATHERS[L.height || kind];
-    texCache[kind] = {
-      color: load(`assets/textures/${kind}-color.jpg`, true),
+    texCache[id] = {
+      color: load(baked ? `assets/textures/buttero-${baked}-satin.png` : `assets/textures/${kind}-color.jpg`, true),
       height: load(`assets/textures/${L.height || kind}-height.jpg`, false),
       tile: new THREE.Vector2(L.tile[0] / 1000, L.tile[1] / 1000),
       heightTile: new THREE.Vector2(H.tile[0] / 1000, H.tile[1] / 1000),
-      mean: new THREE.Color(L.mean),
+      mean: new THREE.Color(baked ? buttero.satinColors[baked].target : L.mean),
+      ready: Promise.all(pending),
     };
+    texCache[id].ready.then(invalidate, () => { delete texCache[id]; });
   }
-  return texCache[kind];
+  return texCache[id];
 }
 
 const LEATHER_GLSL = /* glsl */ `
@@ -135,14 +143,39 @@ function leatherKind(name) {
   return null;
 }
 
-function leatherize(mat, override) {
+function leatherize(mat, override, finish) {
   if (!mat || mat.userData.leather !== undefined) return;
+  const dye = finish ? buttero.colors[override] : null;
+  if (dye && /^Edge/.test(mat.name)) {
+    mat.color.setRGB(...dye.edge);
+    const burnish=buttero.edgeFinish;
+    mat.roughness=burnish.roughness;
+    mat.onBeforeCompile=sh=>{
+      sh.uniforms.edgeField={value:new THREE.Vector2(burnish.scale,burnish.variation)};
+      sh.vertexShader="varying vec3 cutPos;\n"+sh.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\ncutPos=position;");
+      sh.fragmentShader="varying vec3 cutPos;\nuniform vec2 edgeField;\n"+sh.fragmentShader.replace("#include <map_fragment>", `#include <map_fragment>
+        vec3 q=cutPos*edgeField.x;
+        float fleck=sin(q.x*3.1+q.z*4.2+sin(q.y*3.7+q.x*1.4))*sin(q.z*2.4+q.y*3.6-q.x*1.5);
+        diffuseColor.rgb*=1.0+edgeField.y*fleck*.68;`);
+    };
+    mat.customProgramCacheKey=()=>"burnished-v4";
+    return;
+  }
+  if (dye && /^Impression/.test(mat.name)) {
+    mat.color.set(buttero[buttero.finish[finish].dyes][override].target).multiplyScalar(.46);
+    return;
+  }
   let lk = leatherKind(mat.name || "");
-  const F = FINISHES[override];
+  const F = dye ? {kind:dye.photo,tint:dye.target} : FINISHES[override];
   if (lk && F && lk.kind !== "flesh") lk = { kind: F.kind, exact: !F.tint, tint: F.tint };
   mat.userData.leather = !!lk;
   if (!lk) return;
-  const set = leatherSet(lk.kind);
+  const chord = /Chord cognac|Buttero fine/i.test(mat.name) && dye;
+  const recipe = buttero.finish[finish];
+  if (dye && lk.kind === "flesh") lk.tint = buttero[recipe.dyes][override].flesh;
+  const finishSurface = chord ? {...surface, ...buttero[recipe.surface]} : surface;
+  const grainSize = finishSurface.grainSize ?? 1;
+  const set = leatherSet(lk.kind, chord && recipe.dyes && override);
   // The natural photo is sun-washed, so natural leather is toned to the render plan's
   // natural veg-tan (#D6A678) while keeping its own grain and marks.
   const target = lk.tint
@@ -154,20 +187,47 @@ function leatherize(mat, override) {
   // the studio light washes the pale veg-tan out; warm it to match the card renders
   else if (lk.kind === "vegtan") mat.color.setRGB(0.83, 0.6, 0.47);
   else mat.color.setRGB(target.r / set.mean.r, target.g / set.mean.g, target.b / set.mean.b);
-  const bump = lk.kind === "flesh" ? 0.12 : 0.2;
+  if (chord) {
+    mat.color.set(recipe.dyes ? buttero[recipe.dyes][override].target : dye.target);
+    // Match the change in studio roughness while retaining the viewer light calibration.
+    mat.roughness = .08 + (recipe.roughness[0] + recipe.roughness[1]) / 2;
+    mat.metalness = 0;
+  }
+  const bump = chord ? finishSurface.grain * .70 * grainSize : lk.kind === "flesh" ? 0.12 : 0.2;
 
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.leatherColor = { value: set.color };
     sh.uniforms.leatherHeight = { value: set.height };
-    sh.uniforms.leatherTile = { value: set.tile };
-    sh.uniforms.leatherHeightTile = { value: set.heightTile };
+    sh.uniforms.leatherTile = { value: set.tile.clone().multiplyScalar(grainSize) };
+    sh.uniforms.leatherHeightTile = { value: set.heightTile.clone().multiplyScalar(grainSize) };
     sh.uniforms.leatherBump = { value: bump };
+    if (chord) {
+      sh.uniforms.photoMean = {value: set.mean};
+      sh.uniforms.photoWeight = {value: recipe.photoWeight};
+      sh.uniforms.dyeRange = {value: new THREE.Vector2(...recipe.dye)};
+      sh.uniforms.fieldScale = {value: new THREE.Vector2(surface.dyeScale,surface.polishScale / grainSize)};
+      sh.uniforms.glossRange = {value: recipe.roughness[1]-recipe.roughness[0]};
+      sh.uniforms.reflectance = {value: 2 * finishSurface.specular + (/quartet/.test(mat.name)?.33:finishSurface.coat)};
+      sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
+        uniform vec3 photoMean;
+        uniform vec2 dyeRange, fieldScale;
+        uniform float photoWeight, glossRange, reflectance;`)
+        .replace("#include <lights_physical_fragment>", `#include <lights_physical_fragment>
+          material.specularColor *= reflectance;`)
+        .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>
+          roughnessFactor += glossRange * (lNoise(hideUV * fieldScale.y) - 0.5);`);
+    }
     sh.vertexShader = sh.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vLeatherPos;\nvarying vec3 vLeatherNrm;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvLeatherPos = position;\nvLeatherNrm = normal;");
     sh.fragmentShader = sh.fragmentShader
       .replace("#include <common>", "#include <common>\n" + LEATHER_GLSL)
-      .replace("#include <map_fragment>", "#include <map_fragment>\ndiffuseColor.rgb *= leatherTri(leatherColor, leatherTile).rgb;")
+      .replace("#include <map_fragment>", chord ? `#include <map_fragment>
+        vec2 hideUV = vLeatherPos.xy + vLeatherPos.yz;
+        vec3 grainRatio = leatherTri(leatherColor, leatherTile).rgb / photoMean;
+        diffuseColor.rgb *= mix(vec3(1.0), grainRatio, photoWeight)
+                         * mix(dyeRange.x, dyeRange.y, lNoise(hideUV * fieldScale.x));`
+        : "#include <map_fragment>\ndiffuseColor.rgb *= leatherTri(leatherColor, leatherTile).rgb;")
       .replace(
         "#include <normal_fragment_maps>",
         `#include <normal_fragment_maps>
@@ -177,11 +237,13 @@ function leatherize(mat, override) {
         }`
       );
   };
-  mat.customProgramCacheKey = () => "leather";
+  mat.customProgramCacheKey = () => chord ? "chord" : "leather";
   mat.needsUpdate = true;
 }
 
 let renderer, scene, camera, controls;
+let key, windowLight, fill;
+const activeMaterials = new Set();
 let host = null;
 let model = null;
 let foldMeshes = [];
@@ -189,6 +251,7 @@ let foldSteps = 0;
 let fits = null; // per fold state: { center, dist }
 let unfold = 0; // 0 = as modelled (closed), 1 = flat
 let unfoldTarget = 0;
+let frameInsert = false;
 // Products with a separate opened model (modelOpen): the toggle swaps models instead of morphing.
 let variants = null; // { closed: { model, fit }, open: Promise<{ model, fit }> | { model, fit } }
 let showingOpen = false;
@@ -213,16 +276,35 @@ function init() {
   // instead of washing out pale where it faces the light
   scene.environmentIntensity = 0.6;
 
-  const key = new THREE.DirectionalLight(0xfff4e6, 1.0);
+  key = new THREE.DirectionalLight(0xfff4e6, 1.0);
   key.position.set(-1.2, 1.6, 1.4);
   scene.add(key);
+  // A low studio return casts the contact line at free pocket openings.
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFShadowMap;
+  fill=new THREE.DirectionalLight(0xfff3e9,.54);
+  fill.position.set(.82,-1.72,1.04);
+  fill.castShadow=true;
+  fill.shadow.mapSize.set(1024,1024);
+  Object.assign(fill.shadow.camera,{left:-.108,right:.108,top:.108,bottom:-.108,near:1.7,far:2.57});
+  fill.shadow.camera.updateProjectionMatrix();
+  fill.shadow.normalBias=.00012;
+  fill.shadow.bias=-.000025;
+  fill.shadow.radius=2;
+  fill.shadow.autoUpdate=false;
+  scene.add(fill);
+  windowLight = new THREE.PointLight(0xfffaf5, 0);
+  windowLight.position.set(-.174,.125,.091);
+  scene.add(windowLight);
   const rim = new THREE.DirectionalLight(0xffffff, 0.4);
   rim.position.set(1.4, 0.6, -1.2);
   scene.add(rim);
 
   camera = new THREE.PerspectiveCamera(30, 1, 0.001, 20);
   controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
+  controls.enableDamping = !reduced.matches;
+  controls.addEventListener("change", invalidate);
+  controls.addEventListener("start", () => { frameInsert = false; });
   controls.dampingFactor = 0.08;
   controls.enablePan = false;
   controls.rotateSpeed = 0.9;
@@ -237,15 +319,19 @@ function resize() {
   const h = host.clientHeight;
   if (!w || !h) return;
   renderer.setSize(w, h, false);
+  invalidate();
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
 }
 
 function clearModel() {
   if (model) scene.remove(model);
+  activeMaterials.forEach(m=>m.dispose());
+  activeMaterials.clear();
   model = null;
   foldMeshes = [];
   foldSteps = 0;
+  frameInsert = false;
   fits = null;
   variants = null;
   showingOpen = false;
@@ -307,6 +393,13 @@ function followFold(u, animating) {
   model.position.copy(center).negate();
   if (animating) {
     const dir = camera.position.clone().sub(controls.target).normalize();
+    // Show the page edges when shut and the spread when open. After an
+    // orbit or pinch, keep the customer's own angle instead.
+    if (frameInsert) {
+      const t = u*u*(3-2*u);
+      const a = THREE.MathUtils.degToRad(38 - 56*t);
+      dir.set(Math.sin(a), .54 - .22*t, Math.cos(a)).normalize();
+    }
     const cur = camera.position.distanceTo(controls.target);
     camera.position.copy(dir.multiplyScalar(cur + (dist - cur) * 0.12));
     controls.minDistance = Math.min(controls.minDistance, dist * 0.4);
@@ -348,7 +441,10 @@ function placeCameraOnPhoto(fit, photo, yaw = 0) {
   const dist = (s.y * H / (2 * t * h) + across * H / (2 * t * w)) / 2 + along / 2;
   if (!isFinite(dist) || dist <= 0) return false;
   const a = THREE.MathUtils.degToRad(yaw);
-  camera.position.set(dist * Math.sin(a), 0, dist * Math.cos(a));
+  const elevation = /notebook-cover-closed-loaded/.test(photo.src) ? .54 :
+    /notebook-cover-loaded/.test(photo.src) ? .32 :
+    /cadence|duet/.test(photo.src) ? .29 : /quartet-single/.test(photo.src) ? .16 : .0875;
+  camera.position.set(dist * Math.sin(a), dist * elevation, dist * Math.cos(a));
   camera.near = dist / 20;
   camera.far = dist * 10;
   camera.updateProjectionMatrix();
@@ -359,8 +455,13 @@ function placeCameraOnPhoto(fit, photo, yaw = 0) {
   return true;
 }
 
+// Render only while the camera or mesh is moving, or a resource changes.
+function invalidate() {
+  if (host && model && !rafId) rafId = requestAnimationFrame(loop);
+}
+
 function loop() {
-  rafId = requestAnimationFrame(loop);
+  rafId = null;
   if (!host || !host.isConnected || host.offsetParent === null) return;
   const now = performance.now();
   const dt = Math.min(0.1, (now - (lastFrame || now)) / 1000);
@@ -369,41 +470,60 @@ function loop() {
     // time-based, so a slow device frames the swapped model as quickly as a fast one
     const dir = camera.position.clone().sub(controls.target).normalize();
     const cur = camera.position.distanceTo(controls.target);
-    const next = cur + (distTarget - cur) * (1 - Math.exp(-dt * 9));
+    const next = reduced.matches ? distTarget : cur + (distTarget - cur) * (1 - Math.exp(-dt * 9));
     camera.position.copy(dir.multiplyScalar(next));
     if (Math.abs(distTarget - next) < distTarget * 0.002) distTarget = null;
   }
   if (model && Math.abs(unfoldTarget - unfold) > 0.0005) {
-    unfold += (unfoldTarget - unfold) * 0.07;
+    unfold = reduced.matches ? unfoldTarget : unfold + (unfoldTarget - unfold) * 0.07;
+    if (Math.abs(unfoldTarget - unfold) <= .0005) unfold = unfoldTarget;
     applyUnfold(unfold);
     followFold(unfold, true);
+    if (reduced.matches) distTarget = fitAt(unfold).dist;
   }
   controls.update();
   renderer.render(scene, camera);
+  if (distTarget !== null || Math.abs(unfoldTarget - unfold) > 0.0005) invalidate();
 }
 
 function load(url) {
   if (!cache.has(url)) {
-    cache.set(url, new Promise((resolve, reject) => loader.load(url, resolve, undefined, reject)));
+    const pending = new Promise((resolve, reject) => loader.load(url, resolve, undefined, reject));
+    pending.catch(() => cache.delete(url));
+    cache.set(url, pending);
   }
   return cache.get(url);
 }
 
-async function show(container, url, { onReady, onFoldable, onError, leather, openUrl, viewYaw = 0, photo, photoYaw = 0, flip = false } = {}) {
+async function show(container, url, { onReady, onFoldable, onError, leather, openUrl, viewYaw = 0, photo, photoYaw = 0, flip = false, initiallyOpen = false, finish = buttero.recommended } = {}) {
   if (!renderer) init();
+  scene.environmentIntensity = .28;
+  windowLight.intensity = .165;
+  const shadows=/cadence|duet|verse|unison|opus/.test(url);
+  fill.visible=shadows;
+  fill.shadow.needsUpdate=true;
+  key.intensity = shadows ? .265 : .45;
+  camera.fov = 10;
+  camera.updateProjectionMatrix();
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.toneMappingExposure = 0.72;
+  renderer.domElement.style.filter = 'drop-shadow(10px 20px 24px rgba(25,23,21,.22))';
   const token = ++loadToken;
   host = container;
   if (renderer.domElement.parentElement !== container) container.prepend(renderer.domElement);
   clearModel();
   resize();
-  if (!rafId) loop();
+  lastFrame = 0;
 
   try {
-    const gltf = await load(url);
+    if (!leather) leather = "cognac";
+    const [gltf] = await Promise.all([load(url), leatherSet(buttero.colors[leather].photo, buttero.finish[finish].dyes && leather).ready]);
     if (token !== loadToken) return;
-    model = prepare(gltf, leather);
+    model = prepare(gltf, leather, false, finish);
+    frameInsert = /notebook-cover-loaded/.test(url);
     if (flip) model.rotation.y = Math.PI; // the model was built facing away
     scene.add(model);
+    fill.shadow.needsUpdate=true;
     unfold = unfoldTarget = 0;
     applyUnfold(0);
     resize(); // the modal may have opened while the model loaded
@@ -422,10 +542,10 @@ async function show(container, url, { onReady, onFoldable, onError, leather, ope
     }
     if (!placeCameraOnPhoto(closed, photo, photoYaw)) placeCamera(closed.dist, viewYaw);
     if (openUrl && !foldSteps) {
-      variants = { closed: { model, fit: closed } };
+      variants = { onError, closed: { model, fit: closed } };
       variants.open = load(openUrl).then((g) => {
         if (token !== loadToken) return null;
-        const m = prepare(g, leather, true);
+        const m = prepare(g, leather, true, finish);
         if (flip) m.rotation.y = Math.PI;
         const fit = measure(m);
         m.position.copy(fit.center).negate();
@@ -433,24 +553,88 @@ async function show(container, url, { onReady, onFoldable, onError, leather, ope
       });
       variants.open.catch((err) => console.warn("[viewer] could not load", openUrl, err));
     }
+    if(foldSteps && initiallyOpen){
+      unfold=unfoldTarget=1;
+      applyUnfold(1);
+      followFold(1,false);
+      if (!/notebook-cover-loaded/.test(url) || !placeCameraOnPhoto(fits[foldSteps], photo, photoYaw))
+        placeCamera(fitAt(1).dist,-12);
+    }
+    if(initiallyOpen && variants){
+      const opened=await variants.open;
+      if(token!==loadToken || !opened)return;
+      scene.remove(model);
+      model=opened.model;
+      scene.add(model);
+    fill.shadow.needsUpdate=true;
+      showingOpen=true;
+      placeCamera(opened.fit.dist,0);
+    }
     onFoldable && onFoldable(foldSteps > 0 || !!variants);
+    invalidate();
     onReady && onReady();
   } catch (err) {
     console.warn("[viewer] could not load", url, err);
-    onError && onError(err);
+    if (token === loadToken) onError?.(err);
   }
 }
 
 // A loaded glTF scene, cloned and dressed in the leather shader. Morph-target fold meshes
 // are collected unless this is a second (opened) model.
-function prepare(gltf, leather, second = false) {
+function prepare(gltf, leather, second = false, finish = buttero.recommended) {
   const root = gltf.scene.clone(true);
+  const materials = new Map();
   root.traverse((o) => {
     // Cut edges are thin strips seen almost edge-on; their depth is unreliable there,
     // so push them back a little or a hidden edge (e.g. a sleeve behind a panel) bleeds through.
     if (o.isMesh) {
-      leatherize(o.material, leather);
-      metalize(o.material, FINISHES[leather] && FINISHES[leather].metal);
+      // Object3D.clone shares materials with the cached GLB. Isolate each color.
+      if (!materials.has(o.material)) materials.set(o.material,o.material.clone());
+      o.material = materials.get(o.material);
+      activeMaterials.add(o.material);
+      o.castShadow=o.receiveShadow=true;
+      if(/^Ivory/.test(o.material.name)){
+        // Prevent the studio return intended for leather from clipping white paper.
+        o.material.color.multiplyScalar(.68);
+        o.material.roughness = 1;
+        if(/^Ivory [|] 0/.test(o.material.name)){
+          // Anchor the ink in the open sheet coordinates throughout the fold.
+          const g = o.geometry;
+          if (!g.hasAttribute("sheet")) {
+            const base = g.attributes.position;
+            const flat = g.morphAttributes.position.at(-1);
+            const xy = new Float32Array(base.count * 2);
+            for (let i = 0; i < base.count; i++) {
+              xy[2*i] = (base.getX(i) + flat.getX(i)) * 1000;
+              xy[2*i+1] = (base.getY(i) + flat.getY(i)) * 1000;
+            }
+            g.setAttribute("sheet", new THREE.BufferAttribute(xy, 2));
+          }
+          // Filter fine printed lines across one pixel. Fade softly into the
+          // binding and add fine paper fibres in the page's own coordinates.
+          o.material.onBeforeCompile=sh=>{
+            sh.vertexShader="attribute vec2 sheet; varying vec3 page;\n"+sh.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\npage=vec3(sheet,0.);");
+            sh.fragmentShader="varying vec3 page;\n"+sh.fragmentShader.replace("#include <opaque_fragment>",`
+              float u=abs(page.x), v=page.y;
+              float px=max(.01,fwidth(v)), py=max(.01,fwidth(u));
+              float d=abs(mod(v+3.5,7.)-3.5);
+              float ink=clamp((px*.5+.11-d)/px,0.,min(1.,.22/px));
+              float rule=clamp((py*.5+.12-abs(u-14.))/py,0.,min(1.,.24/py));
+              float fibre=fract(sin(dot(floor(page.xy*vec2(4.,8.)),vec2(12.9898,78.233)))*43758.5453);
+              vec3 stock=vec3(.85,.79,.65);
+              outgoingLight=stock*(.54+.40*min(1.12,outgoingLight.g));
+              outgoingLight*=1.-.44*exp(-u/4.8)-.08*exp(-abs(u-11.)/7.);
+              outgoingLight*=1.+.032*(fibre-.5)*clamp(.45/px,0.,1.);
+              if(u>9. && u<136. && v>-94. && v<87.)
+                outgoingLight=mix(outgoingLight,vec3(.145,.184,.21),ink*.81);
+              if(abs(v)<96.)outgoingLight=mix(outgoingLight,vec3(.47,.125,.072),rule*.72);
+              #include <opaque_fragment>`);
+          };
+          o.material.customProgramCacheKey=()=>"ruled-sheet";
+        }
+      }
+      leatherize(o.material, leather, finish);
+      if(!/^Hardware/.test(o.material.name)) metalize(o.material, FINISHES[leather] && FINISHES[leather].metal);
     }
     if (o.isMesh && /Edge/.test(o.material.name) && !o.material.polygonOffset) {
       o.material.polygonOffset = true;
@@ -469,7 +653,13 @@ function prepare(gltf, leather, second = false) {
 // Swap to the other model behind a quick fade, and ease the camera to frame it.
 async function swapTo(open) {
   const token = loadToken;
-  const v = await (open ? variants.open : variants.closed);
+  let v;
+  try {
+    v = await (open ? variants.open : variants.closed);
+  } catch (error) {
+    if (token === loadToken && showingOpen === open) variants.onError?.(error);
+    return;
+  }
   if (!v || token !== loadToken || showingOpen !== open) return;
   const canvas = renderer.domElement;
   canvas.style.transition = "opacity 0.18s ease";
@@ -480,11 +670,13 @@ async function swapTo(open) {
     scene.remove(model);
     model = v.model;
     scene.add(model);
+    fill.shadow.needsUpdate=true;
     distTarget = v.fit.dist;
     controls.minDistance = Math.min(controls.minDistance, v.fit.dist * 0.4);
     controls.maxDistance = Math.max(controls.maxDistance, v.fit.dist * 2.4);
+    invalidate();
     canvas.style.opacity = "1";
-  }, 180);
+  }, reduced.matches ? 0 : 180);
 }
 
 function setOpen(open) {
@@ -494,10 +686,14 @@ function setOpen(open) {
     return;
   }
   unfoldTarget = open ? 1 : 0;
+  invalidate();
 }
 
 function stop() {
   loadToken++;
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = null;
+  host = null;
   clearModel();
 }
 
@@ -508,4 +704,3 @@ function info() {
 }
 
 window.SLViewer = { show, setOpen, stop, info };
-window.dispatchEvent(new Event("slviewer-ready"));

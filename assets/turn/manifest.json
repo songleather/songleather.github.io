@@ -1,82 +1,82 @@
 {
  "duet": {
   "frames": 8,
-  "w": 359,
-  "h": 248,
+  "w": 357,
+  "h": 289,
   "mmPerPx": 0.264,
-  "restW": 339,
-  "restH": 228
+  "restW": 337,
+  "restH": 246
  },
  "cadence": {
   "frames": 8,
-  "w": 263,
-  "h": 383,
+  "w": 252,
+  "h": 411,
   "mmPerPx": 0.264,
-  "restW": 243,
-  "restH": 363
+  "restW": 232,
+  "restH": 377
  },
  "opus": {
   "frames": 8,
-  "w": 290,
-  "h": 410,
+  "w": 279,
+  "h": 438,
   "mmPerPx": 0.264,
-  "restW": 270,
-  "restH": 390
+  "restW": 259,
+  "restH": 403
  },
  "verse": {
   "frames": 8,
-  "w": 275,
-  "h": 371,
+  "w": 267,
+  "h": 399,
   "mmPerPx": 0.264,
-  "restW": 255,
-  "restH": 351
+  "restW": 247,
+  "restH": 363
  },
  "belt": {
   "frames": 8,
-  "w": 466,
-  "h": 441,
-  "mmPerPx": 0.34571,
-  "restW": 446,
-  "restH": 421
+  "w": 458,
+  "h": 489,
+  "mmPerPx": 0.3626666666666667,
+  "restW": 416,
+  "restH": 464
  },
  "notebook-cover": {
   "frames": 8,
-  "w": 451,
-  "h": 666,
-  "mmPerPx": 0.33333,
-  "restW": 431,
-  "restH": 646
+  "w": 370,
+  "h": 597,
+  "mmPerPx": 0.4,
+  "restW": 350,
+  "restH": 553
  },
  "keychain": {
   "frames": 8,
-  "w": 194,
-  "h": 574,
-  "mmPerPx": 0.19333,
-  "restW": 174,
-  "restH": 554
+  "w": 176,
+  "h": 560,
+  "mmPerPx": 0.19333333333333333,
+  "restW": 156,
+  "restH": 540
  },
  "note": {
   "frames": 8,
-  "w": 186,
-  "h": 591,
-  "mmPerPx": 0.19333,
-  "restW": 166,
-  "restH": 570
+  "w": 145,
+  "h": 579,
+  "mmPerPx": 0.19333333333333333,
+  "restW": 125,
+  "restH": 558
  },
  "quartet": {
   "frames": 8,
-  "w": 538,
-  "h": 570,
-  "mmPerPx": 0.19333,
-  "restW": 518,
-  "restH": 550
+  "w": 440,
+  "h": 494,
+  "mmPerPx": 0.2613333333333333,
+  "restW": 420,
+  "restH": 456
  },
  "unison": {
   "frames": 8,
-  "w": 244,
-  "h": 370,
+  "w": 240,
+  "h": 396,
   "mmPerPx": 0.264,
-  "restW": 224,
-  "restH": 350
+  "restW": 220,
+  "restH": 361
  }
 }
