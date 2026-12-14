@@ -80,14 +80,16 @@ a {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
   text-decoration: none;
 }
 
 .brand-mark {
-  width: 24px;
-  height: 15px;
+  width: 20px;
+  height: 13px;
   color: var(--ink);
+  flex-shrink: 0;
+  transform: translateY(-0.5px);
 }
 
 .brand-wordmark {
