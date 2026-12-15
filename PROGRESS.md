@@ -91,3 +91,12 @@ All four updated hero pairs align at 0 px horizontal and vertical offset. The sa
 
 Song Leather's CAD moved from Fusion 360 to SolidCraft. Each product's design is now in `designs/leather-goods/<type>/<model>/solidcraft/` in the parent repo. The website's models and turntables are unchanged: they were already built from the same geometry. Each converted design matches Fusion, and the Key (145 mm strap) and Folio match the templates and the models shown here. The buckle hardware models mentioned above are still the earlier Fusion reconstructions, carried into the belts' SolidCraft designs as plain solids.
 
+
+### Baked shadows and accessory updates (2026-12-14)
+
+- The hero, the Chord, the four companion wallets, The Segno and The Folio now have a soft overhead contact shadow baked into their renders (`designs/leather-goods/blender/overhead_shadow.py`). The CSS `drop-shadow` is off for them. The Key, Quartet and Note keep the CSS shadow. Cards are sized at true scale from the leather's own box (`lx, ly, lw, lh` in each turn spec), so the shadow spills past the card.
+- The Segno lies flat with its buckle forward. The Folio's closed cover shows the notebook pressing through, in the stills and in its 3D model.
+- The Segno and Folio sit right under the "Handcrafted wallets…" line, above the three pillars.
+- The Ensemble's opened flap rolls once out of the back panel instead of folding twice over the top edge, in the still and the 3D model.
+- The Quartet is $20 for the set of four.
+- The black, natural and whiskey versions under `assets/wallets/<colour>/` are updated to match.
