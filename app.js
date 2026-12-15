@@ -167,14 +167,14 @@ const PRODUCTS = [
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "Cut from a single piece of Buttero. Tapered sleeves fold inside to hold your notebook, hand-stitched along the top and bottom, made to carry your sketches and notes for years.",
-    loaded: "assets/trimmed/notebook-cover-loaded.png?v=17",
-    closedLoaded: "assets/trimmed/notebook-cover-closed-loaded.png?v=17",
+    loaded: "assets/trimmed/notebook-cover-loaded.png?v=18",
+    closedLoaded: "assets/trimmed/notebook-cover-closed-loaded.png?v=18",
     modelLoaded: "assets/models/notebook-cover-loaded.glb?v=17",
-    front: "assets/trimmed/notebook-cover-front.png?v=17",
-    back: "assets/trimmed/notebook-cover-back.png?v=17",
+    front: "assets/trimmed/notebook-cover-front.png?v=18",
+    back: "assets/trimmed/notebook-cover-back.png?v=18",
     isRender: true,
     photoYaw: 6,
-    model: "assets/models/notebook-cover.glb?v=13",
+    model: "assets/models/notebook-cover.glb?v=18",
     stripeUrl: null,
   },
   {
@@ -715,7 +715,7 @@ function renderPose(p, next, toggle = false) {
   };
   async function start() {
     await Promise.all([
-      import("./viewer.js?v=22"),
+      import("./viewer.js?v=24"),
       Promise.race([detailFallback.decode().catch(() => {}), new Promise(ok => setTimeout(ok, 350))])
     ]);
     if (!active()) return;
@@ -1075,7 +1075,7 @@ function renderSectionGrid(containerId, sectionName) {
 
 /* ---------- Turntable cards: Blender frames of the real model, so the leather keeps its
    thickness as it turns (a flat photo tilted in CSS looks paper-thin) ---------- */
-const TURN_V = 16;
+const TURN_V = 17;
 function turnFrame(p, i) {
   return "assets/turn/"+p.id+"/f"+String(i).padStart(2,"0")+".webp?v="+TURN_V;
 }

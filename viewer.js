@@ -614,23 +614,35 @@ function prepare(gltf, leather, second = false, finish = buttero.recommended) {
           // binding and add fine paper fibres in the page's own coordinates.
           o.material.onBeforeCompile=sh=>{
             sh.vertexShader="attribute vec2 sheet; varying vec3 page;\n"+sh.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\npage=vec3(sheet,0.);");
-            sh.fragmentShader="varying vec3 page;\n"+sh.fragmentShader.replace("#include <opaque_fragment>",`
+            sh.fragmentShader=`varying vec3 page;
+              // Uncoated ivory notebook paper (mm): a soft cloudy formation, short crossing
+              // fibres and a fine tooth, each faded out once it is finer than a pixel.
+              float paperHash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+              float paperNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+                return mix(mix(paperHash(i),paperHash(i+vec2(1,0)),f.x),mix(paperHash(i+vec2(0,1)),paperHash(i+vec2(1,1)),f.x),f.y);}
+              float paperGrain(vec2 p,float px){
+                float cloud=.5*paperNoise(p*.18)+.3*paperNoise(p*.45+7.)+.2*paperNoise(p*1.1+3.)-.5;
+                vec2 a=mat2(.8,.6,-.6,.8)*p, b=mat2(.6,-.8,.8,.6)*p;
+                float fibre=paperNoise(a*vec2(.45,3.2))+paperNoise(b*vec2(.45,3.2))-1.;
+                float tooth=paperNoise(p*2.2+11.)-.5;
+                return .16*cloud+.09*fibre*smoothstep(.3,.12,px)+.08*tooth*smoothstep(.16,.06,px);
+              }
+`+sh.fragmentShader.replace("#include <opaque_fragment>",`
               float u=abs(page.x), v=page.y;
               float px=max(.01,fwidth(v)), py=max(.01,fwidth(u));
               float d=abs(mod(v+3.5,7.)-3.5);
               float ink=clamp((px*.5+.11-d)/px,0.,min(1.,.22/px));
               float rule=clamp((py*.5+.12-abs(u-14.))/py,0.,min(1.,.24/py));
-              float fibre=fract(sin(dot(floor(page.xy*vec2(4.,8.)),vec2(12.9898,78.233)))*43758.5453);
               vec3 stock=vec3(.85,.79,.65);
               outgoingLight=stock*(.54+.40*min(1.12,outgoingLight.g));
               outgoingLight*=1.-.44*exp(-u/4.8)-.08*exp(-abs(u-11.)/7.);
-              outgoingLight*=1.+.032*(fibre-.5)*clamp(.45/px,0.,1.);
+              outgoingLight*=1.+paperGrain(page.xy,max(px,py));
               if(u>9. && u<136. && v>-94. && v<87.)
                 outgoingLight=mix(outgoingLight,vec3(.145,.184,.21),ink*.81);
               if(abs(v)<96.)outgoingLight=mix(outgoingLight,vec3(.47,.125,.072),rule*.72);
               #include <opaque_fragment>`);
           };
-          o.material.customProgramCacheKey=()=>"ruled-sheet";
+          o.material.customProgramCacheKey=()=>"ruled-sheet-grain";
         }
       }
       leatherize(o.material, leather, finish);
