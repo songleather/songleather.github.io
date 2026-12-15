@@ -7,19 +7,19 @@ const PRODUCTS = [
     subtitle: "No-stitch origami wallet",
     materials: "Full-grain Italian Buttero veg-tan",
     section: "wallets",
-    turn: { frames: 8, w: 240, h: 396, mmPerPx: 0.264000 }, // Blender turntable (assets/turn/unison), from its back pose
+    turn: { frames: 8, w: 503, h: 435, mmPerPx: 0.264000, lx: 144, ly: 12, lw: 216, lh: 374 }, // Blender turntable (assets/turn/unison), from its back pose; baked overhead shadow, l*: leather box
     price: 45,
     capacity: "4–6 cards + folded bills",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Craft Guarantee",
     story: "Every part playing together — an outer sleeve and an inner wrap of vegetable-tanned leather, their folds locking into each other with zero thread.",
     photo: "assets/photos/unison-cutout.png",
-    inside: "assets/trimmed/unison-open.png?v=14",
-    front: "assets/trimmed/unison-back.png?v=13", // the plain side, as the card and the 3D view show it
-    back: "assets/trimmed/unison-front.png?v=13",
+    inside: "assets/trimmed/unison-open.png?v=18",
+    front: "assets/trimmed/unison-back.png?v=16", // the plain side, as the card and the 3D view show it
+    back: "assets/trimmed/unison-front.png?v=16",
     photoYaw: 24,
     model: "assets/models/unison.glb?v=13",
-    modelOpen: "assets/models/unison-open.glb?v=14", // the top flap lifted 170 degrees
+    modelOpen: "assets/models/unison-open.glb?v=18", // the top flap lifted, one soft roll from the back panel (build_unison.py)
     viewYaw: 24, // the tucked tab and slit only read at an angle
     flip: true, // the model was built with its back toward the camera
     stripeUrl: null,
@@ -31,15 +31,15 @@ const PRODUCTS = [
     subtitle: "One-stitch origami wallet",
     materials: "Full-grain Italian Buttero, waxed linen thread",
     section: "wallets",
-    turn: { frames: 8, w: 252, h: 411, mmPerPx: 0.264000 }, // Blender turntable (assets/turn/cadence), from its back pose
+    turn: { frames: 8, w: 542, h: 452, mmPerPx: 0.264000, lx: 162, ly: 12, lw: 229, lh: 391 }, // Blender turntable (assets/turn/cadence), from its back pose; baked overhead shadow, l*: leather box
     price: 55,
     capacity: "4–7 cards + quick thumb slot",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "One short, crisp note — an origami fold anchored by a single hand-stitched seam.",
     photo: "assets/photos/cadence-cutout.png",
-    front: "assets/trimmed/cadence-back.png?v=14", // diagonal-pocket side, as the card and the 3D view show it
-    back: "assets/trimmed/cadence-front.png?v=14",
+    front: "assets/trimmed/cadence-back.png?v=16", // diagonal-pocket side, as the card and the 3D view show it
+    back: "assets/trimmed/cadence-front.png?v=16",
     photoYaw: 6,
     model: "assets/models/cadence.glb?v=14",
     leather: "cognac", // modelled in natural; shown in cognac like the rest
@@ -53,14 +53,14 @@ const PRODUCTS = [
     subtitle: "Two-piece folding wallet",
     materials: "Full-grain Italian Buttero, waxed linen thread",
     section: "wallets",
-    turn: { frames: 8, w: 357, h: 289, mmPerPx: 0.264000 }, // Blender turntable (assets/turn/duet)
+    turn: { frames: 8, w: 515, h: 311, mmPerPx: 0.264000, lx: 89, ly: 12, lw: 336, lh: 267 }, // Blender turntable (assets/turn/duet), baked overhead shadow, l*: leather box
     price: 65,
     capacity: "6–8 cards + folded cash",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "Two pieces playing as one — a compact two-piece folding structure in a single tone of vegetable-tanned Buttero.",
-    front: "assets/trimmed/duet-front.png?v=13",
-    back: "assets/trimmed/duet-back.png?v=13",
+    front: "assets/trimmed/duet-front.png?v=16",
+    back: "assets/trimmed/duet-back.png?v=16",
     isRender: true,
     isWide: true,
     photoYaw: 6,
@@ -74,14 +74,14 @@ const PRODUCTS = [
     subtitle: "Slim vertical bifold",
     materials: "Full-grain Italian Buttero, hand saddle-stitched",
     section: "wallets-2",
-    turn: { frames: 8, w: 267, h: 399, mmPerPx: 0.264000 }, // Blender turntable (assets/turn/verse)
+    turn: { frames: 8, w: 558, h: 439, mmPerPx: 0.264000, lx: 156, ly: 12, lw: 244, lh: 376 }, // Blender turntable (assets/turn/verse), baked overhead shadow, l*: leather box
     price: 120,
     capacity: "6–8 cards + folded cash",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "A familiar theme, played our way — a slim vertical bifold with stepped, chamfered card pockets, in one tone of Buttero inside and out.",
-    front: "assets/trimmed/verse-front.png?v=13",
-    back: "assets/trimmed/verse-back.png?v=13",
+    front: "assets/trimmed/verse-front.png?v=16",
+    back: "assets/trimmed/verse-back.png?v=16",
     isRender: true,
     photoYaw: 6,
     model: "assets/models/verse.glb?v=13",
@@ -95,17 +95,17 @@ const PRODUCTS = [
     subtitle: "Vertical bifold",
     materials: "Full-grain Italian Buttero, hand saddle-stitched",
     section: "wallets-2", // second row: The Chord and The Motif
-    turn: { frames: 8, w: 279, h: 438, mmPerPx: 0.264000 }, // Blender turntable (assets/turn/opus)
+    turn: { frames: 8, w: 534, h: 475, mmPerPx: 0.264000, lx: 144, ly: 12, lw: 253, lh: 415 }, // Blender turntable (assets/turn/opus), baked overhead shadow, l*: leather box
     price: 185,
     capacity: "10–12 cards + folded cash",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "Many notes struck as one — our flagship vertical bifold, hand-stitched to order with full everyday capacity.",
     photo: "assets/photos/opus-cutout.png",
-    front: "assets/trimmed/opus-front.png?v=13",
+    front: "assets/trimmed/opus-front.png?v=16",
     photoYaw: 6,
     leather: "cognac",
-    back: "assets/trimmed/opus-back.png?v=13",
+    back: "assets/trimmed/opus-back.png?v=16",
     model: "assets/models/opus.glb?v=13",
     modelOpen: "assets/models/opus-open.glb?v=13",
     stripeUrl: null,
@@ -117,14 +117,14 @@ const PRODUCTS = [
     subtitle: "Custom waist size · Made to order",
     materials: "Heavy full-grain veg-tan strap, solid hardware",
     section: "belts-small",
-    turn: { frames: 8, w: 458, h: 489, mmPerPx: 0.3626666666666667 }, // Blender turntable (assets/turn/belt)
+    turn: { frames: 8, w: 537, h: 368, mmPerPx: 0.36267, lx: 58, ly: 12, lw: 420, lh: 319 }, // Blender turntable (assets/turn/belt), lying flat, buckle forward; baked overhead shadow, l*: leather box
     price: 75,
     capacity: "Custom fitted waist size (28″–44″)",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Hardware & Craft Warranty",
     story: "Like the sign that sends the music back around, it loops back to its buckle. Cut to your exact waist from thick full-grain vegetable-tanned leather with hand-burnished edges.",
-    front: "assets/trimmed/belt-front.png?v=13",
-    back: "assets/trimmed/belt-back.png?v=13",
+    front: "assets/trimmed/belt-front.png?v=17",
+    back: "assets/trimmed/belt-back.png?v=17",
     isRender: true,
     isBelt: true,
     photoYaw: -28,
@@ -161,20 +161,20 @@ const PRODUCTS = [
     subtitle: "One-piece cover with tapered sleeves",
     materials: "Full-grain Italian Buttero, waxed linen thread",
     section: "belts-small",
-    turn: { frames: 8, w: 370, h: 597, mmPerPx: 0.400000 }, // Blender turntable (assets/turn/notebook-cover)
+    turn: { frames: 8, w: 575, h: 630, mmPerPx: 0.41333, lx: 121, ly: 11, lw: 336, lh: 557 }, // Blender turntable (assets/turn/notebook-cover), closed with the notebook pressing through; baked overhead shadow, l*: leather box
     price: 85,
     capacity: "A5 pages (148 × 210 mm) with 202 mm insert covers",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Stitch Warranty",
     story: "Cut from a single piece of Buttero. Tapered sleeves fold inside to hold your notebook, hand-stitched along the top and bottom, made to carry your sketches and notes for years.",
-    loaded: "assets/trimmed/notebook-cover-loaded.png?v=15",
-    closedLoaded: "assets/trimmed/notebook-cover-closed-loaded.png?v=15",
-    modelLoaded: "assets/models/notebook-cover-loaded.glb?v=15",
-    front: "assets/trimmed/notebook-cover-front.png?v=13",
-    back: "assets/trimmed/notebook-cover-back.png?v=13",
+    loaded: "assets/trimmed/notebook-cover-loaded.png?v=18",
+    closedLoaded: "assets/trimmed/notebook-cover-closed-loaded.png?v=18",
+    modelLoaded: "assets/models/notebook-cover-loaded.glb?v=17",
+    front: "assets/trimmed/notebook-cover-front.png?v=18",
+    back: "assets/trimmed/notebook-cover-back.png?v=18",
     isRender: true,
     photoYaw: 6,
-    model: "assets/models/notebook-cover.glb?v=13",
+    model: "assets/models/notebook-cover.glb?v=18",
     stripeUrl: null,
   },
   {
@@ -187,7 +187,7 @@ const PRODUCTS = [
     turn: { frames: 8, w: 440, h: 494, mmPerPx: 0.2613333333333333 }, // Blender turntable (assets/turn/quartet)
     leather: "cognac", // cognac in the 3D viewer, nickel hardware, matching its card
     displayScale: 0.62, // shown smaller, closer to its real size beside the keychain
-    price: 40,
+    price: 20, // the set of four
     capacity: "Four 100 × 100 mm coasters",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Craft Guarantee",
@@ -602,7 +602,7 @@ function renderSearchResults(query) {
     .map(
       (p, i) => `
       <button type="button" class="search-card${i === 0 ? " is-active" : ""}" role="option" data-open-detail="${p.id}">
-        <span class="search-card-media"><img data-product="${p.id}" src="${p.front}" alt="" loading="lazy" /></span>
+        <span class="search-card-media"><img${baked(p) ? ' class="is-baked"' : ""} data-product="${p.id}" src="${p.front}" alt="" loading="lazy" /></span>
         <span class="search-card-name">${p.name}</span>
         <span class="search-card-sub">${p.subtitle}</span>
         <span class="search-card-price">${formatUSD(p.price)}</span>
@@ -696,6 +696,7 @@ function renderPose(p, next, toggle = false) {
   describe(coastersBtn, !!p.modelSingle, !single, single ? "Show four coasters" : "Show one coaster");
   detailFallback.alt = p.name + " — " + description;
   detailFallback.src = image;
+  detailFallback.classList.toggle("is-baked", baked(p));
   detailViewer.setAttribute("aria-label", detailFallback.alt);
   if (toggle && sameInsert && !p.modelSingle &&
       detailViewer.classList.contains("is-3d")) {
@@ -714,7 +715,7 @@ function renderPose(p, next, toggle = false) {
   };
   async function start() {
     await Promise.all([
-      import("./viewer.js?v=22"),
+      import("./viewer.js?v=24"),
       Promise.race([detailFallback.decode().catch(() => {}), new Promise(ok => setTimeout(ok, 350))])
     ]);
     if (!active()) return;
@@ -801,7 +802,7 @@ document.getElementById("detailAddCartBtn").addEventListener("click", () => {
   const frames = new Array(TOTAL_FRAMES);
   const loaded = new Array(TOTAL_FRAMES).fill(false);
 
-  const frameUrl = (idx) => `assets/hero-opus-fine/frame_${String(idx).padStart(3, "0")}.webp?v=15`;
+  const frameUrl = (idx) => `assets/hero-opus-fine/frame_${String(idx).padStart(3, "0")}.webp?v=16`;
 
   let targetP = 0;
   let currentP = 0;
@@ -1042,7 +1043,7 @@ function renderSectionGrid(containerId, sectionName) {
         <button type="button" aria-label="View ${p.name}" aria-haspopup="dialog" class="hg-media-wrap" data-detail="${p.id}"${p.displayScale ? ` style="--display-scale:${p.displayScale}"` : ""}>
           <span class="hg-media-inner">
             ${p.turn
-              ? `<img class="hg-img hg-turn" src="${turnFrame(p, 0)}" width="${p.turn.w}" height="${p.turn.h}" alt="${p.name}" loading="lazy" data-turn="${p.id}" />`
+              ? `<img class="hg-img hg-turn${baked(p) ? " is-baked" : ""}" src="${turnFrame(p, 0)}" width="${p.turn.w}" height="${p.turn.h}" alt="${p.name}" loading="lazy" data-turn="${p.id}" />`
               : `<img class="hg-img hg-img-front ${p.isRender ? "is-render" : ""}" data-product="${p.id}" src="${p.front}" alt="${p.name}" loading="lazy" />
             ${p.tiltOnly ? "" : `<img class="hg-img hg-img-back ${p.isRender ? "is-render" : ""}" src="${p.back}" alt="${p.name} reverse view" loading="lazy" />`}`}
           </span>
@@ -1074,7 +1075,7 @@ function renderSectionGrid(containerId, sectionName) {
 
 /* ---------- Turntable cards: Blender frames of the real model, so the leather keeps its
    thickness as it turns (a flat photo tilted in CSS looks paper-thin) ---------- */
-const TURN_V = 14;
+const TURN_V = 17;
 function turnFrame(p, i) {
   return "assets/turn/"+p.id+"/f"+String(i).padStart(2,"0")+".webp?v="+TURN_V;
 }
@@ -1132,7 +1133,13 @@ const SCALE_GROUPS = [
   ["beltsSmallGrid"],
   ["smallGoodsGrid"],
 ];
+// Renders with a baked overhead shadow carry their leather box (lx, ly, lw, lh, frame px):
+// true scale comes from the leather alone, and the shadow spills past the card.
+function baked(p) {
+  return !!(p.turn && p.turn.lw);
+}
 function realSize(p) {
+  if (baked(p)) return [p.turn.lw * p.turn.mmPerPx, p.turn.lh * p.turn.mmPerPx];
   if (p.turn) return [p.turn.w * p.turn.mmPerPx, p.turn.h * p.turn.mmPerPx];
   return p.realSizeMm || null;
 }
@@ -1146,7 +1153,7 @@ function sizeCardsToScale() {
         const p = PRODUCTS.find((x) => x.id === el.dataset.id);
         const mm = p && realSize(p);
         const wrap = el.querySelector(".hg-media-wrap");
-        if (mm && wrap) items.push({ el, wrap, mm });
+        if (mm && wrap) items.push({ el, wrap, mm, p });
       });
     });
     if (!items.length) return;
@@ -1157,9 +1164,18 @@ function sizeCardsToScale() {
       if (r.width && r.height) k = Math.min(k, (r.width * 0.94) / mm[0], (r.height * 0.96) / mm[1]);
     });
     if (!isFinite(k)) return;
-    items.forEach(({ el, mm }) => {
+    items.forEach(({ el, mm, p }) => {
       el.querySelectorAll(".hg-img").forEach((im) => {
-        im.style.width = `${(mm[0] * k).toFixed(1)}px`;
+        if (baked(p) && im.classList.contains("hg-turn")) {
+          // Scale the whole frame so its leather is true size, then centre the leather
+          // on the card and stand it on the shelf; the soft shadow overflows the card.
+          const t = p.turn, px = t.mmPerPx * k;
+          im.style.width = `${(t.w * px).toFixed(1)}px`;
+          im.style.left = `${((t.w / 2 - (t.lx + t.lw / 2)) * px).toFixed(1)}px`;
+          im.style.top = `${((t.h - (t.ly + t.lh)) * px).toFixed(1)}px`;
+        } else {
+          im.style.width = `${(mm[0] * k).toFixed(1)}px`;
+        }
         im.style.height = "auto";
       });
     });

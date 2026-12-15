@@ -225,7 +225,7 @@ a {
   object-fit: contain;
   user-select: none;
   pointer-events: none;
-  filter: drop-shadow(12px 24px 28px rgba(30, 26, 23, 0.17));
+  /* the hero frames carry their own baked overhead shadow */
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
@@ -528,6 +528,20 @@ a {
   transform: none;
 }
 
+/* Baked overhead shadow (Blender): no CSS shadow on top. The frame is larger than the
+   leather; JS sizes and offsets it so the leather sits true-scale on the shelf. */
+.hg-img.is-baked,
+.search-card-media img.is-baked,
+.detail-fallback.is-baked {
+  filter: none;
+}
+.hg-item.is-turn .hg-img.hg-turn.is-baked {
+  position: relative;
+  max-width: none;
+  max-height: none;
+  flex-shrink: 0;
+}
+
 /* Tilt-only cards (Cadence): keep the real front photo on hover, no swap */
 .hg-item.is-tilt-only .hg-media-wrap:hover .hg-img-front {
   opacity: 1;
@@ -679,6 +693,17 @@ a {
 .craft-interlude {
   padding: 72px 32px 68px;
   max-width: 1080px;
+}
+
+/* The craft line leads into The Segno & The Folio; the pillars follow them. */
+.craft-interlude-lead {
+  padding-bottom: 8px;
+}
+.craft-interlude-pillars {
+  padding-top: 24px;
+}
+.craft-interlude-pillars .craft-pillars {
+  margin-top: 0;
 }
 
 .craft-pillars {
