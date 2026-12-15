@@ -14,12 +14,12 @@ const PRODUCTS = [
     warranty: "5-Year Craft Guarantee",
     story: "Every part playing together — an outer sleeve and an inner wrap of vegetable-tanned leather, their folds locking into each other with zero thread.",
     photo: "assets/photos/unison-cutout.png",
-    inside: "assets/trimmed/unison-open.png?v=16",
+    inside: "assets/trimmed/unison-open.png?v=18",
     front: "assets/trimmed/unison-back.png?v=16", // the plain side, as the card and the 3D view show it
     back: "assets/trimmed/unison-front.png?v=16",
     photoYaw: 24,
     model: "assets/models/unison.glb?v=13",
-    modelOpen: "assets/models/unison-open.glb?v=14", // the top flap lifted 170 degrees
+    modelOpen: "assets/models/unison-open.glb?v=18", // the top flap lifted, one soft roll from the back panel (build_unison.py)
     viewYaw: 24, // the tucked tab and slit only read at an angle
     flip: true, // the model was built with its back toward the camera
     stripeUrl: null,
@@ -169,7 +169,7 @@ const PRODUCTS = [
     story: "Cut from a single piece of Buttero. Tapered sleeves fold inside to hold your notebook, hand-stitched along the top and bottom, made to carry your sketches and notes for years.",
     loaded: "assets/trimmed/notebook-cover-loaded.png?v=17",
     closedLoaded: "assets/trimmed/notebook-cover-closed-loaded.png?v=17",
-    modelLoaded: "assets/models/notebook-cover-loaded.glb?v=15",
+    modelLoaded: "assets/models/notebook-cover-loaded.glb?v=17",
     front: "assets/trimmed/notebook-cover-front.png?v=17",
     back: "assets/trimmed/notebook-cover-back.png?v=17",
     isRender: true,
@@ -187,7 +187,7 @@ const PRODUCTS = [
     turn: { frames: 8, w: 440, h: 494, mmPerPx: 0.2613333333333333 }, // Blender turntable (assets/turn/quartet)
     leather: "cognac", // cognac in the 3D viewer, nickel hardware, matching its card
     displayScale: 0.62, // shown smaller, closer to its real size beside the keychain
-    price: 40,
+    price: 20, // the set of four
     capacity: "Four 100 × 100 mm coasters",
     turnaround: "Made to order · 1–2 weeks",
     warranty: "5-Year Craft Guarantee",
